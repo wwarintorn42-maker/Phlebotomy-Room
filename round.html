@@ -188,6 +188,62 @@
   .nbox button:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
   .nbox button:focus-visible{outline:4px solid rgba(227,160,58,.4);outline-offset:3px}
   .nbox .nh{font-size:15px;color:#8A8A90;margin-top:14px}
+  /* การ์ดสรุป (หน้า round): มินิมอล แถวสะอาด สีใช้เฉพาะจุดสำคัญ */
+  .sum [hidden]{display:none!important}
+  .sumbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 2px 4px;-webkit-overflow-scrolling:touch}
+  .sum #lineList{flex:none;display:block;overflow:visible;max-height:none;padding:0}
+  .sumbody>*{flex-shrink:0}
+  .cs{display:flex;align-items:flex-end;gap:14px;padding:6px 4px 0;margin:4px 0 10px}
+  .cs.g{color:#2F7A50}.cs.y{color:#A8620A}.cs.rd{color:#B03A2A}.cs.z{color:#9A9AA0}
+  .cs .cn{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .cs .cn b{font-size:46px;line-height:1;font-weight:700;letter-spacing:-1px}
+  .cs .cn span{font-size:15px;font-weight:600;line-height:1.25}
+  .cs .cn small{display:block;font-size:11.5px;font-weight:500;color:#8A8A90;white-space:nowrap}
+  .cs .cio{margin-left:auto;display:flex;gap:16px;color:#1E1E22;flex:none}
+  .cs .cio div{text-align:center}
+  .cs .cio b{display:block;font-size:22px;font-weight:700;line-height:1}
+  .cs .cio span{display:block;font-size:11.5px;color:#8A8A90;margin-top:3px}
+  .cbar{height:4px;border-radius:2px;background:#ECECEF;overflow:hidden;margin:0 4px 6px}
+  .cbar i{display:block;height:100%;background:#2F7A50;border-radius:2px;transition:width .5s}
+  .clab{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#8A8A90;margin:14px 4px 8px}
+  .clab button{background:none;border:0;padding:2px 0;font:inherit;font-size:12px;font-weight:600;color:#6B6B70;cursor:pointer}
+  .clab button:hover{color:#26262B}
+  .cpr{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #ECECEF;border-radius:14px;padding:10px 14px 10px 18px;margin-bottom:8px;overflow:hidden;--c:#2F7A50}
+  .cpr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .cpr.y{--c:#A8620A}.cpr.rd{--c:#B03A2A;background:#FFF9F8;border-color:#F2D5D0}
+  .cpr .cno{flex:none;min-width:42px;font-size:26px;font-weight:700;line-height:1;color:var(--c)}
+  .cpr .cmid{flex:1;min-width:0}
+  .cpr .ctm{font-size:16px;font-weight:700;line-height:1.2;color:#1E1E22}
+  .cpr .cnm{font-size:12.5px;color:#6B6B70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .cpr .cwt{flex:none;text-align:right}
+  .cpr .cwt b{display:block;font-size:15px;font-weight:700;color:var(--c);line-height:1.2;white-space:nowrap}
+  .cpr .cwt small{font-size:11px;color:#9A9AA0}
+  .cem{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#F2F8F4;margin-bottom:6px}
+  .cem.z{background:#F6F6F8}
+  .cem i{flex:none;width:32px;height:32px;border-radius:50%;background:#2F7A50;display:grid;place-items:center}
+  .cem.z i{background:#C9C9CF}
+  .cem i svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .cem b{display:block;font-size:15px;font-weight:700;color:#2F7A50}
+  .cem.z b{color:#6B6B70}
+  .cem span{font-size:12px;color:#6F9C84}
+  .cem.z span{color:#9A9AA0}
+  .cdr{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #F0F0F2;font-size:13px;line-height:1.3}
+  .cdr:last-child{border-bottom:0}
+  .cdr i{flex:none;width:6px;height:6px;border-radius:50%;background:#8FBE9F}
+  .cdr b{flex:none;min-width:30px;color:#4A4A50;font-weight:700}
+  .cdr .ct{flex:none;color:#8A8A90}
+  .cdr .cw{flex:1;min-width:0;color:#3A3A3E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cdr .cr{flex:none;font-weight:700;color:#1E7A46}
+  .cdr .cr.cl{color:#9A9AA0;font-weight:600}
+  .sum .callwrap{padding:0 2px;margin:2px 0 4px}
+  .sum .soem{min-height:calc(130*var(--p));gap:calc(18*var(--p))}
+  .sum .soem i{width:calc(64*var(--p));height:calc(64*var(--p))}.sum .soem i svg{width:calc(34*var(--p));height:calc(34*var(--p))}
+  .sum .soem b{font-size:calc(34*var(--p))}.sum .soem span{font-size:calc(19*var(--p))}
+  .sum .soDone{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12*var(--p))}
+  .sum .dt{min-height:calc(104*var(--p));padding:calc(12*var(--p)) calc(16*var(--p))}
+  .sum .sodh{margin:0 calc(6*var(--p)) calc(10*var(--p))}
+  .sum .sodh span{font-size:calc(19*var(--p))}.sum .sodh button{font-size:calc(17*var(--p));padding:calc(5*var(--p)) calc(16*var(--p))}
+  .sum .callwrap{padding:0 calc(2*var(--p));margin:0 0 calc(16*var(--p))}
   /* ตามให้ไปรับเลือด (ปลายทาง): การ์ดมุมจอ ไม่บังงาน ค้างจนกดรับทราบ */
   #call{display:none;position:fixed;z-index:96;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
   html.wide #call,html.so:not(.sonarrow) #call{left:auto;right:24px;top:24px;bottom:auto;width:430px}
@@ -497,7 +553,7 @@
   .sobar div{display:flex;justify-content:space-between;font-size:calc(15*var(--p));color:#8A8A90;margin-bottom:calc(6*var(--p))}
   .sobar i{display:block;height:calc(10*var(--p));border-radius:calc(6*var(--p));background:#E6E6EA;overflow:hidden}
   .sobar i b{display:block;height:100%;background:#2F7A50;border-radius:calc(6*var(--p));transition:width .5s}
-  #soPend{display:grid;grid-template-columns:repeat(var(--pc,2),minmax(0,1fr));gap:calc(18*var(--p));margin-bottom:calc(24*var(--p))}
+  .soPend{display:grid;grid-template-columns:repeat(var(--pc,2),minmax(0,1fr));gap:calc(18*var(--p));margin-bottom:calc(24*var(--p))}
   .pt{--bg:#EAF4EE;--bd:#B7D9C3;--c:#2F7A50;display:flex;align-items:center;gap:calc(26*var(--p));min-height:calc(170*var(--p));padding:calc(20*var(--p)) calc(28*var(--p));background:var(--bg);border:2px solid var(--bd);border-radius:calc(26*var(--p))}
   .pt.y{--bg:#FFF3DD;--bd:#E9B96A;--c:#A8620A}
   .pt.rd{--bg:#FDEAE6;--bd:#E5A99D;--c:#B03A2A;animation:sopulse 2.4s ease-in-out infinite}
@@ -509,10 +565,10 @@
   .pt .wb{flex:none;white-space:nowrap;text-align:center;background:var(--c);color:#fff;border-radius:calc(18*var(--p));padding:calc(10*var(--p)) calc(20*var(--p))}
   .pt .wb b{display:block;font-size:calc(34*var(--p));font-weight:700;line-height:1.1}
   .pt .wb small{font-size:calc(14*var(--p));opacity:.92}
-  #soPend.cp .pt{gap:calc(18*var(--p));padding:calc(20*var(--p)) calc(24*var(--p))}
-  #soPend.cp .pt .no{font-size:calc(60*var(--p))}
-  #soPend.cp .pt .tm{font-size:calc(32*var(--p))}
-  #soPend.cp .pt .nm{font-size:calc(21*var(--p))}
+  .soPend.cp .pt{gap:calc(18*var(--p));padding:calc(20*var(--p)) calc(24*var(--p))}
+  .soPend.cp .pt .no{font-size:calc(60*var(--p))}
+  .soPend.cp .pt .tm{font-size:calc(32*var(--p))}
+  .soPend.cp .pt .nm{font-size:calc(21*var(--p))}
   .soem{display:flex;align-items:center;justify-content:center;gap:calc(22*var(--p));min-height:calc(170*var(--p));border-radius:calc(26*var(--p));background:#EAF4EE;border:2px solid #B7D9C3}
   .soem.z{background:#fff;border-color:#E6E6EA}
   .soem i{flex:none;width:calc(76*var(--p));height:calc(76*var(--p));border-radius:50%;background:#2F7A50;display:flex;align-items:center;justify-content:center}
@@ -525,7 +581,7 @@
   .sodh{display:flex;align-items:center;margin:0 calc(4*var(--p)) calc(12*var(--p))}
   .sodh span{font-size:calc(17*var(--p));font-weight:700;color:#8A8A90}
   .sodh button{margin-left:auto;background:#fff;border:1px solid #DADADF;border-radius:calc(20*var(--p));padding:calc(6*var(--p)) calc(18*var(--p));font-size:calc(16*var(--p));font-weight:600;color:#4A4A50;font-family:inherit;cursor:pointer}
-  #soDone{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(14*var(--p))}
+  .soDone{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(14*var(--p))}
   .dt{background:#fff;border:1px solid #ECECEF;border-radius:calc(20*var(--p));padding:calc(14*var(--p)) calc(18*var(--p));min-height:calc(118*var(--p));display:flex;flex-direction:column;justify-content:space-between;gap:calc(4*var(--p))}
   .dt .r1{display:flex;justify-content:space-between;align-items:baseline}
   .dt .r1 b{font-size:calc(28*var(--p));color:#9A9AA0;font-weight:700}
@@ -551,10 +607,10 @@
   html.so.sonarrow .sost{flex-wrap:wrap;gap:calc(14*var(--p)) calc(22*var(--p))}
   html.so.sonarrow .sodiv{display:none}
   html.so.sonarrow .sobar{width:100%;margin-left:0}
-  html.so.sonarrow #soDone{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.so.sonarrow #soPend .pt{min-height:calc(130*var(--p));padding:calc(16*var(--p)) calc(20*var(--p));gap:calc(16*var(--p))}
-  html.so.sonarrow #soPend .pt .no{font-size:calc(52*var(--p))}
-  html.so.sonarrow #soPend .pt .tm{font-size:calc(30*var(--p))}
+  html.so.sonarrow .soDone{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.so.sonarrow .soPend .pt{min-height:calc(130*var(--p));padding:calc(16*var(--p)) calc(20*var(--p));gap:calc(16*var(--p))}
+  html.so.sonarrow .soPend .pt .no{font-size:calc(52*var(--p))}
+  html.so.sonarrow .soPend .pt .tm{font-size:calc(30*var(--p))}
   html.so.sonarrow .soem{gap:calc(14*var(--p));min-height:calc(110*var(--p));padding:calc(16*var(--p)) calc(18*var(--p));justify-content:flex-start}
   html.so.sonarrow .soem div{min-width:0}
   html.so.sonarrow .soem i{width:calc(56*var(--p));height:calc(56*var(--p))}
@@ -601,9 +657,15 @@
     <div class="sh"><h2>เลือดที่ส่งวันนี้</h2>
       <div class="rt"><span id="lineDate"></span>
         <button class="rbtn" id="sumClose" aria-label="ปิด" title="ปิด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-    <div class="hero" id="hero"></div>
+    <div class="sumbody" id="sumBody">
+    <div class="cs" id="cStat"></div>
+    <div class="cbar" id="cBar" aria-hidden="true" hidden></div>
     <div class="callwrap" id="callA"></div>
+    <div id="cPend"></div>
     <div id="lineList" aria-live="polite"></div>
+    <div class="clab" id="cDoneH" hidden></div>
+    <div id="cDone" hidden></div>
+    </div>
     <div class="lfoot" id="lineFoot">กำลังโหลด…</div>
   </section>
   <button class="hnd" id="sumHnd" data-s="off" aria-label="เปิดรายการเลือดที่ส่งวันนี้" aria-expanded="false" title="เลือดที่ส่งวันนี้">
@@ -629,9 +691,9 @@
     <div class="sost" id="soStat"></div>
     <div class="sobar2" id="soBar" aria-hidden="true" hidden></div>
     <div class="callwrap" id="callB"></div>
-    <div id="soPend"></div>
+    <div id="soPend" class="soPend"></div>
     <div class="sodh" id="soDoneH"></div>
-    <div id="soDone"></div>
+    <div id="soDone" class="soDone"></div>
   </div>
   <div class="sofoot" id="soFoot"></div>
 </main>
@@ -1566,64 +1628,61 @@ const mIcon = m => m==="รถ" ? '<span class="mi" title="รถ" aria-label="�
 
 let doneAll = false;
 function toggleDone(){ doneAll = !doneAll; renderLine(); }
+function cardBuild(rows, all){               // ชิ้นส่วนการ์ดสรุปในหน้า round (มินิมอล)
+  const closed = r => !!r.recv || isSelfRow(r);
+  const pend = rows.filter(r=>!closed(r)), done = rows.filter(closed).reverse(), got = rows.length - pend.length;
+  const cls = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");
+  const pw = pend.map(r=>({r, w:soWait(r)})).sort((a,b)=>(b.w==null?-1:b.w)-(a.w==null?-1:a.w));
+  const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
+  const B = { n: rows.length, pendN: pw.length, doneN: done.length };
+  B.cls = "cs "+(pend.length ? cls(worst) : (rows.length ? "g" : "z"));
+  B.stat = '<div class="cn"><b>'+pend.length+'</b><span>รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
+    '<div class="cio"><div><b>'+rows.length+'</b><span>ส่งแล้ว</span></div><div><b>'+got+'</b><span>รับแล้ว</span></div></div>';
+  B.bar = rows.length ? '<i style="width:'+Math.round(got/rows.length*100)+'%"></i>' : "";
+  B.pend = !pw.length
+    ? '<div class="cem cp-empty'+(rows.length?'':' z')+'"><i>'+soIc(rows.length?"check":"hour")+'</i><div><b>'+(rows.length ? 'ไม่มีเลือดค้างรับ' : 'วันนี้ยังไม่มีการส่งเลือด')+'</b><span>'+
+      (rows.length ? 'รับครบทุกรอบที่ส่งแล้ว' : 'จะขึ้นที่นี่เมื่อมีการกดส่งในไลน์')+'</span></div></div>'
+    : '<div class="clab"><span>รอรับ · '+pw.length+'</span></div>'+pw.map(({r,w}) =>
+      '<div class="cpr cp-row '+cls(w)+'"><b class="cno">#'+escH(r.n||"-")+'</b>'+
+      '<div class="cmid"><div class="ctm">'+escH(r.send||"--:--")+'</div><div class="cnm">'+escH(r.sender||"-")+'</div></div>'+
+      (w!=null ? '<div class="cwt"><b>'+waitText(w)+'</b><small>รอรับ</small></div>' : '')+'</div>').join("");
+  const max = 5, shown = all ? done : done.slice(0,max);
+  B.doneH = '<span>รับแล้ว · '+done.length+'</span>'+(done.length>max ? '<button type="button" onclick="toggleDone()">'+(all ? 'ย่อ ‹' : 'ดูทั้งหมด ›')+'</button>' : '');
+  B.done = shown.map(r => {
+    const co = isSelfRow(r) && !r.recv;
+    const who = escH(r.sender||"-") + (co ? ' · ถือไปเอง' : (r.receiver ? ' → '+escH(r.receiver) : ''));
+    return '<div class="cdr cd-row"><i></i><b>#'+escH(r.n||"-")+'</b><span class="ct">'+escH(r.send||"--:--")+'</span><span class="cw">'+who+'</span>'+
+      '<span class="cr'+(co?' cl':'')+'">'+(co ? 'ปิดรอบ' : escH(r.recv))+'</span></div>';
+  }).join("");
+  return B;
+}
 function renderLine(){
-  const list=$("lineList"), foot=$("lineFoot"), hero=$("hero"), hnd=$("sumHnd");
+  const list=$("lineList"), foot=$("lineFoot"), hnd=$("sumHnd");
   $("lineDate").textContent = new Date().toLocaleDateString("th-TH",{day:"numeric",month:"short"});
   const setBadge = (n, known=true) => {
     $("hndN").textContent = known ? n : "–"; $("hndL").textContent = known ? (n>0 ? "ค้างรับ" : "ไม่ค้าง") : "";
     hnd.dataset.s = !known ? "off" : (n>0 ? "wt" : "ok");
     const tb=$("tabBdg"); tb.hidden = !(known && n>0); tb.textContent = n;
   };
+  const hideBody = () => { ["cStat","cBar","cPend","cDoneH","cDone"].forEach(id => { $(id).hidden = true; }); };
   if(!LINE_URL && !DEMO){
-    hero.className="hero"; hero.innerHTML=""; hero.style.display="none"; setBadge(0,false);
+    hideBody(); setBadge(0,false);
     list.innerHTML=nbHtml()+'<div class="lmsg">ยังไม่ได้เชื่อมต่อระบบไลน์</div>'; foot.innerHTML=""; foot.className="lfoot"; return;
   }
-  hero.style.display="";
   if(lineRows===null){
-    hero.className="hero"; hero.innerHTML=""; hero.style.display="none"; setBadge(0,false);
+    hideBody(); setBadge(0,false);
     list.innerHTML = nbHtml() + (lineErr ? '<div class="lmsg err">เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งใน 30 วินาที</div>' : '<div class="lmsg">กำลังโหลด…</div>');
     foot.innerHTML = lineErr ? "" : "กำลังโหลด…"; foot.className="lfoot"; return;
   }
-  // ถือไปเอง = ปิดรอบตั้งแต่ตอนส่ง ไม่ต้องรอรับ
-  const isSelf = r => /เอง/.test(r.method), closed = r => !!r.recv || isSelf(r);
-  const rows=lineRows, got=rows.filter(closed).length, wait=rows.length-got;
-  setBadge(wait);
-  const rev = rows.slice().reverse();                                  // ล่าสุดอยู่บนสุด (ใช้กับรายการรับแล้ว)
-  const pend = rows.filter(r=>!closed(r)), done = rev.filter(closed);   // รอรับ: เรียงรอบที่รอนานสุดขึ้นก่อน
-  const waitOf = r => { const sm=toMin(r.send); return sm!=null ? Math.max(0,nowMin()-sm) : null; };
-  const clsOf = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");
-  const worst = pend.reduce((m,r)=>Math.max(m, waitOf(r)==null?0:waitOf(r)), 0);
-  hero.className = "hero "+(wait>0 ? clsOf(worst) : "ok");
-  hero.innerHTML =
-    '<div class="hl">'+(wait>0
-      ? '<div class="hlab">ค้างรับ</div><div class="hnum"><b>'+wait+'</b><span>รอบ</span></div><div class="hsub">นานที่สุดรอ '+waitText(worst)+'</div>'
-      : '<div class="hmsg">ไม่มีค้างรับ</div><div class="hsub">'+(rows.length ? 'รับครบทุกรอบแล้ว' : 'วันนี้ยังไม่มีการส่งเลือด')+'</div>')+'</div>'+
-    '<div class="hside"><div title="ส่งแล้ว"><b>'+ic("out")+rows.length+'</b><span>ส่ง</span></div><div title="รับแล้ว"><b>'+ic("inn")+got+'</b><span>รับ</span></div></div>'+
-    (rows.length ? '<div class="hbar" aria-hidden="true"><i style="width:'+Math.round(got/rows.length*100)+'%"></i></div>' : '');
-  if(!rows.length){ list.innerHTML=nbHtml(); }
-  else {
-    let h = "";
-    if(pend.length){
-      h += '<div class="sec">รอรับ<em>'+pend.length+'</em></div>' + pend.map(r=>{
-        const w = waitOf(r);
-        return '<div class="pr '+clsOf(w)+'"><i class="rail"></i><span class="bd">#'+escH(r.n)+'</span>'+
-          '<div style="min-width:0"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
-          '<div class="wt">'+(w!=null?'<b>'+waitText(w)+'</b><small>รอรับ</small>':'')+'</div></div>';
-      }).join("");
-    }
-    h += nbHtml();
-    if(done.length){
-      const fold = done.length>5 && !doneAll, shown = fold ? done.slice(0,3) : done;
-      h += '<div class="sec">รับแล้ว<em>'+done.length+'</em></div><div class="dgrp">' + shown.map(r=>{
-        const who = escH(r.sender||"-") + (isSelf(r) ? (r.receiver ? ' → '+escH(r.receiver) : ' · ถือไปเอง') : ' → '+escH(r.receiver||"-"));
-        const closeOnly = isSelf(r) && !r.recv;
-        return '<div class="dn"><span class="dot"></span><div class="l1"><b>#'+escH(r.n)+'</b><span class="tm">'+escH(r.send||"--:--")+'</span><span class="who">'+who+'</span></div>'+
-          '<span class="rt'+(closeOnly?' cl':'')+'">'+(closeOnly ? 'ปิดรอบ' : escH(r.recv))+'</span></div>';
-      }).join("") + '</div>';
-      if(done.length>5) h += '<button class="more" onclick="toggleDone()">'+(doneAll ? 'ย่อ' : 'ดูทั้งหมด ('+done.length+')')+'</button>';
-    }
-    list.innerHTML = h;
-  }
+  const rows = lineRows, B = cardBuild(rows, doneAll);
+  setBadge(B.pendN);
+  $("cStat").hidden = $("cPend").hidden = false;
+  $("cStat").className = B.cls; $("cStat").innerHTML = B.stat;
+  $("cBar").hidden = !B.n; $("cBar").innerHTML = B.bar;
+  $("cPend").innerHTML = B.pend;
+  $("cDoneH").hidden = $("cDone").hidden = !B.doneN;
+  $("cDoneH").innerHTML = B.doneH; $("cDone").innerHTML = B.done;
+  list.innerHTML = nbHtml();
   if(lineErr){ foot.innerHTML = ic("warn")+"เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งใน 30 วินาที"+(lineAt?" · ข้อมูลล่าสุด "+lineAt:""); foot.className="lfoot err"; }
   else { foot.innerHTML = ic("sync")+escH(lineAt)+" · ทุก 30 วินาที"; foot.className="lfoot"; }
 }
@@ -1662,7 +1721,12 @@ function callBeep(){                           // ปี๊บ-ปี๊บ-ป�
 function hideCall(){ $("call").classList.remove("show"); document.documentElement.classList.remove("callon"); callShown = 0; }
 function renderCall(){
   const shown = $("call").classList.contains("show");
-  const pend = cfg.callRecv ? callPend() : [];
+  let pend = cfg.callRecv ? callPend() : [];
+  if(pend.length && lineRows){                 // รอบที่ตามไว้รับเลือดไปครบแล้ว = ไม่ต้องเตือนต่อ
+    const open = new Set(lineRows.filter(r => !r.recv && !isSelfRow(r)).map(r => String(r.n)));
+    const keep = pend.filter(p => { const ns = String(p.rounds||"").split(",").filter(Boolean); return !ns.length || ns.some(n => open.has(n)); });
+    if(keep.length !== pend.length){ pend = keep; try{ localStorage.setItem("brr-callp-"+dayKey(new Date()), JSON.stringify(keep)); }catch(e){} }
+  }
   if(!pend.length){ if(shown) hideCall(); return; }
   const nums = [...new Set(pend.flatMap(p => String(p.rounds||"").split(",").filter(Boolean)))].sort((a,b)=>a-b);
   const last = pend[pend.length-1];
@@ -1751,6 +1815,37 @@ function soScale(){                       // ย่อ/ขยายทั้ง�
 }
 function soWait(r){ const sm = toMin(r.send); return sm!=null ? Math.max(0, nowMin()-sm) : null; }
 function soToggle(){ soAll = !soAll; renderSO(); }
+function soBuild(rows, o){                 // ตัวสร้างชิ้นส่วนสรุป ใช้ร่วมกันทั้งหน้า #summary และการ์ดในหน้า round
+  const closed = r => !!r.recv || isSelfRow(r);                          // ถือไปเอง = ปิดรอบตั้งแต่ตอนส่ง
+  const pend = rows.filter(r=>!closed(r)), done = rows.filter(closed).reverse(), got = rows.length - pend.length;
+  const cls = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");           // เขียว <30 น. · ส้ม 30–59 · แดง ≥60
+  const pw = pend.map(r=>({r, w:soWait(r)})).sort((a,b)=>(b.w==null?-1:b.w)-(a.w==null?-1:a.w));   // รอนานสุดอยู่ก่อน
+  const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
+  const lc = pend.length ? cls(worst) : (rows.length ? "g" : "z");
+  const B = { n: rows.length, pendN: pw.length, doneN: done.length, cp: pw.length>=3 };
+  B.stat = '<div class="soL '+lc+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
+    '<div class="sodiv"></div>'+
+    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่งแล้ว</span></div><div><b>'+soIc("inn")+got+'</b><span>รับแล้ว</span></div></div>';
+  B.bar = rows.length ? '<i style="width:'+Math.round(got/rows.length*100)+'%"></i>' : "";
+  B.pend = !pw.length
+    ? '<div class="soem'+(rows.length?'':' z')+'" style="grid-column:1/-1"><i>'+soIc(rows.length?"check":"hour")+'</i><div><b>'+
+      (rows.length ? 'ไม่มีเลือดค้างรับ' : 'วันนี้ยังไม่มีการส่งเลือด')+'</b><span>'+
+      (rows.length ? 'รับครบทุกรอบที่ส่งแล้ว' : 'จะขึ้นที่นี่ทันทีที่มีการกดส่งในไลน์')+'</span></div></div>'
+    : pw.map(({r,w}) =>
+      '<div class="pt '+cls(w)+(o.known && !o.known.has(incKey(r)) ? ' new' : '')+'"><b class="no">#'+escH(r.n||"-")+'</b>'+
+      '<div class="pm"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
+      (w!=null ? '<div class="wb"><b>'+w+'</b><small>นาทีที่รอ</small></div>' : '')+'</div>').join("");
+  const shown = o.all ? done : done.slice(0,o.max);
+  B.doneH = '<span>รับแล้ว · '+done.length+' รอบ</span>'+
+    (done.length>o.max ? '<button type="button" onclick="'+o.toggle+'()">'+(o.all ? 'ย่อ ‹' : 'ดูทั้งหมด ('+done.length+') ›')+'</button>' : '');
+  B.done = shown.map(r => {
+    const co = isSelfRow(r) && !r.recv;
+    return '<div class="dt"><div class="r1"><b>#'+escH(r.n||"-")+'</b><span>'+escH(r.send||"--:--")+'</span></div>'+
+      '<div class="nm">'+escH(r.sender||"-")+'</div>'+
+      '<div class="rv">'+(co ? 'ปิดรอบ · ถือไปเอง' : 'รับ '+escH(r.recv)+(r.receiver ? ' · '+escH(r.receiver) : ''))+'</div></div>';
+  }).join("");
+  return B;
+}
 function renderSO(){
   const msg = $("soMsg"), body = $("soBody"), foot = $("soFoot");
   const say = (t, s, cls) => { body.hidden = true; msg.hidden = false; msg.className = "somsg"+(cls?" "+cls:"");
@@ -1758,41 +1853,15 @@ function renderSO(){
   if(!LINE_URL && !DEMO){ say("ยังไม่ได้เชื่อมต่อระบบไลน์"); return; }
   if(lineRows===null){ lineErr ? say("เชื่อมต่อไม่ได้","ลองใหม่อัตโนมัติทุก 30 วินาที · ตรวจสอบอินเทอร์เน็ตของเครื่องนี้","err") : say("กำลังโหลด…"); return; }
   msg.hidden = true; body.hidden = false;
-  const rows = lineRows, closed = r => !!r.recv || isSelfRow(r);        // ถือไปเอง = ปิดรอบตั้งแต่ตอนส่ง
-  const pend = rows.filter(r=>!closed(r)), done = rows.filter(closed).reverse(), got = rows.length - pend.length;
-  const cls = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");           // เขียว <30 น. · ส้ม 30–59 · แดง ≥60
-  const pw = pend.map(r=>({r, w:soWait(r)})).sort((a,b)=>(b.w==null?-1:b.w)-(a.w==null?-1:a.w));   // รอนานสุดอยู่ซ้ายสุด
-  const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
-  const lc = pend.length ? cls(worst) : (rows.length ? "g" : "z");
-  $("soStat").innerHTML =
-    '<div class="soL '+lc+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
-    '<div class="sodiv"></div>'+
-    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่งแล้ว</span></div><div><b>'+soIc("inn")+got+'</b><span>รับแล้ว</span></div></div>';
-  $("soBar").hidden = !rows.length;                                       // แถบบางๆ ไม่มีตัวหนังสือ
-  $("soBar").innerHTML = rows.length ? '<i style="width:'+Math.round(got/rows.length*100)+'%"></i>' : "";
+  const rows = lineRows, B = soBuild(rows, {all:soAll, known:soKnown, toggle:"soToggle", max:5});
+  $("soStat").innerHTML = B.stat;
+  $("soBar").hidden = !B.n; $("soBar").innerHTML = B.bar;                // แถบบางๆ ไม่มีตัวหนังสือ
   const P = $("soPend");
-  P.style.setProperty("--pc", innerWidth<700 ? 1 : (pw.length>=3 ? 3 : 2));
-  P.classList.toggle("cp", pw.length>=3);
-  if(!pw.length){
-    P.innerHTML = '<div class="soem'+(rows.length?'':' z')+'" style="grid-column:1/-1"><i>'+soIc(rows.length?"check":"hour")+'</i><div><b>'+
-      (rows.length ? 'ไม่มีเลือดค้างรับ' : 'วันนี้ยังไม่มีการส่งเลือด')+'</b><span>'+
-      (rows.length ? 'รับครบทุกรอบที่ส่งแล้ว' : 'จะขึ้นที่นี่ทันทีที่มีการกดส่งในไลน์')+'</span></div></div>';
-  } else {
-    P.innerHTML = pw.map(({r,w}) =>
-      '<div class="pt '+cls(w)+(soKnown && !soKnown.has(incKey(r)) ? ' new' : '')+'"><b class="no">#'+escH(r.n||"-")+'</b>'+
-      '<div class="pm"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
-      (w!=null ? '<div class="wb"><b>'+w+'</b><small>นาทีที่รอ</small></div>' : '')+'</div>').join("");
-  }
-  const shown = soAll ? done : done.slice(0,5);
-  $("soDoneH").hidden = $("soDone").hidden = !done.length;
-  $("soDoneH").innerHTML = '<span>รับแล้ว · '+done.length+' รอบ</span>'+
-    (done.length>5 ? '<button type="button" onclick="soToggle()">'+(soAll ? 'ย่อ ‹' : 'ดูทั้งหมด ('+done.length+') ›')+'</button>' : '');
-  $("soDone").innerHTML = shown.map(r => {
-    const co = isSelfRow(r) && !r.recv;
-    return '<div class="dt"><div class="r1"><b>#'+escH(r.n||"-")+'</b><span>'+escH(r.send||"--:--")+'</span></div>'+
-      '<div class="nm">'+escH(r.sender||"-")+'</div>'+
-      '<div class="rv">'+(co ? 'ปิดรอบ · ถือไปเอง' : 'รับ '+escH(r.recv)+(r.receiver ? ' · '+escH(r.receiver) : ''))+'</div></div>';
-  }).join("");
+  P.style.setProperty("--pc", innerWidth<700 ? 1 : (B.pendN>=3 ? 3 : 2));
+  P.classList.toggle("cp", B.cp);
+  P.innerHTML = B.pend;
+  $("soDoneH").hidden = $("soDone").hidden = !B.doneN;
+  $("soDoneH").innerHTML = B.doneH; $("soDone").innerHTML = B.done;
   foot.className = "sofoot"+(lineErr ? " err" : "");
   foot.innerHTML = '<i></i>'+(lineErr ? 'เชื่อมต่อไม่ได้ ลองใหม่ใน 30 วินาที'+(lineAt ? ' · ข้อมูลล่าสุด '+escH(lineAt) : '') : 'อัปเดต '+escH(lineAt)+' · ทุก 30 วินาที');
   soKnown = new Set(rows.map(incKey));
