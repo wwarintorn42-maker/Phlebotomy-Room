@@ -232,23 +232,24 @@
     .ccard .cok:active{transform:scale(.97);box-shadow:none}
     .ccard .cok small{display:none}
     html.callon #toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
-    /* ปุ่มตาม (ต้นทาง) บางๆ */
-    .callbtn,html.so .callbtn{min-height:40px;margin:8px 0 2px;border-radius:12px;font-size:14.5px;padding:6px 12px;gap:7px;background:#fff;color:#A8620A;box-shadow:none;border:1.5px solid #E3A03A}
-    .callbtn:active{transform:scale(.99);box-shadow:none;background:#FFF3DF}
-    .callbtn:disabled,html.so .callbtn:disabled{background:transparent;border-color:#E2E2E6;color:#9A9AA0}
-    .callbtn svg,html.so .callbtn svg{width:17px;height:17px}
     html.so .callwrap{margin:-10px 0 14px;padding:0 2px}
+    html.so .callbtn{font-size:15px;min-height:42px;border-radius:12px;padding:0 14px;gap:10px}
+    html.so .callbtn svg{width:19px;height:19px}
+    html.so .callbtn::after{font-size:22px}
   }
   @media (prefers-reduced-motion:reduce){.cbell svg,.cbell::after{animation:none}}
-  /* ปุ่มตาม (ต้นทาง) */
-  .callbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:10px 0 2px;border:0;border-radius:16px;padding:10px 16px;font:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;
-    background:linear-gradient(#C8741C,#A8620A);box-shadow:0 4px 0 #7A4607,0 8px 14px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.25)}
-  .callbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #7A4607}
-  .callbtn:disabled{background:#E6E6EA;color:#7A7A80;box-shadow:none;cursor:default;transform:none}
-  .callbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* ปุ่มตาม (ต้นทาง): แถบเทาอ่อน เรียบ */
+  .callbtn{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:42px;margin:8px 0 2px;border:0;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;color:#2B2B30;background:#EEEEF0;cursor:pointer;transition:background .15s}
+  .callbtn svg{flex:none;width:19px;height:19px;fill:none;stroke:#B8741E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .callbtn::after{content:"\203A";margin-left:auto;font-size:22px;line-height:1;color:#9A9AA0;font-weight:400}
+  .callbtn:active{background:#E3E3E7}
+  .callbtn:disabled{background:#F1F1F3;color:#A0A0A6;cursor:default}
+  .callbtn:disabled svg{stroke:#B5B5BA}
+  .callbtn:disabled::after{content:""}
   html.so .callwrap{padding:0 calc(4*var(--p));margin:calc(-6*var(--p)) 0 calc(18*var(--p))}
-  html.so .callbtn{font-size:calc(24*var(--p));min-height:calc(66*var(--p));border-radius:calc(18*var(--p));margin:0}
-  html.so .callbtn svg{width:calc(28*var(--p));height:calc(28*var(--p))}
+  html.so .callbtn{font-size:calc(20*var(--p));min-height:calc(56*var(--p));border-radius:calc(16*var(--p));padding:0 calc(20*var(--p));gap:calc(12*var(--p));margin:0}
+  html.so .callbtn svg{width:calc(25*var(--p));height:calc(25*var(--p))}
+  html.so .callbtn::after{font-size:calc(30*var(--p))}
   /* แจ้งเตือนมีเลือดส่งมา */
   #inc{display:none;position:fixed;inset:0;z-index:85;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:20px}
   #inc.show{display:flex}
