@@ -188,6 +188,67 @@
   .nbox button:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
   .nbox button:focus-visible{outline:4px solid rgba(227,160,58,.4);outline-offset:3px}
   .nbox .nh{font-size:15px;color:#8A8A90;margin-top:14px}
+  /* ตามให้ไปรับเลือด (ปลายทาง): การ์ดมุมจอ ไม่บังงาน ค้างจนกดรับทราบ */
+  #call{display:none;position:fixed;z-index:96;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  html.wide #call,html.so:not(.sonarrow) #call{left:auto;right:24px;top:24px;bottom:auto;width:430px}
+  #call.show{display:block;animation:cin .35s cubic-bezier(.2,.9,.3,1.1)}
+  @keyframes cin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  html.wide #call.show,html.so:not(.sonarrow) #call.show{animation-name:cinr}
+  @keyframes cinr{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  .ccard{position:relative;overflow:hidden;background:#fff;border-radius:26px;padding:18px 20px 18px 26px;box-shadow:0 22px 60px rgba(40,10,5,.34),0 0 0 1px rgba(176,58,42,.12)}
+  .ccard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(#E0533F,#B03A2A)}
+  .chd{display:flex;align-items:center;gap:12px}
+  .cbell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#FDE9E6;color:#B03A2A;display:grid;place-items:center}
+  .cbell svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 8px;animation:cring 1.6s ease-in-out infinite}
+  .cbell::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #E0533F;animation:cpulse 1.6s ease-out infinite}
+  @keyframes cring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
+  @keyframes cpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+  .ctt{flex:1;min-width:0}
+  .ctt b{display:block;font-size:23px;line-height:1.2;font-weight:700;color:#B03A2A}
+  .ctt i{display:block;font-style:normal;font-size:15px;color:#8A8A90;margin-top:2px}
+  .cchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .cchips span{font-family:"Num",sans-serif;font-weight:700;font-size:34px;line-height:1;color:#A8620A;background:#FFF3DF;border-radius:14px;padding:8px 16px}
+  .cchips span.t{font-family:inherit;font-size:24px;color:#26262B;background:#F5F5F7}
+  .ccard .cok{display:block;width:100%;height:56px;margin-top:14px;border:0;border-radius:16px;font:inherit;font-size:21px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(#3A3A40,#26262B);box-shadow:0 4px 0 #111,0 8px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+  .ccard .cok:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+  .ccard .cok:focus-visible{outline:4px solid rgba(227,160,58,.4);outline-offset:3px}
+  .ccard .cok small{font-weight:500;font-size:14px;opacity:.65;margin-left:8px}
+  @media (hover:none){.ccard .cok small{display:none}}
+  /* มือถือ/จอแคบ: มินิมอล การ์ดแถบเดียวเตี้ยๆ */
+  @media (max-width:699px){
+    #call{left:10px;right:10px}
+    .ccard{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;border-radius:16px;padding:9px 10px 9px 16px;box-shadow:0 10px 28px rgba(40,10,5,.26),0 0 0 1px rgba(176,58,42,.1)}
+    .ccard::before{width:5px}
+    .chd{display:contents}
+    .cbell{grid-row:1/3;grid-column:1;width:30px;height:30px}.cbell svg{width:16px;height:16px;transform-origin:50% 5px}
+    .ctt{grid-row:1;grid-column:2}
+    .ctt b{font-size:14.5px;line-height:1.25}
+    .ctt i{font-size:11.5px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cchips{grid-row:2;grid-column:2;gap:6px;margin:2px 0 0}
+    .cchips span{font-size:17px;padding:0;background:none;border-radius:0}
+    .cchips span.t{font-size:14px}
+    .ccard .cok{grid-row:1/3;grid-column:3;width:auto;height:38px;margin:0;padding:0 16px;font-size:14.5px;border-radius:11px;box-shadow:none}
+    .ccard .cok:active{transform:scale(.97);box-shadow:none}
+    .ccard .cok small{display:none}
+    html.callon #toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
+    /* ปุ่มตาม (ต้นทาง) บางๆ */
+    .callbtn,html.so .callbtn{min-height:40px;margin:8px 0 2px;border-radius:12px;font-size:14.5px;padding:6px 12px;gap:7px;background:#fff;color:#A8620A;box-shadow:none;border:1.5px solid #E3A03A}
+    .callbtn:active{transform:scale(.99);box-shadow:none;background:#FFF3DF}
+    .callbtn:disabled,html.so .callbtn:disabled{background:transparent;border-color:#E2E2E6;color:#9A9AA0}
+    .callbtn svg,html.so .callbtn svg{width:17px;height:17px}
+    html.so .callwrap{margin:-10px 0 14px;padding:0 2px}
+  }
+  @media (prefers-reduced-motion:reduce){.cbell svg,.cbell::after{animation:none}}
+  /* ปุ่มตาม (ต้นทาง) */
+  .callbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:10px 0 2px;border:0;border-radius:16px;padding:10px 16px;font:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(#C8741C,#A8620A);box-shadow:0 4px 0 #7A4607,0 8px 14px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.25)}
+  .callbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #7A4607}
+  .callbtn:disabled{background:#E6E6EA;color:#7A7A80;box-shadow:none;cursor:default;transform:none}
+  .callbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  html.so .callwrap{padding:0 calc(4*var(--p));margin:calc(-6*var(--p)) 0 calc(18*var(--p))}
+  html.so .callbtn{font-size:calc(24*var(--p));min-height:calc(66*var(--p));border-radius:calc(18*var(--p));margin:0}
+  html.so .callbtn svg{width:calc(28*var(--p));height:calc(28*var(--p))}
   /* แจ้งเตือนมีเลือดส่งมา */
   #inc{display:none;position:fixed;inset:0;z-index:85;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:20px}
   #inc.show{display:flex}
@@ -540,6 +601,7 @@
       <div class="rt"><span id="lineDate"></span>
         <button class="rbtn" id="sumClose" aria-label="ปิด" title="ปิด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
     <div class="hero" id="hero"></div>
+    <div class="callwrap" id="callA"></div>
     <div id="lineList" aria-live="polite"></div>
     <div class="lfoot" id="lineFoot">กำลังโหลด…</div>
   </section>
@@ -565,6 +627,7 @@
   <div id="soBody" hidden>
     <div class="sost" id="soStat"></div>
     <div class="sobar2" id="soBar" aria-hidden="true" hidden></div>
+    <div class="callwrap" id="callB"></div>
     <div id="soPend"></div>
     <div class="sodh" id="soDoneH"></div>
     <div id="soDone"></div>
@@ -610,6 +673,12 @@
       <div class="line" id="rowIncD"><span>เด้งหลังกดส่ง<small>เผื่อเวลารถเดินทาง</small></span><span class="step"><button data-act="incd-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="incdV" style="min-width:76px;text-align:center">0</b><button data-act="incd+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
       <div class="line"><span>รับเลือดแล้ว</span><button class="sw" id="swRecv" data-act="recv" role="switch" aria-label="เตือนเมื่อรับเลือดแล้ว"></button></div>
     </div>
+  </section>
+
+  <section>
+    <h4>ตามให้ไปรับเลือด</h4>
+    <div class="line"><span>มีปุ่มตาม<small>เครื่องคนส่ง กดแล้วเครื่องรับเด้งเตือน</small></span><button class="sw" id="swCallS" data-act="calls" role="switch" aria-label="แสดงปุ่มตามให้ไปรับเลือด"></button></div>
+    <div class="line"><span>เด้งเมื่อมีคนตาม<small>เครื่องที่ไปรับเลือด</small></span><button class="sw" id="swCallR" data-act="callr" role="switch" aria-label="เด้งเตือนเมื่อมีคนตาม"></button></div>
   </section>
 
   <section class="nso">
@@ -697,6 +766,17 @@
     <div class="nh">กด Enter = รับทราบ</div>
   </div>
 </div>
+<!-- ตามให้ไปรับเลือด (คนส่งกดตามมาจากอีกเครื่อง) -->
+<div id="call" role="alert" aria-live="assertive">
+  <div class="ccard">
+    <div class="chd">
+      <div class="cbell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+      <div class="ctt"><b>ตามให้ไปรับเลือด</b><i id="callS"></i></div>
+    </div>
+    <div class="cchips" id="callL"></div>
+    <button class="cok" id="callOk" onclick="callAck()">รับทราบ<small>Enter</small></button>
+  </div>
+</div>
 <div id="rcv" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -713,6 +793,8 @@ const DEFAULTS = {
   nudgeDur: 2,                // ป๊อปอัปค้างกี่นาที
   incoming: false,            // เด้งเตือนเมื่อมีเลือดส่งมา (เปิดเฉพาะเครื่องที่ไปรับเลือด)
   incDelay: 0,                // เด้งหลังกดส่งกี่นาที (เผื่อเวลารถเดินทาง)
+  callSend: false,            // เครื่องคนส่ง: มีปุ่ม "ตามให้ไปรับเลือด"
+  callRecv: false,            // เครื่องรับ: เด้งเมื่อมีคนตาม
   recvAlert: false            // การ์ด "รับเลือดแล้ว" เมื่อมีคนกดรับในไลน์
 };
 const DAYNAMES = ["อา","จ","อ","พ","พฤ","ศ","ส"];
@@ -741,6 +823,8 @@ function sanitize(c){
   o.nudge = o.nudge === true;
   o.incoming = o.incoming === true;
   o.recvAlert = o.recvAlert === true;
+  o.callSend = o.callSend === true;
+  o.callRecv = o.callRecv === true;
   o.m1 = o.m1 === true;
   o.incDelay = Math.min(30, Math.max(0, Math.round(+o.incDelay) || 0));
   o.nudgeOff = Math.min(15, Math.max(-5, Math.round(+o.nudgeOff) || 0));
@@ -757,7 +841,7 @@ function load(){
     if(raw.m1 !== true){                       // ครั้งเดียว: เอารอบ 06:50 ออกจากค่าที่เคยบันทึกไว้ (เพิ่มกลับเองได้ภายหลัง)
       if(Array.isArray(raw.times)) raw.times = raw.times.filter(t => t !== "06:50");
       raw.m1 = true;
-      if(SO && stored===null){ raw.incoming = true; raw.recvAlert = true; }   // ครั้งแรกของโหมดสรุป: เปิดแจ้งเตือนส่ง/รับให้เลย
+      if(SO && stored===null){ raw.incoming = true; raw.recvAlert = true; raw.callRecv = true; }   // ครั้งแรกของโหมดสรุป: เปิดแจ้งเตือนส่ง/รับให้เลย
       const c = sanitize(raw); try{ localStorage.setItem(CFG_KEY, JSON.stringify(c)); }catch(e){}
       return c;
     }
@@ -777,7 +861,7 @@ function setAcked(k,a){
     // เก็บกวาดข้อมูลวันเก่าๆ ไม่ให้สะสม
     for(let i=localStorage.length-1;i>=0;i--){
       const key = localStorage.key(i);
-      if(key && /^brr-(ack|mute|nudge|nb|seen|incp|rseen)-/.test(key) && key.slice(-10) < dayKey(new Date(Date.now()-7*864e5))) localStorage.removeItem(key);
+      if(key && /^brr-(ack|mute|nudge|nb|seen|incp|rseen|callseen|callp)-/.test(key) && key.slice(-10) < dayKey(new Date(Date.now()-7*864e5))) localStorage.removeItem(key);
     }
   }catch(e){}
 }
@@ -1207,7 +1291,7 @@ function tick(){
   } else if(active) hideAlert();
 
   checkNudge(sec, operating, k);
-  renderIncoming();
+  renderIncoming(); renderCall(); renderCallBtn();
 
   if(active && !active.test){
     const left = active.sec - sec;
@@ -1253,6 +1337,8 @@ function renderSettings(){
   $("swLine").setAttribute("aria-checked", cfg.incoming || cfg.recvAlert);
   $("swRecv").classList.toggle("on", cfg.recvAlert);
   $("swRecv").setAttribute("aria-checked", cfg.recvAlert);
+  $("swCallS").classList.toggle("on", cfg.callSend); $("swCallS").setAttribute("aria-checked", cfg.callSend);
+  $("swCallR").classList.toggle("on", cfg.callRecv); $("swCallR").setAttribute("aria-checked", cfg.callRecv);
   $("lineSub").style.display = (cfg.incoming || cfg.recvAlert) ? "" : "none";
   $("rowIncD").style.display = cfg.incoming ? "" : "none";
   $("incdV").textContent = cfg.incDelay===0 ? "ทันที" : "หลัง "+cfg.incDelay+" น.";
@@ -1356,6 +1442,8 @@ $("drawer").addEventListener("click", e=>{
     case "incd+": cfg.incDelay = Math.min(30, cfg.incDelay+1); save(); renderSettings(); renderIncoming(); break;
     case "inc": cfg.incoming = !cfg.incoming; save(); renderSettings(); renderIncoming(); break;
     case "recv": cfg.recvAlert = !cfg.recvAlert; save(); renderSettings(); break;
+    case "calls": cfg.callSend = !cfg.callSend; save(); renderSettings(); renderCallBtn(); break;
+    case "callr": cfg.callRecv = !cfg.callRecv; save(); renderSettings(); if(!cfg.callRecv) hideCall(); else renderCall(); break;
     case "line": { const on = !(cfg.incoming || cfg.recvAlert); cfg.incoming = cfg.recvAlert = on; save(); renderSettings(); renderIncoming(); break; }
     case "nudge": cfg.nudge = !cfg.nudge; save(); renderSettings(); if(!cfg.nudge) hideNudge(); break;
     case "day": {
@@ -1403,6 +1491,7 @@ document.addEventListener("keydown", e=>{
     else if($("sum").classList.contains("open")) closeSum();
   }
   if($("alert").classList.contains("show") && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); ack(); }
+  else if(e.key==="Enter" && $("call").classList.contains("show") && !topOverlay() && !document.activeElement.matches("input,textarea,select,button")){ e.preventDefault(); callAck(); }
   else if(topOverlay()==="inc" && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); incAck(); }
   else if(topOverlay()==="nudge" && (e.key==="Enter" || e.key===" ") && document.activeElement!==$("nuNb")){ e.preventDefault(); nudgeAck(); }
 });
@@ -1537,22 +1626,114 @@ function renderLine(){
   if(lineErr){ foot.innerHTML = ic("warn")+"เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งใน 30 วินาที"+(lineAt?" · ข้อมูลล่าสุด "+lineAt:""); foot.className="lfoot err"; }
   else { foot.innerHTML = ic("sync")+escH(lineAt)+" · ทุก 30 วินาที"; foot.className="lfoot"; }
 }
-function lineOk(rows){
+/* ===== ตามให้ไปรับเลือด: คนส่งกดปุ่ม -> เครื่องรับเด้งเตือนจนกดรับทราบ ===== */
+const CALL_COOL = 60;                          // กันกดซ้ำ (วินาที) ฝั่งเครื่องนี้
+let callShown = 0, callBusy = false, callSig = "", demoCalls = [], callSeq = 0;
+const callPend = () => { try{ const a = JSON.parse(localStorage.getItem("brr-callp-"+dayKey(new Date()))||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
+function normCalls(list){
+  return list.map(c => ({ id: String(c && c.id!=null ? c.id : ""), time: String((c && c.time) || "").slice(0,5), rounds: String((c && c.rounds) || "").replace(/[^0-9,]/g,"") }))
+             .filter(c => c.id && TIME_RE.test(c.time));
+}
+function checkCalls(calls){
+  try{
+    const k = dayKey(new Date());
+    const baseline = localStorage.getItem("brr-callseen-"+k) === null;
+    const seen = getList("brr-callseen-", k), pend = callPend();
+    calls.forEach(c => {
+      const key = c.id+"|"+c.time; if(seen.includes(key)) return;
+      seen.push(key);
+      if(!baseline && cfg.callRecv) pend.push({key, time:c.time, rounds:c.rounds});
+    });
+    localStorage.setItem("brr-callseen-"+k, JSON.stringify(seen.slice(-200)));
+    localStorage.setItem("brr-callp-"+k, JSON.stringify(pend.slice(-50)));
+  }catch(e){}
+  renderCall();
+}
+function callBeep(){                           // ปี๊บ-ปี๊บ-ปี๊บ แหลม คนละเสียงกับอย่างอื่น
+  const c = audio(); if(!c || c.state!=="running") return;
+  [0,0.22,0.44].forEach(d => {
+    const t = c.currentTime+d, o = c.createOscillator(), g = c.createGain();
+    o.type = "square"; o.frequency.value = 1040;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.28, t+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t+0.17);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.19);
+  });
+}
+function hideCall(){ $("call").classList.remove("show"); document.documentElement.classList.remove("callon"); callShown = 0; }
+function renderCall(){
+  const shown = $("call").classList.contains("show");
+  const pend = cfg.callRecv ? callPend() : [];
+  if(!pend.length){ if(shown) hideCall(); return; }
+  const nums = [...new Set(pend.flatMap(p => String(p.rounds||"").split(",").filter(Boolean)))].sort((a,b)=>a-b);
+  const last = pend[pend.length-1];
+  const html = nums.length ? nums.map(n=>"<span>#"+escH(n)+"</span>").join("") : "<span class=\"t\">มีเลือดรออยู่</span>";
+  if($("callL").innerHTML !== html) $("callL").innerHTML = html;
+  const sub = "ตามเมื่อ "+last.time+(pend.length>1 ? " · ตามมาแล้ว "+pend.length+" ครั้ง" : "");
+  if($("callS").textContent !== sub) $("callS").textContent = sub;
+  if(!shown){ $("call").classList.add("show"); document.documentElement.classList.add("callon"); }
+  if((!shown || pend.length>callShown) && cfg.sound) callBeep();
+  callShown = pend.length;
+}
+function callAck(){
+  try{ localStorage.setItem("brr-callp-"+dayKey(new Date()), "[]"); }catch(e){}
+  hideCall();
+}
+/* ปุ่มตาม (ต้นทาง) */
+const callWait = () => { try{ const t = +localStorage.getItem("brr-callat")||0; return Math.max(0, Math.ceil(CALL_COOL - (Date.now()-t)/1000)); }catch(e){ return 0; } };
+const callRounds = () => (lineRows||[]).filter(r => !r.recv && !isSelfRow(r)).map(r => r.n).filter(n => n!=null && n!=="");
+function renderCallBtn(){
+  const pend = lineRows ? callRounds().length || (lineRows||[]).some(r => !r.recv && !isSelfRow(r)) : false;
+  const on = cfg.callSend && !!lineRows && pend;
+  const w = callWait();
+  const sig = !on ? "" : (callBusy ? "busy" : (w>0 ? "w"+w : "ok"));
+  if(sig === callSig) return;
+  callSig = sig;
+  const ic = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+  const html = !on ? "" : '<button class="callbtn" type="button" onclick="sendCall()"'+((callBusy||w>0)?' disabled':'')+'>'+ic+
+    (callBusy ? "กำลังส่ง…" : (w>0 ? "ตามแล้ว · กดได้อีกใน "+w+" วิ" : "ตามให้ไปรับเลือด"))+'</button>';
+  ["callA","callB"].forEach(id => { $(id).innerHTML = html; });
+}
+function sendCall(){
+  if(callBusy || callWait()>0 || !cfg.callSend) return;
+  const rounds = callRounds().join(",");
+  const done = ok => {
+    callBusy = false;
+    if(ok){ try{ localStorage.setItem("brr-callat", String(Date.now())); }catch(e){} toast("ตามแล้ว"); }
+    else toast("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง");
+    callSig = ""; renderCallBtn();
+  };
+  callBusy = true; callSig = ""; renderCallBtn();
+  if(DEMO){
+    const n = new Date(); demoCalls.push({id:demoCalls.length+1, time:pad(n.getHours())+":"+pad(n.getMinutes()), rounds});
+    setTimeout(()=>{ done(true); checkCalls(normCalls(demoCalls)); }, 300); return;
+  }
+  if(!LINE_URL){ done(false); return; }
+  const cb = "__brrCall"+(++callSeq), sc = document.createElement("script");
+  let fin = false;
+  const end = ok => { if(fin) return; fin = true; clearTimeout(to); delete window[cb]; sc.remove(); done(ok); if(ok) setTimeout(fetchLine, 400); };
+  const to = setTimeout(()=>end(false), 12000);
+  window[cb] = d => end(!!(d && d.ok));
+  sc.onerror = () => end(false);
+  sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + "action=call&rounds="+encodeURIComponent(rounds)+"&callback="+cb+"&_="+Date.now();
+  document.head.appendChild(sc);
+}
+function lineOk(rows, calls){
   lineRows = rows; lineErr = false;
   checkIncoming(rows); checkReceived(rows);
+  if(Array.isArray(calls)) checkCalls(normCalls(calls));
+  renderCallBtn();
   const d=new Date(); lineAt = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   renderLine(); if(SO) renderSO();
 }
 function lineFail(){ lineErr = true; renderLine(); if(SO) renderSO(); }
 function fetchLine(){
-  if(DEMO){ lineOk(normRows(demoRows())); return; }
+  if(DEMO){ lineOk(normRows(demoRows()), demoCalls); return; }
   if(!LINE_URL || lineBusy) return;
   lineBusy = true;
   const cb = "__brrLine"+(++lineSeq), sc = document.createElement("script");
   let done = false;
   const end = ok => { if(done) return; done = true; lineBusy = false; clearTimeout(to); delete window[cb]; sc.remove(); if(!ok) lineFail(); };
   const to = setTimeout(()=>end(false), 12000);
-  window[cb] = d => { try{ if(d && d.ok && Array.isArray(d.rows)){ lineOk(normRows(d.rows)); end(true); } else end(false); }catch(e){ end(false); } };
+  window[cb] = d => { try{ if(d && d.ok && Array.isArray(d.rows)){ lineOk(normRows(d.rows), d.calls); end(true); } else end(false); }catch(e){ end(false); } };
   sc.onerror = () => end(false);
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + "action=today&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
@@ -1621,7 +1802,7 @@ function soTick(){                         // ทุกวินาทีแท�
   $("soDate").textContent = n.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
   if(m !== soMin){ soMin = m; renderSO(); }                  // นาทีเปลี่ยน: อัปเดตเวลารอ/สี
   $("soSnd").classList.toggle("show", cfg.sound && (!ctx || ctx.state!=="running"));
-  renderIncoming();
+  renderIncoming(); renderCall(); renderCallBtn();
 }
 if(SO){ window.addEventListener("resize", ()=>{ soScale(); renderSO(); }); soScale(); }
 
