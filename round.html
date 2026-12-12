@@ -173,6 +173,24 @@
     box-shadow:0 4px 0 var(--red-d)}
   .hok:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
 
+
+  /* เตือนให้กดส่งในไลน์ตอนถึงรอบ */
+  #nudge{display:none;position:fixed;inset:0;z-index:90;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:20px}
+  #nudge.show{display:flex}
+  .nbox{background:#fff;border-radius:26px;padding:26px 24px 22px;width:min(380px,100%);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:pop .25s ease-out}
+  .nbox .nt{font-size:22px;font-weight:700;color:#A8620A;margin:0}
+  .nbox .ns{font-size:15.5px;line-height:1.6;color:#6B6B70;margin:6px 0 0}
+  .nbox .nb2{display:flex;gap:10px;margin-top:20px}
+  .nbox button{flex:1;height:50px;border-radius:14px;font-size:16.5px;font-weight:700;cursor:pointer;border:0}
+  .nbox .nok{background:linear-gradient(#3A3A40,#26262B);color:#fff;box-shadow:0 4px 0 #111,0 8px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+  .nbox .nnb{background:linear-gradient(#FFFFFF,#F1F1F3);color:#3A3A3E;box-shadow:0 4px 0 #D6D6DC,0 8px 14px rgba(0,0,0,.08),inset 0 1px 0 #fff}
+  .nbox button:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+  .nbox button:focus-visible{outline:4px solid rgba(227,160,58,.4);outline-offset:3px}
+  .nbox .nh{font-size:12.5px;color:#9A9AA0;margin-top:12px}
+  #toast{position:fixed;left:50%;bottom:max(84px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:130;background:#26262B;color:#fff;
+    font-size:14px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   /* ป๊อปอัพเตือน */
   #alert{display:none;position:fixed;inset:0;z-index:99;background:rgba(20,20,22,.8);align-items:center;justify-content:center;padding:20px}
   #alert.show{display:flex}
@@ -204,42 +222,60 @@
   .sh h2{margin:0;font-size:19px;font-weight:700}
   .sh .rt{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
   .sh .rbtn{width:36px;height:36px;display:none}
-  .hero{margin:12px 0 14px;border-radius:18px;background:#F6F6F7;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .hero.w{background:#FFF4DE} .hero.ok{background:#E8F3EA}
-  .hero .hl{display:flex;align-items:center;gap:12px;min-width:0}
-  .hero .hi{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#B9770E;flex:none}
-  .hero.ok .hi{color:#2E8B57} .hero .hi .si{width:24px;height:24px}
-  .hero .big{font:700 46px/1 "Num",sans-serif;color:#B9770E;font-variant-numeric:tabular-nums}
-  .hero.ok .big{color:#2E8B57}
-  .hero .ht{font-size:14px;color:#8A5A00;margin-top:3px} .hero.ok .ht{color:#2E6B47}
-  .hero .hr{display:flex;gap:16px}
-  .hs{text-align:center;color:#6B6B70} .hs b{display:flex;align-items:center;gap:5px;justify-content:center;font:700 22px/1.1 "Num",sans-serif;color:#1E1E1E;font-variant-numeric:tabular-nums}
-  .hs .si{width:17px;height:17px;color:#9A9A9F} .hs span{font-size:12px}
-  .sec{display:flex;align-items:center;gap:6px;font-size:13px;color:#8A8A90;font-weight:700;margin:4px 2px 8px}
-  .sec .si{width:15px;height:15px}
+  /* หน้าสรุป: แบนเนอร์สถานะ + แถวมีป้ายสี */
+  .hero{--c:#2E6B47;--bg:#E8F3EA;margin:12px 0 4px;border-radius:20px;background:var(--bg);color:var(--c);padding:16px 18px 14px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}
+  .hero.g{--c:#6B5A2E;--bg:#F5F2EA} .hero.y{--c:#9A5B05;--bg:#FFF2D9} .hero.rd{--c:#B3392F;--bg:#FCE9E7} .hero.ok{--c:#2E6B47;--bg:#E8F3EA}
+  .hero .hl{min-width:0}
+  .hero .hlab{font-size:13px;font-weight:600;opacity:.8}
+  .hero .hnum{display:flex;align-items:baseline;gap:8px;margin-top:1px}
+  .hero .hnum b{font:500 50px/1 "Num",sans-serif;font-variant-numeric:tabular-nums}
+  .hero .hnum span{font-size:18px;font-weight:600}
+  .hero .hmsg{font-size:24px;font-weight:700;line-height:1.2;margin-top:2px}
+  .hero .hsub{font-size:13.5px;margin-top:5px;opacity:.88}
+  .hero .hside{display:flex;gap:18px;text-align:center}
+  .hero .hside div{display:flex;flex-direction:column;align-items:center;gap:1px}
+  .hero .hside b{display:flex;align-items:center;gap:6px;font:700 26px/1.1 "Num",sans-serif;font-variant-numeric:tabular-nums;color:#1E1E1E}
+  .hero .hside .si{width:18px;height:18px;color:#9A9AA0;opacity:.95}
+  .hero .hside span{font-size:12.5px;opacity:.85}
+  .hero .hbar{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:12px}
+  .hero .hbar i{display:block;height:100%;border-radius:3px;background:var(--c);opacity:.85}
   #lineList{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:0 2px 4px;max-height:min(58vh,540px);
     scrollbar-width:thin;scrollbar-color:#D5D5DA transparent}
-  .w{flex:none;border-radius:16px;border:1px solid var(--line);padding:11px 13px 12px;margin-bottom:8px;background:#fff}
-  .w .r1{display:flex;align-items:center;gap:9px;font-size:16px}
-  .w .no{font:700 18px "Num",sans-serif} .w .tm{font:500 16px "Num",sans-serif;color:#3A3A3E;font-variant-numeric:tabular-nums}
-  .mi{display:inline-flex;align-items:center;color:#55555A} .mi .si{width:19px;height:19px}
-  .w .pl{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;border-radius:999px;padding:4px 11px 4px 9px;white-space:nowrap}
-  .w .pl .si{width:15px;height:15px}
-  .w .nm{display:flex;align-items:center;gap:6px;margin:7px 0 9px;font-size:14.5px;color:#55555A;min-width:0}
-  .w .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bar{height:6px;border-radius:3px;background:#F0F0F2;overflow:hidden} .bar i{display:block;height:100%;border-radius:3px}
-  .w.g .pl{background:#E5F1E8;color:#477653} .w.g i{background:#78A985}
-  .w.y .pl{background:#FFF1DF;color:#956B35} .w.y i{background:#E5B66F}
-  .w.rd .pl{background:#FBE8EC;color:#A64D5B} .w.rd i{background:#D98294}
-  .dn{flex:none;display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:0 11px;padding:9px 4px;border-top:1px solid #F3F3F5}
-  .dn:first-of-type{border-top:0}
-  .dn .ck{width:22px;height:22px;border-radius:50%;background:#E5F1E8;color:#477653;display:flex;align-items:center;justify-content:center}
-  .dn .ck .si{width:13px;height:13px;stroke-width:2.6}
-  .dn .l1{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#3A3A3E} .dn .l1 b{font-family:"Num",sans-serif}
-  .dn .l1 .mi .si{width:17px;height:17px}
-  .dn .l2{margin-top:2px;font-size:13.5px;color:#8A8A90;display:flex;align-items:center;gap:6px;min-width:0}
-  .dn .l2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dn .l2 .si{width:14px;height:14px}
-  .dn .rt{font:600 15px "Num",sans-serif;color:#477653;font-variant-numeric:tabular-nums}
+  #lineList > .sec,#lineList > .pr,#lineList > .nbl,#lineList > .dgrp,#lineList > .more{flex:none}
+  .sec{font-size:12.5px;color:#9A9AA0;font-weight:600;margin:20px 4px 8px;display:flex;align-items:center;gap:8px}
+  .sec em{font-style:normal;font:600 11.5px "Num",sans-serif;color:#7A7A80;background:#F0F0F2;border-radius:999px;padding:1px 8px}
+  .pr{--c:#477653;--bg:#E9F3EC;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;
+    padding:12px 14px 12px 15px;margin-bottom:8px;border:1px solid #ECECEF;border-left:4px solid var(--c);border-radius:16px;background:#fff;overflow:hidden}
+  .pr.y{--c:#B9770E;--bg:#FFF1D6} .pr.rd{--c:#C0392B;--bg:#FCE9E7}
+  .pr .rail{display:none}
+  .pr .bd{min-width:42px;height:38px;padding:0 8px;border-radius:11px;background:var(--bg);color:var(--c);display:flex;align-items:center;justify-content:center;font:600 16px "Num",sans-serif}
+  .pr .tm{font:600 18px "Num",sans-serif;color:#26262A;font-variant-numeric:tabular-nums;line-height:1.2}
+  .pr .nm{margin-top:1px;font-size:14px;color:#7A7A80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pr .wt{text-align:right;line-height:1.2} .pr .wt b{display:block;font-size:17px;font-weight:700;color:var(--c);white-space:nowrap}
+  .pr .wt small{font-size:12px;color:#9A9AA0}
+  .nbl{display:flex;align-items:baseline;gap:10px;padding:10px 14px;margin-bottom:8px;border-radius:14px;background:#F6F6F7;color:#7A7A80;font-size:13.5px}
+  .nbl b{font:600 14px "Num",sans-serif;color:#55555A}
+  .dgrp{background:#F7F7F8;border-radius:16px;padding:2px 14px}
+  .dn{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:11px 0;border-top:1px solid #ECECEF;color:#7A7A80;font-size:14px}
+  .dn:first-child{border-top:0}
+  .dn .dot{width:8px;height:8px;border-radius:50%;background:#78A985}
+  .dn .l1{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .dn .l1 b{font:600 14.5px "Num",sans-serif;color:#3A3A3E} .dn .tm{font:400 14.5px "Num",sans-serif;font-variant-numeric:tabular-nums}
+  .dn .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .dn .rt{font:600 14.5px "Num",sans-serif;font-variant-numeric:tabular-nums;color:#477653}
+  .dn .rt.cl{font:500 13.5px sans-serif;color:#9A9AA0}
+  .more{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:12px;background:#F0F0F2;color:#55555A;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+  .more:active{background:#E6E6EA}
+  @media (max-height:800px){
+    .hero{padding:11px 16px 11px;margin-top:8px}
+    .hero .hnum b{font-size:38px} .hero .hnum span{font-size:16px} .hero .hmsg{font-size:21px}
+    .hero .hsub{margin-top:2px;font-size:13px} .hero .hside b{font-size:21px}
+    .hero .hbar{margin-top:8px;height:5px}
+    .sec{margin:14px 4px 6px}
+    .pr{padding:9px 12px 9px 13px;margin-bottom:6px} .pr .bd{height:34px} .pr .tm{font-size:17px}
+    .dn{padding:8px 0}
+  }
   .lmsg{margin:auto;padding:28px 12px;color:var(--muted);font-size:15px;text-align:center}
   .lmsg.err{color:var(--red)}
   .lfoot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -338,7 +374,7 @@
 
 <div class="app">
   <!-- ซ้าย: หน้าปัดนับถอยหลังรอบถัดไป -->
-  <div class="tag hide" id="roundTag"><span>รถรอบ</span><b id="roundTagT">--:--</b></div>
+  <div class="tag hide" id="roundTag"><span>รอบ</span><b id="roundTagT">--:--</b></div>
   <section class="left">
     <div class="dialwrap"><svg id="dial" class="dial" viewBox="0 0 400 400" role="img" aria-label="หน้าปัดนับถอยหลังรอบถัดไป"></svg></div>
     <div class="btns">
@@ -401,6 +437,9 @@
       </span></div>
     <div class="line"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
     <div class="line"><span>เสียงกดปุ่ม</span><button class="sw" id="swClick" data-act="click" role="switch" aria-label="เสียงกดปุ่ม"></button></div>
+    <div class="line"><span>เตือนให้กดส่งในไลน์<small>ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
+    <div class="line" id="rowNoff"><span>เด้งเมื่อ</span><span class="step"><button data-act="noff-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="noffV" style="min-width:64px;text-align:center">0</b><button data-act="noff+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
+    <div class="line" id="rowNdur"><span>ค้างหน้าจอ</span><span class="step"><button data-act="ndur-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="ndurV" style="min-width:64px;text-align:center">0</b><button data-act="ndur+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
   </section>
 
   <section>
@@ -463,11 +502,22 @@
 <!-- ป๊อปอัพเตือน -->
 <div id="alert" role="alertdialog" aria-label="ใกล้ถึงรอบส่งเลือด">
   <div class="abox">
-    <div class="tag" id="aTag"><span>รถรอบ</span><b id="aTagT">--:--</b></div>
+    <div class="tag" id="aTag"><span>รอบ</span><b id="aTagT">--:--</b></div>
     <div class="dialwrap"><svg id="adial" class="dial" viewBox="0 0 400 400"></svg></div>
     <button class="ok" id="okBtn" onclick="ack()">รับทราบ</button>
   </div>
 </div>
+
+<!-- เตือนให้กดส่งในไลน์ตอนถึงรอบ -->
+<div id="nudge" role="alertdialog" aria-label="ถึงรอบรถแล้ว">
+  <div class="nbox">
+    <p class="nt" id="nuT">ถึงรอบ --:-- แล้ว</p>
+    <p class="ns">มีเลือดส่งไหม<br>อย่าลืมกดส่งในไลน์</p>
+    <div class="nb2"><button class="nok" id="nuOk" onclick="nudgeAck()">รับทราบ</button><button class="nnb" id="nuNb" onclick="nudgeNone()">ไม่มีเลือด</button></div>
+    <div class="nh" id="nuH">กด Enter = รับทราบ · ปิดเองใน 2 นาที</div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===== ค่าเริ่มต้น (รอบรถสาขาเกาะหวาย) ===== */
@@ -476,7 +526,10 @@ const DEFAULTS = {
   lead: 10,                   // เตือนก่อนกี่นาที
   days: [0,1,2,3,4,5,6],      // วันที่เปิดทำการ (0=อาทิตย์ ... 6=เสาร์)
   sound: true,
-  click: true                 // เสียงคลิกตอนกดปุ่ม
+  click: true,                // เสียงคลิกตอนกดปุ่ม
+  nudge: false,               // เตือนให้กดส่งในไลน์ตอนถึงรอบ (ปิดไว้ก่อน)
+  nudgeOff: 0,                // เด้งหลังเวลารอบกี่นาที (ติดลบ = ก่อนรอบ)
+  nudgeDur: 2                 // ป๊อปอัปค้างกี่นาที
 };
 const DAYNAMES = ["อา","จ","อ","พ","พฤ","ศ","ส"];
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -501,6 +554,9 @@ function sanitize(c){
   o.days  = Array.isArray(o.days) ? [...new Set(o.days.filter(d=>Number.isInteger(d) && d>=0 && d<=6))] : [...DEFAULTS.days];
   o.sound = o.sound !== false;
   o.click = o.click !== false;
+  o.nudge = o.nudge === true;
+  o.nudgeOff = Math.min(15, Math.max(-5, Math.round(+o.nudgeOff) || 0));
+  o.nudgeDur = Math.min(10, Math.max(1, Math.round(+o.nudgeDur) || DEFAULTS.nudgeDur));
   return o;
 }
 function load(){
@@ -519,7 +575,7 @@ function setAcked(k,a){
     // เก็บกวาดข้อมูลวันเก่าๆ ไม่ให้สะสม
     for(let i=localStorage.length-1;i>=0;i--){
       const key = localStorage.key(i);
-      if(key && /^brr-(ack|mute)-/.test(key) && key.slice(-10) < dayKey(new Date(Date.now()-7*864e5))) localStorage.removeItem(key);
+      if(key && /^brr-(ack|mute|nudge|nb)-/.test(key) && key.slice(-10) < dayKey(new Date(Date.now()-7*864e5))) localStorage.removeItem(key);
     }
   }catch(e){}
 }
@@ -569,7 +625,7 @@ function buildDial(svg){
 const mainDial = buildDial($("dial")), alertDial = buildDial($("adial"));
 
 /* ===== โฟกัส: เมื่อมีหน้าต่างเปิด ฉากหลังกดไม่ได้ + คืนโฟกัสเมื่อปิด ===== */
-const OVERLAYS = ["alert","help","kp","drawer"];          // เรียงจากบนสุดลงล่าง
+const OVERLAYS = ["alert","nudge","help","kp","drawer"];          // เรียงจากบนสุดลงล่าง
 const lastFocus = {};
 function topOverlay(){ return OVERLAYS.find(id=>$(id).classList.contains("show")) || null; }
 function syncInert(){
@@ -627,7 +683,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("button, [role=switch]");
   if(!b || b.disabled || b.getAttribute("aria-disabled")==="true") return;
   const now = performance.now(); if(now - lastClickSnd < 40) return; lastClickSnd = now;
-  clickSnd(b.matches(".hok,.kok,.abox .ok"));
+  clickSnd(b.matches(".hok,.kok,.abox .ok,.nbox .nok"));
 });
 function toggleSound(){ cfg.sound=!cfg.sound; save(); renderSettings(); }
 
@@ -671,6 +727,74 @@ function testAlert(){
   $("aTagT").textContent = "09:15";
   alertDial.set(10/60, true, "10:00", "นาที : วินาที", true);
 }
+
+
+/* ===== เตือนให้กดส่งในไลน์ตอนถึงรอบ (เปิด/ปิดได้ในตั้งค่า) ===== */
+let nudgeAct = null;                         // {time, sec}
+const getList = (p,k) => { try{ return JSON.parse(localStorage.getItem(p+k)||"[]"); }catch(e){ return []; } };
+function addList(p,k,v){
+  try{ const a = getList(p,k); if(!a.includes(v)){ a.push(v); localStorage.setItem(p+k, JSON.stringify(a)); } }catch(e){}
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(()=>t.classList.remove("show"), 3000);
+}
+// มีบันทึกส่งในช่วงรอบนี้แล้วหรือยัง (รู้ได้เมื่อเชื่อมชีตสำเร็จเท่านั้น)
+function hasSendNear(time){
+  if(lineRows===null || lineErr) return false;
+  const rm = Math.round(toSec(time)/60);
+  return lineRows.some(r=>{ const m = toMin(r.send); return m!=null && m>=rm-10 && m<=rm+cfg.nudgeOff+2; });
+}
+function showNudge(a){
+  nudgeAct = a;
+  $("nuT").textContent = cfg.nudgeOff<0 ? "ใกล้ถึงรอบ "+a.time : cfg.nudgeOff>0 ? "รอบ "+a.time+" ออกไปแล้ว" : "ถึงรอบ "+a.time+" แล้ว";
+  $("nuH").textContent = "กด Enter = รับทราบ · ปิดเองใน "+cfg.nudgeDur+" นาที";
+  if(!$("nudge").classList.contains("show")) rememberFocus("nudge");
+  $("nudge").classList.add("show");
+  syncInert();
+  if(cfg.sound) nudgeBeep();
+  try{ window.focus(); }catch(e){}
+  setTimeout(()=>{ try{ $("nuOk").focus({preventScroll:true}); }catch(e){} }, 50);
+}
+function hideNudge(){
+  if(!$("nudge").classList.contains("show")){ nudgeAct = null; return; }
+  $("nudge").classList.remove("show");
+  syncInert(); restoreFocus("nudge");
+  nudgeAct = null;
+}
+function nudgeBeep(){                         // บี๊บสั้นครั้งเดียว เบากว่าเสียงเตือนก่อนถึงรอบ
+  const c = audio(); if(!c || c.state!=="running") return;
+  const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+  o.type = "sine"; o.frequency.value = 660;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.35);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.38);
+}
+function nudgeAck(){
+  if(nudgeAct) addList("brr-nudge-", dayKey(new Date()), nudgeAct.time);
+  hideNudge(); tick();
+}
+function nudgeNone(){
+  if(nudgeAct){
+    const k = dayKey(new Date());
+    addList("brr-nudge-", k, nudgeAct.time); addList("brr-nb-", k, nudgeAct.time);
+    toast("รอบ "+nudgeAct.time+" ไม่มีเลือด");
+  }
+  hideNudge(); tick(); renderLine();
+}
+function checkNudge(sec, operating, k){
+  if(!cfg.nudge || !operating){ if(nudgeAct) hideNudge(); return; }
+  const done = getList("brr-nudge-", k);
+  if(nudgeAct){                                // ครบ 2 นาทีแล้วปิดเอง
+    if(sec >= nudgeAct.sec + cfg.nudgeDur*60){ addList("brr-nudge-", k, nudgeAct.time); hideNudge(); }
+    return;
+  }
+  if(active) return;                           // กำลังมีเตือนก่อนถึงรอบ ให้รอ
+  const t = cfg.times.find(x=>{ const r = toSec(x) + cfg.nudgeOff*60; return sec >= r && sec < r+cfg.nudgeDur*60 && !done.includes(x); });
+  if(!t) return;
+  if(hasSendNear(t)){ addList("brr-nudge-", k, t); toast("รอบ "+t+" มีบันทึกส่งแล้ว"); return; }
+  showNudge({time:t, sec:toSec(t)+cfg.nudgeOff*60});
+}
+const nbHtml = () => getList("brr-nb-", dayKey(new Date())).sort().map(t=>'<div class="nbl"><b>'+t+'</b><span>รอบนี้ไม่มีเลือด</span></div>').join("");
 
 /* ===== ข้อความนับถอยหลัง ===== */
 function fmtFull(d){   // ต่ำกว่า 1 ชม. = นาที:วินาที, ตั้งแต่ 1 ชม. ขึ้นไป = ชม.:นาที (ตัดวินาที)
@@ -769,6 +893,8 @@ function tick(){
     if(!due && active) hideAlert();
   } else if(active) hideAlert();
 
+  checkNudge(sec, operating, k);
+
   if(active && !active.test){
     const left = active.sec - sec;
     $("aTagT").textContent = active.time;
@@ -804,6 +930,11 @@ function renderSettings(){
   $("swSound").setAttribute("aria-checked", cfg.sound);
   $("swClick").classList.toggle("on", cfg.click);
   $("swClick").setAttribute("aria-checked", cfg.click);
+  $("swNudge").classList.toggle("on", cfg.nudge);
+  $("swNudge").setAttribute("aria-checked", cfg.nudge);
+  $("rowNoff").style.display = $("rowNdur").style.display = cfg.nudge ? "" : "none";
+  $("noffV").textContent = cfg.nudgeOff===0 ? "ตรงรอบ" : (cfg.nudgeOff>0 ? "หลัง " : "ก่อน ")+Math.abs(cfg.nudgeOff)+" น.";
+  $("ndurV").textContent = cfg.nudgeDur+" นาที";
   const muted = isMuted(dayKey(new Date()));
   $("swMute").classList.toggle("on", muted);
   $("swMute").setAttribute("aria-checked", muted);
@@ -893,6 +1024,11 @@ $("drawer").addEventListener("click", e=>{
     case "lead+": cfg.lead = Math.min(60, cfg.lead+1); save(); renderSettings(); tick(); break;
     case "sound": cfg.sound = !cfg.sound; save(); renderSettings(); break;
     case "click": cfg.click = !cfg.click; save(); renderSettings(); break;
+    case "noff-": cfg.nudgeOff = Math.max(-5, cfg.nudgeOff-1); save(); renderSettings(); tick(); break;
+    case "noff+": cfg.nudgeOff = Math.min(15, cfg.nudgeOff+1); save(); renderSettings(); tick(); break;
+    case "ndur-": cfg.nudgeDur = Math.max(1, cfg.nudgeDur-1); save(); renderSettings(); break;
+    case "ndur+": cfg.nudgeDur = Math.min(10, cfg.nudgeDur+1); save(); renderSettings(); break;
+    case "nudge": cfg.nudge = !cfg.nudge; save(); renderSettings(); if(!cfg.nudge) hideNudge(); break;
     case "day": {
       const d = +b.dataset.d;
       cfg.days = cfg.days.includes(d) ? cfg.days.filter(x=>x!==d) : [...cfg.days, d];
@@ -938,6 +1074,7 @@ document.addEventListener("keydown", e=>{
     else if($("sum").classList.contains("open")) closeSum();
   }
   if($("alert").classList.contains("show") && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); ack(); }
+  else if(topOverlay()==="nudge" && (e.key==="Enter" || e.key===" ") && document.activeElement!==$("nuNb")){ e.preventDefault(); nudgeAck(); }
 });
 
 /* ===== กันหน้าจอดับ (ถ้าเบราว์เซอร์รองรับ) ===== */
@@ -971,7 +1108,7 @@ const toMin = t => { const m=/^(\d{1,2}):(\d{2})/.exec(t||""); return m ? (+m[1]
 function waitText(min){ if(min<60) return min+" น."; return Math.floor(min/60)+" ชม."+(min%60?" "+(min%60)+" น.":""); }
 
 function normRows(list){
-  return (Array.isArray(list)?list:[]).map(r => {
+  return (Array.isArray(list)?list:[]).filter(r => r && typeof r === "object").map(r => {   // ข้ามแถวว่าง/ไม่ใช่ข้อมูล
     const m = clip(r.method,20);
     return { n: clip(r.n,4), send: clip(r.sendTime,5), method: /ลุง|รถ/.test(m) ? "รถ" : (m||"-"),   // แถวเก่า "รถลุง" แสดงเป็น "รถ"
              sender: clip(r.sender,60), receiver: clip(r.receiver,60), recv: clip(r.recvTime,5) };
@@ -1007,6 +1144,8 @@ const mIcon = m => m==="รถ" ? '<span class="mi" title="รถ" aria-label="�
                  : m==="ถือไปเอง" ? '<span class="mi" title="ถือไปเอง" aria-label="ถือไปเอง">'+ic("walk")+'</span>'
                  : '<span class="mi">'+escH(m)+'</span>';
 
+let doneAll = false;
+function toggleDone(){ doneAll = !doneAll; renderLine(); }
 function renderLine(){
   const list=$("lineList"), foot=$("lineFoot"), hero=$("hero"), hnd=$("sumHnd");
   $("lineDate").textContent = new Date().toLocaleDateString("th-TH",{day:"numeric",month:"short"});
@@ -1017,45 +1156,51 @@ function renderLine(){
   };
   if(!LINE_URL && !DEMO){
     hero.className="hero"; hero.innerHTML=""; hero.style.display="none"; setBadge(0,false);
-    list.innerHTML='<div class="lmsg">ยังไม่ได้เชื่อมต่อระบบไลน์</div>'; foot.innerHTML=""; foot.className="lfoot"; return;
+    list.innerHTML=nbHtml()+'<div class="lmsg">ยังไม่ได้เชื่อมต่อระบบไลน์</div>'; foot.innerHTML=""; foot.className="lfoot"; return;
   }
   hero.style.display="";
   if(lineRows===null){
     hero.className="hero"; hero.innerHTML=""; hero.style.display="none"; setBadge(0,false);
-    list.innerHTML = lineErr ? '<div class="lmsg err">เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งใน 30 วินาที</div>' : '<div class="lmsg">กำลังโหลด…</div>';
+    list.innerHTML = nbHtml() + (lineErr ? '<div class="lmsg err">เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งใน 30 วินาที</div>' : '<div class="lmsg">กำลังโหลด…</div>');
     foot.innerHTML = lineErr ? "" : "กำลังโหลด…"; foot.className="lfoot"; return;
   }
   // ถือไปเอง = ปิดรอบตั้งแต่ตอนส่ง ไม่ต้องรอรับ
   const isSelf = r => /เอง/.test(r.method), closed = r => !!r.recv || isSelf(r);
   const rows=lineRows, got=rows.filter(closed).length, wait=rows.length-got;
   setBadge(wait);
-  hero.className = "hero "+(wait>0?"w":"ok");
+  const rev = rows.slice().reverse();                                  // ล่าสุดอยู่บนสุด (ใช้กับรายการรับแล้ว)
+  const pend = rows.filter(r=>!closed(r)), done = rev.filter(closed);   // รอรับ: เรียงรอบที่รอนานสุดขึ้นก่อน
+  const waitOf = r => { const sm=toMin(r.send); return sm!=null ? Math.max(0,nowMin()-sm) : null; };
+  const clsOf = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");
+  const worst = pend.reduce((m,r)=>Math.max(m, waitOf(r)==null?0:waitOf(r)), 0);
+  hero.className = "hero "+(wait>0 ? clsOf(worst) : "ok");
   hero.innerHTML =
-    '<div class="hl"><div class="hi">'+ic(wait>0?"hour":"check")+'</div><div>'+
-      (wait>0 ? '<div class="big">'+wait+'</div><div class="ht">รอรับ</div>' : '<div class="ht" style="margin:0;font-size:17px;font-weight:700">ไม่มีค้างรับ</div>')+'</div></div>'+
-    '<div class="hr"><div class="hs" title="ส่งแล้ว"><b>'+ic("out")+rows.length+'</b><span>ส่ง</span></div>'+
-    '<div class="hs" title="รับแล้ว"><b>'+ic("inn")+got+'</b><span>รับ</span></div></div>';
-  if(!rows.length){ list.innerHTML='<div class="lmsg">วันนี้ยังไม่มีการส่งเลือด</div>'; }
+    '<div class="hl">'+(wait>0
+      ? '<div class="hlab">ค้างรับ</div><div class="hnum"><b>'+wait+'</b><span>รอบ</span></div><div class="hsub">นานที่สุดรอ '+waitText(worst)+'</div>'
+      : '<div class="hmsg">ไม่มีค้างรับ</div><div class="hsub">'+(rows.length ? 'รับครบทุกรอบแล้ว' : 'วันนี้ยังไม่มีการส่งเลือด')+'</div>')+'</div>'+
+    '<div class="hside"><div title="ส่งแล้ว"><b>'+ic("out")+rows.length+'</b><span>ส่ง</span></div><div title="รับแล้ว"><b>'+ic("inn")+got+'</b><span>รับ</span></div></div>'+
+    (rows.length ? '<div class="hbar" aria-hidden="true"><i style="width:'+Math.round(got/rows.length*100)+'%"></i></div>' : '');
+  if(!rows.length){ list.innerHTML=nbHtml(); }
   else {
-    const rev = rows.slice().reverse();                                  // รอบล่าสุดอยู่บนสุด
-    const pend = rev.filter(r=>!closed(r)), done = rev.filter(closed);
     let h = "";
     if(pend.length){
-      h += '<div class="sec">'+ic("hour")+'รอรับ</div>' + pend.map(r=>{
-        const sm=toMin(r.send), w = sm!=null ? Math.max(0,nowMin()-sm) : null;
-        const cls = w==null||w<30 ? "g" : (w<60 ? "y" : "rd"), pct = w==null?0:Math.min(100,Math.round(w/60*100));
-        return '<div class="w '+cls+'"><div class="r1"><span class="no">#'+escH(r.n)+'</span><span class="tm">'+escH(r.send||"--:--")+'</span>'+mIcon(r.method)+
-          (w!=null?'<span class="pl">'+ic("hour")+waitText(w)+'</span>':'')+'</div>'+
-          '<div class="nm">'+ic("user")+'<span>'+escH(r.sender||"-")+'</span></div>'+
-          '<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+      h += '<div class="sec">รอรับ<em>'+pend.length+'</em></div>' + pend.map(r=>{
+        const w = waitOf(r);
+        return '<div class="pr '+clsOf(w)+'"><i class="rail"></i><span class="bd">#'+escH(r.n)+'</span>'+
+          '<div style="min-width:0"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
+          '<div class="wt">'+(w!=null?'<b>'+waitText(w)+'</b><small>รอรับ</small>':'')+'</div></div>';
       }).join("");
     }
+    h += nbHtml();
     if(done.length){
-      h += '<div class="sec" style="margin-top:'+(pend.length?10:0)+'px">'+ic("check")+'รับแล้ว</div>' + done.map(r=>
-        '<div class="dn"><span class="ck">'+ic("check")+'</span><div style="min-width:0">'+
-        '<div class="l1"><b>#'+escH(r.n)+'</b><span>'+escH(r.send||"--:--")+'</span>'+mIcon(r.method)+'</div>'+
-        '<div class="l2"><span>'+escH(r.sender||"-")+'</span>'+(isSelf(r)&&!r.receiver?'':ic("arrow")+'<span>'+escH(r.receiver||"-")+'</span>')+'</div></div>'+
-        (isSelf(r)&&!r.recv ? '<span class="rt" style="color:#8A8A90;font-weight:500;font-size:13px">ปิดรอบ</span>' : '<span class="rt">'+escH(r.recv)+'</span>')+'</div>').join("");
+      const fold = done.length>5 && !doneAll, shown = fold ? done.slice(0,3) : done;
+      h += '<div class="sec">รับแล้ว<em>'+done.length+'</em></div><div class="dgrp">' + shown.map(r=>{
+        const who = escH(r.sender||"-") + (isSelf(r) ? (r.receiver ? ' → '+escH(r.receiver) : ' · ถือไปเอง') : ' → '+escH(r.receiver||"-"));
+        const closeOnly = isSelf(r) && !r.recv;
+        return '<div class="dn"><span class="dot"></span><div class="l1"><b>#'+escH(r.n)+'</b><span class="tm">'+escH(r.send||"--:--")+'</span><span class="who">'+who+'</span></div>'+
+          '<span class="rt'+(closeOnly?' cl':'')+'">'+(closeOnly ? 'ปิดรอบ' : escH(r.recv))+'</span></div>';
+      }).join("") + '</div>';
+      if(done.length>5) h += '<button class="more" onclick="toggleDone()">'+(doneAll ? 'ย่อ' : 'ดูทั้งหมด ('+done.length+')')+'</button>';
     }
     list.innerHTML = h;
   }
