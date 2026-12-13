@@ -596,10 +596,26 @@
   /* จอแคบ (มือถือ): คอลัมน์เดียว */
   html.so.sonarrow #so{padding:calc(18*var(--p)) calc(18*var(--p)) calc(22*var(--p))}
   html.so.sonarrow .soh h1{font-size:calc(26*var(--p))}
+  /* หัวหน้าสรุปบนจอแคบ: แถวบนชื่อเต็ม / แถวล่างวันที่ซ้าย + ปุ่มกับเวลาขวา */
+  html.so.sonarrow .soh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:calc(4*var(--p)) calc(10*var(--p))}
+  html.so.sonarrow .soh>div:first-child{display:contents}
+  html.so.sonarrow .soh h1{grid-column:1/-1;white-space:nowrap}
+  html.so.sonarrow .soh small{grid-column:1;grid-row:2;margin:0;white-space:nowrap}
+  html.so.sonarrow .soh .sor{grid-column:2;grid-row:2}
   html.so.sonarrow #soClock{font-size:calc(36*var(--p));margin-left:calc(4*var(--p))}
   html.so.sonarrow .sobtn{width:calc(42*var(--p));height:calc(42*var(--p))}
-  html.so.sonarrow .sost{flex-wrap:wrap;gap:calc(14*var(--p)) calc(22*var(--p))}
+  /* จอแคบ: รอบค้างรับ ซ้าย / ส่ง-รับ ชิดขวา แถวเดียวกัน (ตัดคำว่า "แล้ว") */
+  html.so.sonarrow .sost{flex-wrap:nowrap;gap:calc(10*var(--p));padding:0 calc(2*var(--p));min-height:0;justify-content:space-between;align-items:flex-start}
   html.so.sonarrow .sodiv{display:none}
+  html.so.sonarrow .soL{gap:calc(8*var(--p));min-width:0;flex:1 1 auto}
+  html.so.sonarrow .soN{font-size:calc(58*var(--p))}
+  html.so.sonarrow .soNl{font-size:calc(21*var(--p))}
+  html.so.sonarrow .soNl small{font-size:calc(14*var(--p))}
+  html.so.sonarrow .sos{flex:0 0 auto;gap:calc(18*var(--p));margin-left:auto}
+  html.so.sonarrow .sos b{font-size:calc(36*var(--p))}
+  html.so.sonarrow .sos b svg{width:calc(17*var(--p));height:calc(17*var(--p))}
+  html.so.sonarrow .sos span{font-size:calc(14*var(--p))}
+  html.so.sonarrow .sos em{display:none}
   html.so.sonarrow .sobar{width:100%;margin-left:0}
   html.so.sonarrow .soDone{grid-template-columns:repeat(2,minmax(0,1fr))}
   html.so.sonarrow .soPend .pt{min-height:calc(130*var(--p));padding:calc(16*var(--p)) calc(20*var(--p));gap:calc(16*var(--p))}
@@ -1880,7 +1896,7 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
   const B = { n: rows.length, pendN: pw.length, doneN: done.length, cp: pw.length>=3 };
   B.stat = '<div class="soL '+lc+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
     '<div class="sodiv"></div>'+
-    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่งแล้ว</span></div><div><b>'+soIc("inn")+got+'</b><span>รับแล้ว</span></div></div>';
+    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่ง<em>แล้ว</em></span></div><div><b>'+soIc("inn")+got+'</b><span>รับ<em>แล้ว</em></span></div></div>';
   B.bar = rows.length ? '<i style="width:'+Math.round(got/rows.length*100)+'%"></i>' : "";
   B.pend = !pw.length
     ? '<div class="soem'+(rows.length?'':' z')+'" style="grid-column:1/-1"><i>'+soIc(rows.length?"check":"hour")+'</i><div><b>'+
