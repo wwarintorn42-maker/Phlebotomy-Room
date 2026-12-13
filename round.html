@@ -809,6 +809,8 @@
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
+      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” หายเองใน 15 วินาที (เลือดยังค้างที่ปุ่ม “ค้างรับ”) · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
+      <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียง กดซ้ำได้ทุก 60 วินาที · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
@@ -1146,7 +1148,8 @@ function nudgeNone(){
 // seen = แถวที่เคยเห็นแล้ว (ครั้งแรกของวันถือเป็นฐาน ไม่เด้งของเก่า) · incp = แถวที่ยังไม่กดรับทราบ
 const incKey = r => r.n+"|"+r.send;
 const isSelfRow = r => /เอง/.test(r.method);
-let incShown = 0, incSig = "";
+let incShown = 0, incSig = "", incDismissed = "", incTimer = null;
+const INC_SHOW = 15000;                        // การ์ดมีเลือดส่งมา โชว์กี่มิลลิวินาทีแล้วหายเอง (เลือดยังค้างอยู่ที่ปุ่ม "ค้างรับ")
 // แถวที่รอแจ้งเตือน: ยังไม่รับ ไม่ใช่ถือไปเอง และเลยเวลา (เวลากดส่ง + หน่วงที่ตั้งไว้) แล้ว
 function incPending(){
   if(!lineRows) return [];
@@ -1163,6 +1166,7 @@ function incBeep(){                            // ติ๊ง-ต่อง (ข
   });
 }
 function hideInc(){
+  clearTimeout(incTimer);
   if(!$("inc").classList.contains("show")){ incShown = 0; incSig = ""; return; }
   $("inc").classList.remove("show"); stackSync();
   incShown = 0; incSig = "";
@@ -1170,10 +1174,11 @@ function hideInc(){
 function renderIncoming(){
   const shown = $("inc").classList.contains("show");
   const rows = cfg.incoming ? incPending() : [];
-  if(!rows.length){ if(shown) hideInc(); return; }
+  if(!rows.length){ incDismissed = ""; if(shown) hideInc(); return; }
   if($("alert").classList.contains("show")) return;   // รอให้เตือนก่อนถึงรอบปิดก่อน
   rows.sort((a,b)=>(toMin(a.send)||0)-(toMin(b.send)||0));
   const sig = rows.map(incKey).join(",");
+  if(!shown && sig === incDismissed) return;       // หายเองไปแล้ว ไม่เด้งซ้ำจนกว่าจะมีรอบใหม่
   if(sig !== incSig){
     const show = rows.slice(-3).reverse();
     $("incT").textContent = rows.length>1 ? "มีเลือดส่งมา "+rows.length+" รอบ" : "มีเลือดส่งมา";
@@ -1184,7 +1189,12 @@ function renderIncoming(){
   if(!shown){
     $("inc").classList.add("show"); stackSync();
   }
-  if((!shown || rows.length>incShown) && cfg.sound) incBeep();
+  if(!shown || rows.length>incShown){
+    if(cfg.sound) incBeep();
+    incDismissed = "";
+    clearTimeout(incTimer);
+    incTimer = setTimeout(()=>{ incDismissed = incSig; hideInc(); }, INC_SHOW);   // หายเอง แต่ไม่ลบออกจากรายการค้างรับ
+  }
   incShown = rows.length;
 }
 function incAck(){
