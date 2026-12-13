@@ -646,6 +646,10 @@
   #inc .ilist span{font-size:14px;font-weight:600}
   #inc .ilist em{font-size:12px;text-align:left;padding:0}
   .rc .r2{display:block;margin:1px 0 0;font-size:11.5px;color:#8A8A90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* #summary ทุกขนาดจอ (รวมแท็บเล็ตแนวนอน): แถบอัปเดตตรึงที่ขอบล่างของจอ */
+  html.so .sofoot{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:calc(10*var(--p)) 12px calc(10*var(--p) + env(safe-area-inset-bottom,0px));
+    background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
+  html.so #so{padding-bottom:calc(28*var(--p) + 3.2*var(--p)*15 + env(safe-area-inset-bottom,0px))}
   /* #summary บนมือถือ: แถบอัปเดตตรึงที่ขอบล่างของจอ เห็นตลอด */
   html.so.sonarrow .sofoot{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));font-size:12.5px;gap:7px;
     background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
@@ -826,7 +830,7 @@
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
-      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” หายเองใน 15 วินาที (เลือดยังค้างที่ปุ่ม “ค้างรับ”) · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
+      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียง กดซ้ำได้ทุก 60 วินาที · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
@@ -1166,7 +1170,6 @@ function nudgeNone(){
 const incKey = r => r.n+"|"+r.send;
 const isSelfRow = r => /เอง/.test(r.method);
 let incShown = 0, incSig = "", incDismissed = "", incTimer = null;
-const INC_SHOW = 15000;                        // การ์ดมีเลือดส่งมา โชว์กี่มิลลิวินาทีแล้วหายเอง (เลือดยังค้างอยู่ที่ปุ่ม "ค้างรับ")
 // แถวที่รอแจ้งเตือน: ยังไม่รับ ไม่ใช่ถือไปเอง และเลยเวลา (เวลากดส่ง + หน่วงที่ตั้งไว้) แล้ว
 function incPending(){
   if(!lineRows) return [];
@@ -1208,9 +1211,6 @@ function renderIncoming(){
   }
   if(!shown || rows.length>incShown){
     if(cfg.sound) incBeep();
-    incDismissed = "";
-    clearTimeout(incTimer);
-    incTimer = setTimeout(()=>{ incDismissed = incSig; hideInc(); }, INC_SHOW);   // หายเอง แต่ไม่ลบออกจากรายการค้างรับ
   }
   incShown = rows.length;
 }
