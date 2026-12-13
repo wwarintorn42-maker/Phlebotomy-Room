@@ -176,8 +176,6 @@
 
 
   /* เตือนให้กดส่งในไลน์ตอนถึงรอบ */
-  #nudge{display:none;position:fixed;inset:0;z-index:90;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:20px}
-  #nudge.show{display:flex}
   .nbox{background:#fff;border-radius:28px;padding:30px 28px 24px;width:min(500px,100%);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:pop .25s ease-out,shake .6s .25s}
   .nbox .nt{font-size:34px;line-height:1.25;font-weight:700;color:#A8620A;margin:0}
   .nbox .ns{font-size:21px;line-height:1.5;color:#4A4A50;margin:8px 0 0}
@@ -245,14 +243,12 @@
   .sum .sodh span{font-size:calc(19*var(--p))}.sum .sodh button{font-size:calc(17*var(--p));padding:calc(5*var(--p)) calc(16*var(--p))}
   .sum .callwrap{padding:0 calc(2*var(--p));margin:0 0 calc(16*var(--p))}
   /* ตามให้ไปรับเลือด (ปลายทาง): การ์ดมุมจอ ไม่บังงาน ค้างจนกดรับทราบ */
-  #call{display:none;position:fixed;z-index:96;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
-  html.wide #call,html.so:not(.sonarrow) #call{left:auto;right:24px;top:24px;bottom:auto;width:430px}
+  #call{display:none}
   #call.show{display:block;animation:cin .35s cubic-bezier(.2,.9,.3,1.1)}
-  @keyframes cin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-  html.wide #call.show,html.so:not(.sonarrow) #call.show{animation-name:cinr}
+  @keyframes cin{from{opacity:0;transform:translateY(-16px) scale(.97)}to{opacity:1;transform:none}}
+  html.wide #stack>.show,html.so:not(.sonarrow) #stack>.show{animation-name:cinr}
   @keyframes cinr{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
   .ccard{position:relative;overflow:hidden;background:#fff;border-radius:26px;padding:18px 20px 18px 26px;box-shadow:0 22px 60px rgba(40,10,5,.34),0 0 0 1px rgba(176,58,42,.12)}
-  .ccard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(#E0533F,#B03A2A)}
   .chd{display:flex;align-items:center;gap:12px}
   .cbell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#FDE9E6;color:#B03A2A;display:grid;place-items:center}
   .cbell svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 8px;animation:cring 1.6s ease-in-out infinite}
@@ -272,10 +268,8 @@
   .ccard .cok small{font-weight:500;font-size:14px;opacity:.65;margin-left:8px}
   @media (hover:none){.ccard .cok small{display:none}}
   /* มือถือ/จอแคบ: มินิมอล การ์ดแถบเดียวเตี้ยๆ */
-  @media (max-width:699px){
-    #call{left:10px;right:10px}
-    .ccard{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;border-radius:16px;padding:9px 10px 9px 16px;box-shadow:0 10px 28px rgba(40,10,5,.26),0 0 0 1px rgba(176,58,42,.1)}
-    .ccard::before{width:5px}
+  @media all{
+    .ccard{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;border-radius:16px;border-left:5px solid #D4503C;padding:9px 10px 9px 11px;box-shadow:0 10px 28px rgba(40,10,5,.26),0 0 0 1px rgba(176,58,42,.1)}
     .chd{display:contents}
     .cbell{grid-row:1/3;grid-column:1;width:30px;height:30px}.cbell svg{width:16px;height:16px;transform-origin:50% 5px}
     .ctt{grid-row:1;grid-column:2}
@@ -287,7 +281,8 @@
     .ccard .cok{grid-row:1/3;grid-column:3;width:auto;height:38px;margin:0;padding:0 16px;font-size:14.5px;border-radius:11px;box-shadow:none}
     .ccard .cok:active{transform:scale(.97);box-shadow:none}
     .ccard .cok small{display:none}
-    html.callon #toast{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
+  }
+  @media (max-width:699px){
     html.so .callwrap{margin:-10px 0 14px;padding:0 2px}
     html.so .callbtn{font-size:15px;min-height:42px;border-radius:12px;padding:0 14px;gap:10px}
     html.so .callbtn svg{width:19px;height:19px}
@@ -307,8 +302,6 @@
   html.so .callbtn svg{width:calc(25*var(--p));height:calc(25*var(--p))}
   html.so .callbtn::after{font-size:calc(30*var(--p))}
   /* แจ้งเตือนมีเลือดส่งมา */
-  #inc{display:none;position:fixed;inset:0;z-index:85;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:20px}
-  #inc.show{display:flex}
   .nbox .nt.it{color:#26262B}
   .ilist{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;text-align:left}
   .ilist div{display:flex;align-items:center;gap:12px;background:#F5F5F7;border-radius:16px;padding:14px 16px;font-size:24px;font-weight:700;color:#1E1E22}
@@ -316,7 +309,7 @@
   .ilist i{font-style:normal;font-family:"Num",sans-serif;font-variant-numeric:tabular-nums}
   .ilist span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3A3A3E;font-weight:600}
   .ilist em{font-style:normal;text-align:center;color:#6B6B70;font-size:18px;font-weight:600;background:none;padding:2px;width:100%}
-  .ilist .big{flex-direction:column;gap:0;text-align:center;padding:18px 12px 16px;border-radius:20px}
+  .ilist .big_x{flex-direction:column;gap:0;text-align:center;padding:18px 12px 16px;border-radius:20px}
   .ilist .big small{font-size:30px;line-height:1.2;color:#6B6B70;font-weight:600}
   .ilist .big strong{font-family:"Num",sans-serif;font-size:92px;line-height:1.02;color:#A8620A;font-weight:700}
   .ilist .big span{flex:none;max-width:100%;font-size:30px;color:#26262B;margin-top:6px}
@@ -327,18 +320,12 @@
   .subw .step button{width:30px;height:30px}
   .subw .step b{font-size:17px;min-width:62px!important}
   /* การ์ด "รับเลือดแล้ว" */
-  #rcv{position:fixed;z-index:95;display:flex;flex-direction:column;gap:10px;pointer-events:none;top:max(12px,env(safe-area-inset-top));left:12px;right:12px}
-  html.wide #rcv{top:auto;left:auto;right:24px;bottom:24px;width:400px}
-  .rc{pointer-events:auto;cursor:pointer;background:#fff;border-radius:22px;padding:16px 20px 15px;box-shadow:0 18px 50px rgba(0,0,0,.28);border-left:8px solid #1E7A46;animation:rin .3s ease-out}
-  .rc.out{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
-  .rc .r1{display:flex;align-items:baseline;gap:12px}
-  .rc .r1 b{font-size:23px;font-weight:700;color:#1E7A46}
-  .rc .r1 i{font-style:normal;font-size:15px;color:#8A8A90;font-family:"Num",sans-serif}
-  .rc .r2{display:flex;align-items:center;gap:14px;margin-top:6px}
-  .rc .r2 strong{font-family:"Num",sans-serif;font-size:54px;line-height:1;font-weight:700;color:#1E7A46}
-  .rc .r2 span{font-size:20px;font-weight:600;color:#26262B;line-height:1.4}
-  .rc .r2 span em{display:block;font-style:normal;font-weight:500;color:#6B6B70;font-size:18px}
-  @keyframes rin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #rcv{display:flex;flex-direction:column;gap:8px}
+  #rcv:empty{display:none}
+  .rc{cursor:pointer;animation:cin .3s ease-out;display:block}
+  .rc.out{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+  .rc .stt b{color:#1E7A46}
+  .rc .rt{position:absolute;right:12px;top:9px;font:600 12px/1 "Num",sans-serif;color:#8A8A90}
   #toast{position:fixed;left:50%;bottom:max(84px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:130;background:#26262B;color:#fff;
     font-size:14px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -623,6 +610,33 @@
   .sobar2{height:calc(6*var(--p));border-radius:calc(3*var(--p));background:#E6E6EA;overflow:hidden;margin:calc(-8*var(--p)) calc(4*var(--p)) calc(22*var(--p))}
   .sobar2 i{display:block;height:100%;border-radius:calc(3*var(--p));background:#2F7A50;transition:width .5s}
   @media(prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+  /* ===== กองการ์ดแจ้งเตือน (ตามเลือด / มีเลือดส่งมา / ถึงรอบ / รับเลือดแล้ว) ===== */
+  #stack{position:fixed;z-index:96;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  #stack>*,#stack .rc{pointer-events:auto}
+  html.wide #stack,html.so:not(.sonarrow) #stack{left:auto;right:24px;top:24px;width:360px}
+  #inc,#nudge{display:none}
+  #inc.show,#nudge.show{display:block;animation:cin .35s cubic-bezier(.2,.9,.3,1.1)}
+  .scard{position:relative;overflow:hidden;background:#fff;border-radius:16px;border-left:5px solid var(--st,#3A3A40);padding:9px 10px 9px 11px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;
+    box-shadow:0 10px 28px rgba(40,10,5,.22),0 0 0 1px rgba(0,0,0,.07)}
+  .sc-i{--st:#E3A03A}
+  .sc-n{--st:#3A3A40;cursor:pointer}
+  .rc{--st:#2E9A5C}
+  .stt{min-width:0}
+  .stt b{display:block;font-size:14.5px;line-height:1.25;font-weight:700;color:#26262B}
+  .sc-i .stt b{color:#A8620A}
+  .stt i{display:block;font-style:normal;font-size:11.5px;color:#8A8A90;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sbtn{height:34px;padding:0 14px;border:0;border-radius:11px;font:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(#3A3A40,#26262B)}
+  .sbtn.ghost{background:#EEEEF0;color:#2B2B30;font-weight:600}
+  .sbtn:active{transform:scale(.97)}
+  .sbtn:focus-visible{outline:3px solid rgba(227,160,58,.45);outline-offset:2px}
+  #inc .ilist{grid-column:1/-1;margin:5px 0 0;gap:1px}
+  #inc .ilist div{background:none;border-radius:0;padding:0;font-size:14px;gap:8px}
+  #inc .ilist b{font-size:18px;min-width:0;color:#A8620A}
+  #inc .ilist i{font-size:14px;color:#26262B;margin:0;white-space:nowrap}
+  #inc .ilist span{font-size:14px;font-weight:600}
+  #inc .ilist em{font-size:12px;text-align:left;padding:0}
+  .rc .r2{display:block;margin:1px 0 0;font-size:11.5px;color:#8A8A90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -810,37 +824,35 @@
   </div>
 </div>
 
-<!-- เตือนให้กดส่งในไลน์ตอนถึงรอบ -->
-<div id="nudge" role="alertdialog" aria-label="ถึงรอบรถแล้ว">
-  <div class="nbox">
-    <p class="nt" id="nuT">ถึงรอบ --:-- แล้ว</p>
-    <p class="ns">มีเลือดส่งไหม<br>อย่าลืมกดส่งในไลน์</p>
-    <div class="nb2"><button class="nok" id="nuOk" onclick="nudgeAck()">รับทราบ</button><button class="nnb" id="nuNb" onclick="nudgeNone()">ไม่มีเลือด</button></div>
-    <div class="nh" id="nuH">กด Enter = รับทราบ · ปิดเองใน 2 นาที</div>
-  </div>
-</div>
-<!-- มีเลือดส่งมา (ให้เตรียมไปรับ) -->
-<div id="inc" role="alertdialog" aria-label="มีเลือดส่งมา">
-  <div class="nbox">
-    <p class="nt it" id="incT">มีเลือดส่งมา</p>
-    <div class="ilist" id="incL"></div>
-    <p class="ns" style="margin-top:16px;font-weight:600">เตรียมไปรับเลือดได้เลย</p>
-    <div class="nb2"><button class="nok" id="incOk" onclick="incAck()">รับทราบ</button></div>
-    <div class="nh">กด Enter = รับทราบ</div>
-  </div>
-</div>
-<!-- ตามให้ไปรับเลือด (คนส่งกดตามมาจากอีกเครื่อง) -->
-<div id="call" role="alert" aria-live="assertive">
-  <div class="ccard">
-    <div class="chd">
-      <div class="cbell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
-      <div class="ctt"><b>ตามให้ไปรับเลือด</b><i id="callS"></i></div>
+<!-- กองการ์ดแจ้งเตือน: จอกว้างอยู่มุมขวาบน มือถืออยู่ด้านบน ไม่บังหน้าจอ -->
+<div id="stack">
+  <div id="call" role="alert" aria-live="assertive">
+    <div class="ccard">
+      <div class="chd">
+        <div class="cbell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+        <div class="ctt"><b>ตามให้ไปรับเลือด</b><i id="callS"></i></div>
+      </div>
+      <div class="cchips" id="callL"></div>
+      <button class="cok" id="callOk" onclick="callAck()">รับทราบ<small>Enter</small></button>
     </div>
-    <div class="cchips" id="callL"></div>
-    <button class="cok" id="callOk" onclick="callAck()">รับทราบ<small>Enter</small></button>
   </div>
+  <!-- มีเลือดส่งมา (ให้เตรียมไปรับ) -->
+  <div id="inc" role="alert" aria-live="assertive">
+    <div class="scard sc-i">
+      <div class="stt"><b id="incT">มีเลือดส่งมา</b><i>เตรียมไปรับเลือดได้เลย</i></div>
+      <button class="sbtn" id="incOk" onclick="incAck()">รับทราบ</button>
+      <div class="ilist" id="incL"></div>
+    </div>
+  </div>
+  <!-- ถึงรอบรถแล้ว: การ์ดเล็ก มีเสียง หายเอง -->
+  <div id="nudge" role="status" aria-live="polite">
+    <div class="scard sc-n" onclick="nudgeAck()">
+      <div class="stt"><b id="nuT">ถึงรอบ --:-- แล้ว</b><i>มีเลือดส่งไหม · อย่าลืมกดส่งในไลน์</i></div>
+      <button class="sbtn ghost" id="nuNb" onclick="event.stopPropagation();nudgeNone()">ไม่มีเลือด</button>
+    </div>
+  </div>
+  <div id="rcv" role="status" aria-live="polite"></div>
 </div>
-<div id="rcv" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -974,7 +986,7 @@ function buildDial(svg){
 const mainDial = buildDial($("dial")), alertDial = buildDial($("adial"));
 
 /* ===== โฟกัส: เมื่อมีหน้าต่างเปิด ฉากหลังกดไม่ได้ + คืนโฟกัสเมื่อปิด ===== */
-const OVERLAYS = ["alert","nudge","inc","help","kp","drawer"];          // เรียงจากบนสุดลงล่าง
+const OVERLAYS = ["alert","help","kp","drawer"];          // เรียงจากบนสุดลงล่าง
 const lastFocus = {};
 function topOverlay(){ return OVERLAYS.find(id=>$(id).classList.contains("show")) || null; }
 function syncInert(){
@@ -1095,22 +1107,20 @@ function hasSendNear(time){
   const rm = Math.round(toSec(time)/60);
   return lineRows.some(r=>{ const m = toMin(r.send); return m!=null && m>=rm-10 && m<=rm+cfg.nudgeOff+2; });
 }
+const NUDGE_SHOW = 12000;                    // การ์ดถึงรอบ แสดงกี่มิลลิวินาทีแล้วหายเอง
+let nudgeTimer = null;
 function showNudge(a){
   nudgeAct = a;
+  addList("brr-nudge-", dayKey(new Date()), a.time);          // แสดงครั้งเดียวต่อรอบ
   $("nuT").textContent = cfg.nudgeOff<0 ? "ใกล้ถึงรอบ "+a.time : cfg.nudgeOff>0 ? "รอบ "+a.time+" ออกไปแล้ว" : "ถึงรอบ "+a.time+" แล้ว";
-  $("nuH").textContent = "กด Enter = รับทราบ · ปิดเองใน "+cfg.nudgeDur+" นาที";
-  if(!$("nudge").classList.contains("show")) rememberFocus("nudge");
-  $("nudge").classList.add("show");
-  syncInert();
+  $("nudge").classList.add("show"); stackSync();
   if(cfg.sound) nudgeBeep();
-  try{ window.focus(); }catch(e){}
-  setTimeout(()=>{ try{ $("nuOk").focus({preventScroll:true}); }catch(e){} }, 50);
+  clearTimeout(nudgeTimer); nudgeTimer = setTimeout(hideNudge, NUDGE_SHOW);
 }
 function hideNudge(){
-  if(!$("nudge").classList.contains("show")){ nudgeAct = null; return; }
-  $("nudge").classList.remove("show");
-  syncInert(); restoreFocus("nudge");
-  nudgeAct = null;
+  clearTimeout(nudgeTimer); nudgeAct = null;
+  if(!$("nudge").classList.contains("show")) return;
+  $("nudge").classList.remove("show"); stackSync();
 }
 function nudgeBeep(){                         // ติ๊ด 3 ครั้ง ดังชัดแต่นุ่ม คนละเสียงกับเตือนก่อนถึงรอบ (สี่เหลี่ยม 880 Hz)
   const c = audio(); if(!c || c.state!=="running") return;
@@ -1122,7 +1132,6 @@ function nudgeBeep(){                         // ติ๊ด 3 ครั้ง 
   });
 }
 function nudgeAck(){
-  if(nudgeAct) addList("brr-nudge-", dayKey(new Date()), nudgeAct.time);
   hideNudge(); tick();
 }
 function nudgeNone(){
@@ -1155,29 +1164,25 @@ function incBeep(){                            // ติ๊ง-ต่อง (ข
 }
 function hideInc(){
   if(!$("inc").classList.contains("show")){ incShown = 0; incSig = ""; return; }
-  $("inc").classList.remove("show"); syncInert(); restoreFocus("inc");
+  $("inc").classList.remove("show"); stackSync();
   incShown = 0; incSig = "";
 }
 function renderIncoming(){
   const shown = $("inc").classList.contains("show");
   const rows = cfg.incoming ? incPending() : [];
   if(!rows.length){ if(shown) hideInc(); return; }
-  if($("alert").classList.contains("show") || $("nudge").classList.contains("show")) return;   // รอให้เตือนรอบปิดก่อน
+  if($("alert").classList.contains("show")) return;   // รอให้เตือนก่อนถึงรอบปิดก่อน
   rows.sort((a,b)=>(toMin(a.send)||0)-(toMin(b.send)||0));
   const sig = rows.map(incKey).join(",");
   if(sig !== incSig){
     const show = rows.slice(-3).reverse();
     $("incT").textContent = rows.length>1 ? "มีเลือดส่งมา "+rows.length+" รอบ" : "มีเลือดส่งมา";
-    $("incL").innerHTML = rows.length===1
-      ? "<div class=\"big\"><small>รอบที่</small><strong>"+escH(rows[0].n||"-")+"</strong><span><b>"+escH(rows[0].send)+"</b>"+escH(rows[0].sender||"-")+"</span></div>"
-      : show.map(r => "<div><b>#"+escH(r.n||"-")+"</b><i>"+escH(r.send)+"</i><span>"+escH(r.sender||"-")+"</span></div>").join("")
+    $("incL").innerHTML = show.map(r => "<div><b>#"+escH(r.n||"-")+"</b><i>"+escH(r.send)+"</i><span>"+escH(r.sender||"-")+"</span></div>").join("")
       + (rows.length>3 ? "<div><em>และอีก "+(rows.length-3)+" รอบ</em></div>" : "");
     incSig = sig;
   }
   if(!shown){
-    rememberFocus("inc"); $("inc").classList.add("show"); syncInert();
-    try{ window.focus(); }catch(e){}
-    setTimeout(()=>{ try{ $("incOk").focus({preventScroll:true}); }catch(e){} }, 50);
+    $("inc").classList.add("show"); stackSync();
   }
   if((!shown || rows.length>incShown) && cfg.sound) incBeep();
   incShown = rows.length;
@@ -1217,14 +1222,14 @@ function rcvBeep(){                            // ติ๊งเดียว �
 }
 function showRecv(r){
   const box = $("rcv"), mins = (toMin(r.recv)!=null && toMin(r.send)!=null) ? toMin(r.recv)-toMin(r.send) : -1;
-  const el = document.createElement("div"); el.className = "rc";
-  el.innerHTML = '<div class="r1"><b>รับเลือดแล้ว</b><i>'+escH(r.recv)+'</i></div>'
-    + '<div class="r2"><strong>#'+escH(r.n||"-")+'</strong><span>ส่ง '+escH(r.send)+(r.receiver?' · รับโดย '+escH(r.receiver):'')
-    + (mins>=0 ? '<em>ใช้เวลา '+waitText(mins)+'</em>' : '')+'</span></div>';
-  const close = () => { if(!el.parentNode) return; el.classList.add("out"); setTimeout(()=>el.remove(), 260); };
+  const el = document.createElement("div"); el.className = "scard rc";
+  el.innerHTML = '<div class="stt"><b>รับเลือดแล้ว #'+escH(r.n||"-")+'</b></div><span class="rt">'+escH(r.recv)+'</span>'
+    + '<div class="r2" style="grid-column:1/-1">ส่ง '+escH(r.send)+(r.receiver?' · รับโดย '+escH(r.receiver):'')+(mins>=0 ? ' · ใช้เวลา '+waitText(mins) : '')+'</div>';
+  const close = () => { if(!el.parentNode) return; el.classList.add("out"); setTimeout(()=>{ el.remove(); stackSync(); }, 260); };
   el.onclick = close; setTimeout(close, 10000);
   box.appendChild(el);
   while(box.children.length>3) box.firstChild.remove();       // โชว์พร้อมกันไม่เกิน 3 ใบ
+  stackSync();
 }
 function checkReceived(rows){
   try{
@@ -1243,10 +1248,7 @@ function checkReceived(rows){
 function checkNudge(sec, operating, k){
   if(!cfg.nudge || !operating){ if(nudgeAct) hideNudge(); return; }
   const done = getList("brr-nudge-", k);
-  if(nudgeAct){                                // ครบ 2 นาทีแล้วปิดเอง
-    if(sec >= nudgeAct.sec + cfg.nudgeDur*60){ addList("brr-nudge-", k, nudgeAct.time); hideNudge(); }
-    return;
-  }
+  if(nudgeAct) return;                         // การ์ดกำลังโชว์ ปิดเองตามเวลา
   if(active) return;                           // กำลังมีเตือนก่อนถึงรอบ ให้รอ
   const t = cfg.times.find(x=>{ const r = toSec(x) + cfg.nudgeOff*60; return sec >= r && sec < r+cfg.nudgeDur*60 && !done.includes(x); });
   if(!t) return;
@@ -1370,19 +1372,30 @@ function openHelp(){
 }
 function closeHelp(){ $("help").classList.remove("show"); syncInert(); restoreFocus("help"); }
 
+
+/* ===== กองการ์ดแจ้งเตือน: วัดความสูง (ให้หน้าสรุปบนมือถือเลี่ยง) + หลบแผงด้านขวาบนคอม ===== */
+function stackSync(){
+  const st = $("stack"), h = st.offsetHeight;
+  document.documentElement.style.setProperty("--stkh", h>0 ? (h+8)+"px" : "0px");
+}
+function panelSync(){
+  document.documentElement.classList.toggle("panel", $("sum").classList.contains("open") || $("drawer").classList.contains("show"));
+}
+try{ new ResizeObserver(stackSync).observe($("stack")); }catch(e){}
+
 /* ===== ตั้งค่า ===== */
 let resetArmed = false, resetTimer = null;
 function openDrawer(){
   closeSum(false);
   rememberFocus("drawer");
   $("drawer").classList.add("show"); $("scrim").classList.add("show"); $("drawer").setAttribute("aria-hidden","false");
-  syncInert();
+  syncInert(); panelSync();
   setTimeout(()=>{ try{ document.querySelector("#drawer .dh .rbtn").focus({preventScroll:true}); }catch(e){} }, 30);
 }
 function closeDrawer(){
   $("drawer").classList.remove("show"); $("scrim").classList.remove("show"); $("drawer").setAttribute("aria-hidden","true");
   renderSettings();
-  syncInert(); restoreFocus("drawer");
+  syncInert(); restoreFocus("drawer"); panelSync();
 }
 function renderSettings(){
   $("soundBtn").innerHTML = cfg.sound ? ICON.on : ICON.off;
@@ -1405,7 +1418,7 @@ function renderSettings(){
   $("lineSub").style.display = (cfg.incoming || cfg.recvAlert) ? "" : "none";
   $("rowIncD").style.display = cfg.incoming ? "" : "none";
   $("incdV").textContent = cfg.incDelay===0 ? "ทันที" : "หลัง "+cfg.incDelay+" น.";
-  $("rowNoff").style.display = $("rowNdur").style.display = cfg.nudge ? "" : "none";
+  $("rowNoff").style.display = cfg.nudge ? "" : "none"; $("rowNdur").style.display = "none";   // การ์ดถึงรอบหายเองใน 12 วิ ไม่ต้องตั้งแล้ว
   $("noffV").textContent = cfg.nudgeOff===0 ? "ตรงรอบ" : (cfg.nudgeOff>0 ? "หลัง " : "ก่อน ")+Math.abs(cfg.nudgeOff)+" น.";
   $("ndurV").textContent = cfg.nudgeDur+" นาที";
   const muted = isMuted(dayKey(new Date()));
@@ -1554,9 +1567,11 @@ document.addEventListener("keydown", e=>{
     else if($("sum").classList.contains("open")) closeSum();
   }
   if($("alert").classList.contains("show") && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); ack(); }
-  else if(e.key==="Enter" && $("call").classList.contains("show") && !topOverlay() && !document.activeElement.matches("input,textarea,select,button")){ e.preventDefault(); callAck(); }
-  else if(topOverlay()==="inc" && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); incAck(); }
-  else if(topOverlay()==="nudge" && (e.key==="Enter" || e.key===" ") && document.activeElement!==$("nuNb")){ e.preventDefault(); nudgeAck(); }
+  else if(e.key==="Enter" && !topOverlay() && !document.activeElement.matches("input,textarea,select,button")){
+    if($("call").classList.contains("show")){ e.preventDefault(); callAck(); }
+    else if($("inc").classList.contains("show")){ e.preventDefault(); incAck(); }
+    else if($("nudge").classList.contains("show")){ e.preventDefault(); nudgeAck(); }
+  }
 });
 
 /* ===== กันหน้าจอดับ (ถ้าเบราว์เซอร์รองรับ) ===== */
@@ -1687,8 +1702,9 @@ function renderLine(){
   else { foot.innerHTML = ic("sync")+escH(lineAt)+" · ทุก 30 วินาที"; foot.className="lfoot"; }
 }
 /* ===== ตามให้ไปรับเลือด: คนส่งกดปุ่ม -> เครื่องรับเด้งเตือนจนกดรับทราบ ===== */
+const CALL_REPEAT = 10000;                     // เสียงตามดังซ้ำทุกกี่ ms จนกว่าจะกดรับทราบ
 const CALL_COOL = 60;                          // กันกดซ้ำ (วินาที) ฝั่งเครื่องนี้
-let callShown = 0, callBusy = false, callSig = "", demoCalls = [], callSeq = 0;
+let callLastBeep = 0, callShown = 0, callBusy = false, callSig = "", demoCalls = [], callSeq = 0;
 const callPend = () => { try{ const a = JSON.parse(localStorage.getItem("brr-callp-"+dayKey(new Date()))||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };
 function normCalls(list){
   return list.map(c => ({ id: String(c && c.id!=null ? c.id : ""), time: String((c && c.time) || "").slice(0,5), rounds: String((c && c.rounds) || "").replace(/[^0-9,]/g,"") }))
@@ -1735,7 +1751,7 @@ function renderCall(){
   const sub = "ตามเมื่อ "+last.time+(pend.length>1 ? " · ตามมาแล้ว "+pend.length+" ครั้ง" : "");
   if($("callS").textContent !== sub) $("callS").textContent = sub;
   if(!shown){ $("call").classList.add("show"); document.documentElement.classList.add("callon"); }
-  if((!shown || pend.length>callShown) && cfg.sound) callBeep();
+  if(cfg.sound && (!shown || pend.length>callShown || Date.now()-callLastBeep >= CALL_REPEAT)){ callBeep(); callLastBeep = Date.now(); }
   callShown = pend.length;
 }
 function callAck(){
@@ -1901,13 +1917,13 @@ function openSum(){
   if($("drawer").classList.contains("show")) return;
   sumFocusBack = document.activeElement;
   $("sum").classList.add("open"); $("sumScrim").classList.add("show"); document.querySelector(".app").classList.add("dopen");
-  $("sumHnd").setAttribute("aria-expanded","true"); placeSum();
+  $("sumHnd").setAttribute("aria-expanded","true"); placeSum(); panelSync();
   setTimeout(()=>{ try{ $("sumClose").focus({preventScroll:true}); }catch(e){} }, 40);
 }
 function closeSum(restore=true){
   if(!$("sum").classList.contains("open")) return;
   $("sum").classList.remove("open"); $("sumScrim").classList.remove("show"); document.querySelector(".app").classList.remove("dopen");
-  $("sumHnd").setAttribute("aria-expanded","false"); placeSum();
+  $("sumHnd").setAttribute("aria-expanded","false"); placeSum(); panelSync();
   if(restore){ try{ ($("sumHnd")).focus({preventScroll:true}); }catch(e){} }
 }
 $("sumHnd").addEventListener("click", openSum);
