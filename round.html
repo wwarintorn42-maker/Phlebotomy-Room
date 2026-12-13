@@ -651,6 +651,9 @@
     background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
   html.so.sonarrow .sofoot i{width:7px;height:7px}
   html.so.sonarrow #so{padding-bottom:calc(22*var(--p) + 42px + env(safe-area-inset-bottom,0px))}
+  /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
+  html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
