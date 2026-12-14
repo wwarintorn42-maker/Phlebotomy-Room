@@ -671,6 +671,58 @@
     background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
   html.so.sonarrow .sofoot i{width:7px;height:7px}
   html.so.sonarrow #so{padding-bottom:calc(22*var(--p) + 42px + env(safe-area-inset-bottom,0px))}
+
+  /* ===== ปุ่มส่ง/รับเลือดในแอป ===== */
+  .actbar{flex:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .actbar:empty{display:none}
+  .sum .actbar{padding-left:2px;padding-right:2px}
+  .aname{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0 2px 8px}
+  .aname svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .aname b{color:#4A4A50;font-weight:600}
+  .aname button{border:0;background:none;color:#4A4A50;font:inherit;text-decoration:underline;padding:0 0 0 4px;cursor:pointer}
+  .arow{display:flex;gap:10px}
+  .abtn{flex:1;min-width:0;height:48px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  .abtn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .abtn.s{background:#1D1D20}.abtn.r{background:#2F7A50}
+  .abtn:active{transform:scale(.98)}
+  .abtn:disabled{background:#E6E6EA;color:#A0A0A6;cursor:default;transform:none}
+  html:not(.so) #actB{display:none}
+  html.so #actA{display:none}
+  html.so .actbar{position:fixed;left:0;right:0;bottom:var(--sofh,42px);z-index:6;margin:0;padding:calc(10*var(--p)) calc(14*var(--p));background:rgba(246,246,248,.96);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
+  html.so .aname,html.so .arow{max-width:calc(620*var(--p));margin-left:auto;margin-right:auto}
+  html.so .aname{font-size:calc(14*var(--p));margin-bottom:calc(8*var(--p))}
+  html.so .abtn{height:calc(56*var(--p));font-size:calc(20*var(--p));border-radius:calc(16*var(--p));gap:calc(10*var(--p))}
+  html.so .abtn svg{width:calc(23*var(--p));height:calc(23*var(--p))}
+  html.so.hasact #so{padding-bottom:calc(28*var(--p) + 3.2*var(--p)*15 + env(safe-area-inset-bottom,0px) + var(--acth,0px))}
+  html.so.sonarrow.hasact #so{padding-bottom:calc(22*var(--p) + 42px + env(safe-area-inset-bottom,0px) + var(--acth,0px))}
+  #act{display:none;position:fixed;inset:0;z-index:75;background:rgba(20,20,22,.4);align-items:flex-end;justify-content:center;padding:8px}
+  #act.show{display:flex}
+  .abox{width:100%;max-width:420px;max-height:calc(100vh - 16px);overflow:auto;background:#fff;border-radius:24px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 40px rgba(0,0,0,.2);animation:sheet .25s ease-out}
+  @media(min-width:600px){ #act{align-items:center} .abox{width:380px;box-shadow:0 24px 70px rgba(0,0,0,.3)} .abox .kgrab{display:none} }
+  .at{font-size:20px;font-weight:700;line-height:1.3}
+  .as{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .seg{display:flex;background:#F1F1F3;border-radius:12px;padding:3px;margin-top:14px}
+  .seg button{flex:1;height:42px;border:0;background:none;border-radius:10px;font:inherit;font-size:15px;color:#6A6A70;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+  .seg button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .seg button.on{background:#fff;color:#1D1D20;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .ahint{min-height:18px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .aopts{display:grid;gap:8px;margin-top:14px;max-height:42vh;overflow-y:auto}
+  .aopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid #E6E6EA;background:#fff;border-radius:14px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+  .aopt .no{flex:none;width:46px;font-size:24px;font-weight:700;color:#B03A2A}
+  .aopt b{display:block;font-size:19px;line-height:1.2}
+  .aopt small{display:block;color:var(--muted);font-size:13px;margin-top:1px}
+  .aopt .ck{margin-left:auto;width:22px;height:22px;opacity:0}
+  .aopt .ck svg{width:22px;height:22px;fill:none;stroke:#2F7A50;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .aopt.sel{border-color:#2F7A50;background:#F1F8F4}.aopt.sel .ck{opacity:1}
+  .aempty{margin-top:16px;padding:22px 0;text-align:center;color:var(--muted);font-size:15px}
+  .ain{width:100%;height:50px;margin-top:14px;border:1.5px solid #D8D8DD;border-radius:12px;padding:0 14px;font:inherit;font-size:18px;color:var(--ink);background:#fff;outline:none}
+  .ain:focus{border-color:#1D1D20}
+  .aerr{margin-top:10px;font-size:13.5px;color:#B03A2A}
+  .ago{width:100%;height:52px;margin-top:14px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:700;color:#fff;background:#1D1D20;cursor:pointer}
+  .ago.r{background:#2F7A50}
+  .ago:disabled{opacity:.55;cursor:default}
+  .acx{width:100%;height:44px;margin-top:4px;border:0;background:none;font:inherit;font-size:15px;color:#6A6A70;cursor:pointer}
+  .mini{height:34px;border:1px solid var(--stroke);background:#fff;border-radius:10px;padding:0 14px;font:inherit;font-size:14px;color:#3A3A3C;cursor:pointer;flex:none}
   /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
   html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   button{-webkit-user-select:none;user-select:none}
@@ -717,6 +769,7 @@
     <div class="clab" id="cDoneH" hidden></div>
     <div id="cDone" hidden></div>
     </div>
+    <div class="actbar" id="actA"></div>
     <div class="lfoot" id="lineFoot">กำลังโหลด…</div>
   </section>
   <button class="hnd" id="sumHnd" data-s="off" aria-label="เปิดรายการเลือดที่ส่งวันนี้" aria-expanded="false" title="เลือดที่ส่งวันนี้">
@@ -746,6 +799,7 @@
     <div class="sodh" id="soDoneH"></div>
     <div id="soDone" class="soDone"></div>
   </div>
+  <div class="actbar" id="actB"></div>
   <div class="sofoot" id="soFoot"></div>
 </main>
 
@@ -795,6 +849,12 @@
     <div class="line"><span>เด้งเมื่อมีคนตาม<small>เครื่องที่ไปรับเลือด</small></span><button class="sw" id="swCallR" data-act="callr" role="switch" aria-label="เด้งเตือนเมื่อมีคนตาม"></button></div>
   </section>
 
+  <section>
+    <h4>ส่ง/รับเลือดในแอป</h4>
+    <div class="line"><span>มีปุ่มส่ง/รับ<small>กดแทนไลน์ได้ ลงชีตเดียวกัน</small></span><button class="sw" id="swAct" data-act="act" role="switch" aria-label="แสดงปุ่มส่งเลือดและรับเลือด"></button></div>
+    <div class="line"><span>ชื่อผู้กด<small id="meV"></small></span><button class="mini" type="button" data-act="myname">แก้ชื่อ</button></div>
+  </section>
+
   <section class="nso">
     <h4>วันที่เปิดทำการ</h4>
     <div class="days" id="days"></div>
@@ -817,6 +877,19 @@
     <div class="foot">การตั้งค่าเก็บไว้ในเครื่องนี้ แตะที่เวลาเพื่อแก้ไข</div>
   </section>
 </aside>
+
+<!-- แผงยืนยันส่ง/รับเลือด + ตั้งชื่อผู้กด -->
+<div id="act" role="dialog" aria-label="ส่งหรือรับเลือด" aria-hidden="true">
+  <div class="abox">
+    <div class="kgrab"></div>
+    <div class="at" id="aTitle"></div>
+    <div class="as" id="aSub"></div>
+    <div id="aBody"></div>
+    <div class="aerr" id="aErr" role="alert" hidden></div>
+    <button class="ago" id="aGo" type="button" onclick="actSubmit()"></button>
+    <button class="acx" id="aCx" type="button" onclick="closeAct()">ยกเลิก</button>
+  </div>
+</div>
 
 <!-- แผงแป้นตัวเลขแก้เวลา -->
 <div id="kp" role="dialog" aria-label="แก้เวลารอบรถ" aria-hidden="true">
@@ -848,6 +921,7 @@
       <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียง กดซ้ำได้ทุก 60 วินาที · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
+      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · ลงชีตเดียวกับปุ่มในไลน์ ใช้คู่กันได้ · ถ้ากดผิด ให้ผู้ดูแลลบแถวนั้นในชีต Log</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
@@ -909,6 +983,8 @@ const DEFAULTS = {
   incDelay: 0,                // เด้งหลังกดส่งกี่นาที (เผื่อเวลารถเดินทาง)
   callSend: false,            // เครื่องคนส่ง: มีปุ่ม "ตามให้ไปรับเลือด"
   callRecv: false,            // เครื่องรับ: เด้งเมื่อมีคนตาม
+  act: false,                 // มีปุ่ม "ส่งเลือด / รับเลือด" ในแอป (กดแทน/คู่กับไลน์)
+  me: "",                    // ชื่อผู้กดของเครื่องนี้
   recvAlert: false            // การ์ด "รับเลือดแล้ว" เมื่อมีคนกดรับในไลน์
 };
 const DAYNAMES = ["อา","จ","อ","พ","พฤ","ศ","ส"];
@@ -939,6 +1015,8 @@ function sanitize(c){
   o.recvAlert = o.recvAlert === true;
   o.callSend = o.callSend === true;
   o.callRecv = o.callRecv === true;
+  o.act = o.act === true;
+  o.me = String(o.me==null?"":o.me).replace(/[<>\u0000-\u001f\u007f]/g,"").trim().slice(0,30);
   o.m1 = o.m1 === true;
   o.incDelay = Math.min(30, Math.max(0, Math.round(+o.incDelay) || 0));
   o.nudgeOff = Math.min(15, Math.max(-5, Math.round(+o.nudgeOff) || 0));
@@ -1025,7 +1103,7 @@ function buildDial(svg){
 const mainDial = buildDial($("dial")), alertDial = buildDial($("adial"));
 
 /* ===== โฟกัส: เมื่อมีหน้าต่างเปิด ฉากหลังกดไม่ได้ + คืนโฟกัสเมื่อปิด ===== */
-const OVERLAYS = ["alert","help","kp","drawer"];          // เรียงจากบนสุดลงล่าง
+const OVERLAYS = ["alert","help","act","kp","drawer"];          // เรียงจากบนสุดลงล่าง
 const lastFocus = {};
 function topOverlay(){ return OVERLAYS.find(id=>$(id).classList.contains("show")) || null; }
 function syncInert(){
@@ -1469,6 +1547,8 @@ function renderSettings(){
   $("swRecv").classList.toggle("on", cfg.recvAlert);
   $("swRecv").setAttribute("aria-checked", cfg.recvAlert);
   $("swCallS").classList.toggle("on", cfg.callSend); $("swCallS").setAttribute("aria-checked", cfg.callSend);
+  $("swAct").classList.toggle("on", cfg.act); $("swAct").setAttribute("aria-checked", cfg.act);
+  $("meV").textContent = cfg.me || "ยังไม่ได้ตั้งชื่อ";
   $("swCallR").classList.toggle("on", cfg.callRecv); $("swCallR").setAttribute("aria-checked", cfg.callRecv);
   $("lineSub").style.display = (cfg.incoming || cfg.recvAlert) ? "" : "none";
   $("rowIncD").style.display = cfg.incoming ? "" : "none";
@@ -1574,6 +1654,8 @@ $("drawer").addEventListener("click", e=>{
     case "inc": cfg.incoming = !cfg.incoming; save(); renderSettings(); renderIncoming(); break;
     case "recv": cfg.recvAlert = !cfg.recvAlert; save(); renderSettings(); break;
     case "calls": cfg.callSend = !cfg.callSend; save(); renderSettings(); renderCallBtn(); break;
+    case "act": cfg.act = !cfg.act; save(); renderSettings(); renderAct(); break;
+    case "myname": openAct("name"); break;
     case "callr": cfg.callRecv = !cfg.callRecv; save(); renderSettings(); if(!cfg.callRecv) hideCall(); else renderCall(); break;
     case "line": { const on = !(cfg.incoming || cfg.recvAlert); cfg.incoming = cfg.recvAlert = on; save(); renderSettings(); renderIncoming(); break; }
     case "nudge": cfg.nudge = !cfg.nudge; save(); renderSettings(); if(!cfg.nudge) hideNudge(); break;
@@ -1609,6 +1691,10 @@ document.addEventListener("keydown", e=>{
         else if(!e.shiftKey && cur===last){ e.preventDefault(); first.focus(); }
       }
     }
+  }
+  if(topOverlay()==="act"){                 // แผงยืนยันส่ง/รับ
+    if(e.key==="Escape"){ e.preventDefault(); closeAct(); return; }
+    if(e.key==="Enter" && !document.activeElement.matches("#aCx,.aopt,.seg button")){ e.preventDefault(); actSubmit(); return; }
   }
   if(topOverlay()==="kp"){                  // แผงแป้นตัวเลข: รับเลขจากคีย์บอร์ดด้วย
     if(e.key==="Escape"){ e.preventDefault(); closeKp(); return; }
@@ -1666,6 +1752,7 @@ function normRows(list){
              sender: clip(r.sender,60), receiver: clip(r.receiver,60), recv: clip(r.recvTime,5) };
   });
 }
+let demoSent = [], demoRecv = {};          // ตัวอย่างเดโม: แถวที่กดส่ง/รับในหน้าเดโม
 function demoRows(){
   const t = (h,m)=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
   const c = nowMin();
@@ -1676,7 +1763,7 @@ function demoRows(){
     {n:4,sendTime:t(Math.floor(Math.max(0,c-75)/60),Math.max(0,c-75)%60),method:"รถ",sender:"ธนาวัฒน์ วิริยะสกุลพงษ์ชัย",receiver:"",recvTime:""},
     {n:5,sendTime:t(Math.floor(Math.max(0,c-20)/60),Math.max(0,c-20)%60),method:"รถ",sender:"นฤมล",receiver:"",recvTime:""},
   ];
-  return rows;
+  return rows.concat(demoSent).map(r => demoRecv[r.n] ? Object.assign({}, r, demoRecv[r.n]) : r);
 }
 
 const SI = {
@@ -1856,7 +1943,7 @@ function lineOk(rows, calls){
   lineRows = rows; lineErr = false;
   checkIncoming(rows); checkReceived(rows);
   if(Array.isArray(calls)) checkCalls(normCalls(calls));
-  renderCallBtn();
+  renderCallBtn(); renderAct();
   const d=new Date(); lineAt = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   renderLine(); if(SO) renderSO();
 }
@@ -1874,6 +1961,141 @@ function fetchLine(){
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + "action=today&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
 }
+
+/* ===== ปุ่มส่ง/รับเลือดในแอป (เขียนชีต Log เดียวกับปุ่มในไลน์ ผ่าน Apps Script) ===== */
+const ACT_COOL = 10000;                      // หลังส่งสำเร็จ ปุ่ม "ส่งเลือด" กดไม่ได้กี่มิลลิวินาที (กันกดซ้ำ)
+let actKind = "", actBusy = false, actCid = "", actSel = "", actMethod = "truck", actLast = 0, actNext = "", actSig = null, actSeq = 0;
+const actIc = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
+const meName = () => cfg.me || "";
+const cleanName = v => String(v==null?"":v).replace(/[<>\u0000-\u001f\u007f]/g,"").replace(/^[=+\-@'\s]+/,"").trim().slice(0,30);
+const pendRows = () => (lineRows||[]).filter(r => !r.recv && !isSelfRow(r));          // รอบที่ส่งรถแล้วยังไม่มีคนรับ
+function actSync(){                          // บอกความสูงแถบปุ่ม/แถบอัปเดตให้หน้า #summary เว้นที่ท้ายหน้า
+  const st = document.documentElement.style;
+  st.setProperty("--sofh", ($("soFoot").offsetHeight||0)+"px");
+  st.setProperty("--acth", ($("actB").offsetHeight||0)+"px");
+}
+if(window.ResizeObserver){ const ro = new ResizeObserver(actSync); ro.observe($("soFoot")); ro.observe($("actB")); }
+window.addEventListener("resize", actSync);
+function renderAct(){
+  const on = cfg.act && (!!LINE_URL || DEMO);
+  const pend = pendRows().length, cool = Date.now()-actLast < ACT_COOL;
+  const sig = !on ? "" : [meName(), pend>0, cool].join("|");
+  if(sig === actSig) return;
+  actSig = sig;
+  const me = meName();
+  const html = !on ? "" :
+    '<div class="aname">'+actIc("user")+'<span>'+(me ? 'คุณคือ <b>'+escH(me)+'</b>' : 'ยังไม่ได้ตั้งชื่อ')+'</span>'+
+      '<button type="button" onclick="openAct(\'name\')">'+(me ? 'เปลี่ยน' : 'ตั้งชื่อ')+'</button></div>'+
+    '<div class="arow">'+
+      '<button class="abtn s" type="button" onclick="openAct(\'send\')"'+(cool?' disabled':'')+'>'+actIc("out")+(cool?'ส่งแล้ว':'ส่งเลือด')+'</button>'+
+      '<button class="abtn r" type="button" onclick="openAct(\'recv\')"'+(pend?'':' disabled')+'>'+actIc("inn")+'รับเลือด</button></div>';
+  ["actA","actB"].forEach(id => { $(id).innerHTML = html; });
+  document.documentElement.classList.toggle("hasact", !!on);
+  actSync();
+}
+function openAct(kind){
+  if(actBusy || !$("act")) return;
+  if(kind!=="name" && !meName()){ actNext = kind; kind = "name"; }
+  else if(kind!=="name") actNext = "";
+  actKind = kind;
+  actCid = "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);   // รหัสการกดครั้งนี้ (ลองใหม่ด้วยรหัสเดิม = ไม่บันทึกซ้ำ)
+  actSel = ""; actMethod = "truck";
+  actPaint();
+  rememberFocus("act");
+  $("act").classList.add("show"); $("act").setAttribute("aria-hidden","false"); syncInert();
+  setTimeout(()=>{ try{ const f = kind==="name" ? $("aIn") : ($("aGo").hidden ? $("aCx") : $("aGo")); f.focus({preventScroll:true}); if(kind==="name") f.select(); }catch(e){} }, 40);
+}
+function closeAct(){
+  $("act").classList.remove("show"); $("act").setAttribute("aria-hidden","true");
+  actNext = ""; syncInert(); restoreFocus("act");
+}
+function actSetM(m){ actMethod = m; actPaint(); }
+function actPick(n){ actSel = n; actPaint(); }
+function actPaint(){
+  const t = $("aTitle"), s = $("aSub"), b = $("aBody"), g = $("aGo"), e = $("aErr");
+  const d = new Date(), hm = pad(d.getHours())+":"+pad(d.getMinutes());
+  e.hidden = true; g.hidden = false; g.disabled = false; g.className = "ago";
+  if(actKind==="name"){
+    t.textContent = "ชื่อของคุณ"; s.textContent = "ใช้บันทึกว่าใครกดส่ง/รับ · จำไว้ในเครื่องนี้ เปลี่ยนได้ทีหลัง";
+    b.innerHTML = '<input class="ain" id="aIn" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ชื่อ เช่น สมชาย" aria-label="ชื่อของคุณ" value="'+escH(meName())+'">';
+    g.textContent = "บันทึกชื่อ";
+  }else if(actKind==="send"){
+    t.textContent = "ส่งเลือด"; s.textContent = "เวลา "+hm+" · ผู้กด "+meName();
+    b.innerHTML = '<div class="seg" role="group" aria-label="วิธีส่ง">'+
+      '<button type="button" class="'+(actMethod==="truck"?"on":"")+'" aria-pressed="'+(actMethod==="truck")+'" onclick="actSetM(\'truck\')">'+actIc("truck")+'ไปกับรถ</button>'+
+      '<button type="button" class="'+(actMethod==="self"?"on":"")+'" aria-pressed="'+(actMethod==="self")+'" onclick="actSetM(\'self\')">'+actIc("walk")+'ถือไปเอง</button></div>'+
+      '<div class="ahint">'+(actMethod==="self" ? "ถือไปส่งเอง = ปิดรอบทันที ไม่ต้องมีใครไปรับ" : "ระบบนับรอบและบันทึกเวลาให้อัตโนมัติ")+'</div>';
+    g.textContent = "ยืนยันส่งเลือด";
+  }else{
+    const P = pendRows();
+    if(!P.some(r => String(r.n)===actSel)) actSel = P.length ? String(P[0].n) : "";
+    t.textContent = "รับเลือดรอบไหน"; s.textContent = "แตะเลือกรอบ แล้วกดยืนยัน · ผู้กด "+meName();
+    if(!P.length){ b.innerHTML = '<div class="aempty">ไม่มีรอบที่ค้างรับ</div>'; g.hidden = true; return; }
+    b.innerHTML = '<div class="aopts">'+P.map(r => {
+      const n = String(r.n).replace(/\D/g,""), sel = String(r.n)===actSel, w = soWait(r);
+      return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actPick(\''+n+'\')"><span class="no">#'+escH(n)+'</span>'+
+        '<span><b>'+escH(r.send)+'</b><small>'+escH(r.sender||"-")+(w!=null ? ' · รอ '+waitText(w) : '')+'</small></span>'+
+        '<span class="ck">'+actIc("check")+'</span></button>';
+    }).join("")+'</div>';
+    g.className = "ago r"; g.textContent = "ยืนยันรับเลือด #"+actSel;
+  }
+}
+function actErr(msg){ const e = $("aErr"); e.textContent = msg; e.hidden = false; }
+function actDemo(q){                         // เดโม: จำลองผลโดยไม่เรียกเซิร์ฟเวอร์
+  const d = new Date(), tm = pad(d.getHours())+":"+pad(d.getMinutes());
+  if(q.action==="send"){
+    const n = Math.max(0, ...normRows(demoRows()).map(r => +r.n||0)) + 1;
+    demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+    return {ok:true, dup:false, round:n, time:tm};
+  }
+  demoRecv[q.round] = {receiver:q.name, recvTime:tm};
+  return {ok:true, dup:false, round:+q.round, time:tm};
+}
+function actReq(q, done){
+  if(DEMO){ setTimeout(()=>done(actDemo(q)), 250); return; }
+  if(!LINE_URL){ done(null); return; }
+  const cb = "__brrAct"+(++actSeq), sc = document.createElement("script");
+  let fin = false;
+  const end = d => { if(fin) return; fin = true; clearTimeout(to); delete window[cb]; sc.remove(); done(d); };
+  const to = setTimeout(()=>end(null), 12000);
+  window[cb] = d => end(d && typeof d==="object" ? d : null);
+  sc.onerror = () => end(null);
+  const qs = ["action","name","method","round","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
+  sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + qs + "&callback="+cb+"&_="+Date.now();
+  document.head.appendChild(sc);
+}
+function actSubmit(){
+  if(actBusy) return;
+  if(actKind==="name"){
+    const v = cleanName($("aIn").value);
+    if(!v){ actErr("พิมพ์ชื่อก่อน"); return; }
+    cfg.me = v; save(); renderSettings(); renderAct();
+    const nx = actNext; actNext = "";
+    if(nx){ actKind = nx; actCid = "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); actPaint(); setTimeout(()=>{ try{ ($("aGo").hidden ? $("aCx") : $("aGo")).focus({preventScroll:true}); }catch(e){} }, 30); }
+    else closeAct();
+    return;
+  }
+  const send = actKind==="send";
+  if(!send && !actSel) return;
+  const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid} : {action:"recv", name:meName(), round:actSel, cid:actCid};
+  actBusy = true; $("aGo").disabled = true; $("aGo").textContent = "กำลังบันทึก…"; $("aErr").hidden = true;
+  actReq(q, d => {
+    actBusy = false;
+    if(d && d.ok){
+      closeAct();
+      if(send && !d.dup) actLast = Date.now();
+      toast(d.dup ? "มีบันทึกรอบ #"+d.round+" แล้ว (กดซ้ำ ไม่บันทึกเพิ่ม)" : (send ? "ส่งเลือดรอบ #"+d.round+" แล้ว · "+d.time : "รับเลือดรอบ #"+d.round+" แล้ว"));
+      actSig = null; renderAct();
+      setTimeout(fetchLine, 300);
+    }else{
+      $("aGo").disabled = false; $("aGo").textContent = send ? "ยืนยันส่งเลือด" : "ยืนยันรับเลือด #"+actSel;
+      if(d && d.err==="notfound"){ actErr("ไม่พบรอบนี้ อาจมีคนรับไปแล้ว ปิดแล้วเปิดใหม่เพื่อดูรายการล่าสุด"); fetchLine(); }
+      else actErr("บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง (ระบบกันบันทึกซ้ำให้)");
+    }
+  });
+}
+$("act").addEventListener("click", e => { if(e.target===$("act") && !actBusy) closeAct(); });
+setInterval(renderAct, 1000);                // ให้ปุ่มกลับมากดได้เมื่อครบเวลากันกดซ้ำ
 
 /* ===== โหมดหน้าสรุปอย่างเดียว (#summary): ไม่มีหน้าปัด/เตือนรอบรถ แต่ยังเด้ง "มีเลือดส่งมา" และ "รับเลือดแล้ว" ===== */
 let soAll = false, soMin = -1, soKnown = null;
