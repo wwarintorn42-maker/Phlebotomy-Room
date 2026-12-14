@@ -851,6 +851,14 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   html.so:not(.sonarrow) .actbar .aname{grid-column:1/-1;grid-row:2;max-width:none;margin:calc(6*var(--p)) 0 0}
   html.so:not(.sonarrow) #so,html.so:not(.sonarrow).hasact #so{padding-bottom:calc(2*var(--p) + var(--acth,0px) + var(--sofh,42px))}
   html.so:not(.sonarrow) .sos em{font-style:normal}
+  /* หน้ากว้าง: ส่วนหัว/การ์ด/แถบล่างอยู่กับที่ · เปิด "ดูทั้งหมด" แล้วเลื่อนเฉพาะรายการ */
+  html.so:not(.sonarrow) #so{overflow:hidden;display:flex;flex-direction:column}
+  html.so:not(.sonarrow) #soBody:not([hidden]){display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%}
+  html.so:not(.sonarrow) #soBody>*{flex:none}
+  html.so:not(.sonarrow) #soBody>.soList{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#D5D5DA transparent}
+  html.so:not(.sonarrow) #soBody>.soList.fix{flex:none;overflow:visible}
+  /* เส้นคั่นบนแถบล่างและแถบอัปเดตออก ให้เรียบ */
+  html.so:not(.sonarrow) .actbar,html.so:not(.sonarrow) .sofoot{border-top:0}
   /* ===== summary มือถือ ===== */
   html.so.sonarrow #so{padding-top:calc(14*var(--p))}
   html.so.sonarrow .soh{margin-bottom:calc(6*var(--p))}
@@ -864,7 +872,17 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   html.so.sonarrow .soPend .pt .tm{font-size:calc(24*var(--p))}
   html.so.sonarrow .soPend .pt .nm{font-size:calc(17*var(--p))}
   html.so.sonarrow .pt .wb b{font-size:calc(26*var(--p))}
-  html.so.sonarrow .dt{min-height:calc(84*var(--p))}
+  /* รายการ "รับแล้ว" บนมือถือ: บรรทัดเดียวต่อรอบ ไม่มีกรอบการ์ด */
+  html.so.sonarrow .soDone{display:block;background:#fff;border:1px solid #ECECEF;border-radius:calc(16*var(--p));padding:0 calc(14*var(--p))}
+  html.so.sonarrow .dt{display:grid;grid-template-columns:calc(46*var(--p)) calc(62*var(--p)) minmax(0,1fr) auto;align-items:center;column-gap:calc(6*var(--p));min-height:0;padding:calc(13*var(--p)) 0;background:none;border:0;border-top:1px solid #ECECEF;border-radius:0}
+  html.so.sonarrow .dt:first-child{border-top:0}
+  html.so.sonarrow .dt .r1{display:contents}
+  html.so.sonarrow .dt .r1 b{font-size:calc(16*var(--p));font-weight:600;color:#8A8A90}
+  html.so.sonarrow .dt .r1 span{font-size:calc(16*var(--p));font-weight:500;color:#2E2E33}
+  html.so.sonarrow .dt .nm{font-size:calc(15*var(--p));font-weight:400;color:#6B6B70}
+  html.so.sonarrow .dt .rv{font-size:calc(14*var(--p));font-weight:500;text-align:right;padding-left:calc(6*var(--p))}
+  html.so.sonarrow .dt.nn{background:none}
+  html.so.sonarrow .dt.nn .rv{color:#9A9AA0}
 </style>
 </head>
 <body>
@@ -2610,7 +2628,9 @@ function soWaveBuild(){
 }
 function soFit(){                          // ตัดแถวท้ายที่ไม่พอดีความสูงจอ (เปิด "ดูทั้งหมด" = เลื่อนดูได้)
   const L = $("soList"), M = $("soMore"); if(!L || !M) return;
+  const keep = L.scrollTop;
   L.innerHTML = soListFull.join("");
+  L.classList.toggle("fix", !soAll);            // ย่ออยู่ = ไม่เลื่อน (ตัดแถวให้พอดีแทน) · ขยาย = เลื่อนเฉพาะรายการ
   const tot = soListFull.length;
   if(!soAll && tot>3 && innerWidth>=700){
     const a = $("actB"), f = $("soFoot");
@@ -2619,6 +2639,7 @@ function soFit(){                          // ตัดแถวท้ายท�
     const kids = L.children;
     while(kids.length>3 && L.getBoundingClientRect().bottom > lim) L.removeChild(kids[kids.length-1]);
   }
+  if(soAll) L.scrollTop = keep;
   const shown = L.children.length;
   M.hidden = !(tot>shown || (soAll && tot>3));
   M.textContent = soAll ? "ย่อ ‹" : "ดูทั้งหมด "+tot+" รอบ ›";
