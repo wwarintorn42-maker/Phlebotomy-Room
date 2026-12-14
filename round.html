@@ -12,6 +12,16 @@
 <meta name="apple-mobile-web-app-title" content="รอบเลือด">
 <meta name="theme-color" content="#FCFCFC">
 <script>if(/^#summary/i.test(location.hash)||/\/summary[^\/]*\.html?$/i.test(location.pathname))document.documentElement.className+=" so"</script>
+<script>/* โหมดประหยัดเครื่อง (ตัดเอฟเฟกต์): ตั้งปิดเอง (brr-fx=off) · เครื่องช้า/ประหยัดพลังงาน/ผลวัดความลื่นครั้งก่อน (brr-fxauto=lite) */
+(function(){try{var d=document.documentElement,m=localStorage.getItem("brr-fx"),l=false;
+if(m==="off")l=true;
+else{var n=navigator;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)l=true;
+if(n.hardwareConcurrency&&n.hardwareConcurrency<=2)l=true;
+if(n.deviceMemory&&n.deviceMemory<=2)l=true;
+if(n.connection&&n.connection.saveData)l=true;
+if(localStorage.getItem("brr-fxauto")==="lite")l=true;}
+if(l)d.classList.add("lite");}catch(e){}})();</script>
 <style>
   @font-face{font-family:'Num';font-weight:300;src:url(data:font/ttf;base64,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) format('truetype')}
   @font-face{font-family:'Num';font-weight:500;src:url(data:font/ttf;base64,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) format('truetype')}
@@ -143,18 +153,19 @@
   .kgrab{width:38px;height:4px;border-radius:2px;background:var(--stroke);margin:0 auto 10px}
   .khead{display:flex;justify-content:space-between;align-items:baseline}
   .khead b{font-size:17px} .khead small{color:var(--muted);font-size:14px}
-  .kdisp{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 4px}
-  .kdisp.bad{animation:nope .35s}
-  .kdisp em{font-style:normal;font-size:38px;font-weight:700;color:#C5C5CA}
-  .kd{width:56px;height:72px;border-radius:16px;background:#F6F6F7;border:2px solid transparent;display:flex;align-items:center;justify-content:center;
-    font:700 44px/1 "Num",sans-serif;font-variant-numeric:tabular-nums}
-  .kd.cur{border-color:var(--red);background:#fff}
+  .kwheel{position:relative;display:flex;justify-content:center;align-items:center;gap:2px;height:220px;margin:8px 0 2px}
+  .kwheel.bad{animation:nope .35s}
+  .kwheel::before{content:"";position:absolute;left:14px;right:14px;top:88px;height:44px;border-radius:12px;background:#F2F2F4}
+  .kwheel em{position:relative;z-index:2;font-style:normal;font:700 28px/44px "Num",sans-serif;color:#26262B}
+  .kw{position:relative;z-index:1;width:96px;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;cursor:grab;touch-action:pan-y;
+    -webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+  .kw::-webkit-scrollbar{display:none}
+  .kw.drag{scroll-snap-type:none;cursor:grabbing}
+  .kw b{display:block;height:88px}
+  .kw i{display:block;height:44px;text-align:center;font:600 24px/44px "Num",sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:#B4B4BA;scroll-snap-align:center;user-select:none;-webkit-user-select:none}
+  .kw i.on{color:var(--ink);font-weight:700;font-size:30px}
   .khint{text-align:center;color:var(--muted);font-size:13.5px;min-height:1.5em;margin:4px 0 10px}
   .khint.err{color:var(--red)}
-  .kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .kb{height:56px;border-radius:16px;border:0;background:#F6F6F7;color:var(--ink);font:600 26px/1 "Num",sans-serif;cursor:pointer;box-shadow:0 3px 0 #E4E4E8;padding:0}
-  .kb:active{transform:translateY(2px);box-shadow:0 1px 0 #E4E4E8}
-  .kb.f{font:700 16px "Leelawadee UI","Segoe UI",sans-serif;color:#6B6B70;background:#EEEEF0;box-shadow:0 3px 0 #DCDCE0}
   .kact{display:flex;gap:8px;margin-top:12px}
   .kact .gbtn,.kok{flex:1;height:48px;font-size:16px}
   .kok{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--red-d)}
@@ -734,16 +745,18 @@
   #utoast.show::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--st);opacity:.55;transform-origin:left;animation:utb 15s linear forwards}
   @keyframes utb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
   #utoast .sbtn{height:40px;padding:0 18px}
-  .nstrip{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 8px 8px 12px;background:#fff;border:1px solid #ECECEF;border-left:4px solid var(--st,#E3A03A);border-radius:14px;overflow:hidden}
+  .nstrip{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 8px 8px 14px;background:#fff;border:1px solid #ECECEF;border-radius:14px;overflow:hidden}
   .nstrip.sd{--st:#2E9A5C}
   .nstrip.nn{--st:#8A8A90;background:#F6F6F8}
   .nstrip .nt{flex:1;min-width:0}
+  .nstrip b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--st,#E3A03A);margin-right:7px;vertical-align:1px}
   .nstrip b{display:block;font-size:15px;font-weight:700;color:#26262B;line-height:1.25}
   .nstrip i{display:block;font-style:normal;font-size:12px;color:#8A8A90;line-height:1.35}
   .nstrip i.miss{color:#A8620A;font-weight:600}
   .nstrip button{flex:none;height:38px;padding:0 14px;border:1.5px solid #8A8A90;background:#fff;color:#3A3A40;border-radius:11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
   .nstrip button:active{transform:scale(.97)}
-  html.so .nstrip{max-width:calc(620*var(--p));margin:0 auto calc(8*var(--p));padding:calc(8*var(--p)) calc(8*var(--p)) calc(8*var(--p)) calc(12*var(--p));border-radius:calc(14*var(--p))}
+  html.so .nstrip{max-width:calc(620*var(--p));margin:0 auto calc(8*var(--p));padding:calc(8*var(--p)) calc(8*var(--p)) calc(8*var(--p)) calc(14*var(--p));border-radius:calc(14*var(--p))}
+  html.so .nstrip b::before{width:calc(7*var(--p));height:calc(7*var(--p));margin-right:calc(7*var(--p))}
   html.so .nstrip b{font-size:calc(15*var(--p))}
   html.so .nstrip i{font-size:calc(12*var(--p))}
   html.so .nstrip button{height:calc(38*var(--p));font-size:calc(14*var(--p));padding:0 calc(14*var(--p))}
@@ -751,54 +764,93 @@
   .dt.nn{background:#F6F6F8}
   .dt.nn .nm,.dt.nn .rv,.dt.nn .r1 span{color:#8A8A90}
   .cdr.nn .cr,.cdr.nn .cw{color:#8A8A90}
+  /* ===== เอฟเฟกต์เบาๆ (ใช้เฉพาะ transform/opacity) + ตัวเลขกว้างเท่ากัน ===== */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  #soClock,.soN,.sos b,.pt .wb b,.pt .tm,.dt .r1,.nstrip b,#clock{font-variant-numeric:tabular-nums}
+  .soNl,.sos span,.soh small{letter-spacing:.01em}
+  .pt{position:relative;overflow:hidden}
+  .pt .wk{position:absolute;left:0;right:0;bottom:0;height:calc(5*var(--p,1px));background:rgba(0,0,0,.06)}
+  .pt .wk i{display:block;height:100%;background:var(--c);opacity:.7}
+  .dt.new{animation:sopop .5s ease-out}
+  .dt{transition:opacity .3s}
+  /* โหมดประหยัด: ปิดทุกแอนิเมชัน/เบลอ/เงาหนัก สีและข้อมูลเหมือนเดิม */
+  html.lite *,html.lite *::before,html.lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  @supports (height:100dvh){
+    .kbox,#act .abox{max-height:calc(100dvh - 16px)}
+  }
   .mini{height:34px;border:1px solid var(--stroke);background:#fff;border-radius:10px;padding:0 14px;font:inherit;font-size:14px;color:#3A3A3C;cursor:pointer;flex:none}
   /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
   html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   button{-webkit-user-select:none;user-select:none}
 
-  /* ===== summary หน้ากว้าง = 2 คอลัมน์ ===== */
-  html.so:not(.sonarrow) #so{padding:calc(18*var(--p)) calc(32*var(--p)) calc(16*var(--p))}
-  html.so:not(.sonarrow) .soh{margin-bottom:calc(10*var(--p));align-items:center}
+  /* ===== summary หน้ากว้าง = คอลัมน์กลางเดียว (การ์ดสรุป + แถบคลื่น + รายการรอบ) ===== */
+  .socard{display:contents}.sowave,.soList,.somore{display:none}.soOk{display:none}.soz{display:none}
+  html.so:not(.sonarrow) #so{padding:calc(18*var(--p)) calc(40*var(--p)) calc(16*var(--p))}
+  html.so:not(.sonarrow) .soh{margin-bottom:calc(12*var(--p));align-items:center}
   html.so:not(.sonarrow) .soh h1{font-size:calc(26*var(--p))}
   html.so:not(.sonarrow) .soh small{font-size:calc(14*var(--p));margin-top:0}
-  html.so:not(.sonarrow) #soClock{font-size:calc(38*var(--p))}
+  html.so:not(.sonarrow) #soClock{font-size:calc(40*var(--p))}
   html.so:not(.sonarrow) .sobtn{width:calc(40*var(--p));height:calc(40*var(--p))}
   html.so:not(.sonarrow) .sochip{position:absolute;top:calc(20*var(--p));left:50%;transform:translateX(-50%);margin:0;font-size:calc(13*var(--p));padding:calc(6*var(--p)) calc(14*var(--p))}
-  html.so:not(.sonarrow) #soBody:not([hidden]){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:calc(24*var(--p));align-content:start;grid-template-rows:auto auto auto auto 1fr}
-  html.so:not(.sonarrow) #soBody>.sost,html.so:not(.sonarrow) #soBody>.sobar2,html.so:not(.sonarrow) #soBody>.callwrap{grid-column:1/-1}
-  html.so:not(.sonarrow) .sost{min-height:0;margin-bottom:calc(12*var(--p));gap:calc(22*var(--p))}
-  html.so:not(.sonarrow) .soN{font-size:calc(56*var(--p))}
+  html.so:not(.sonarrow) #soBody:not([hidden]){display:block;max-width:calc(760*var(--p));margin:0 auto}
+  html.so:not(.sonarrow) .socard{display:block;background:#fff;border:1px solid #ECECEF;border-radius:calc(20*var(--p));padding:calc(18*var(--p)) calc(26*var(--p)) calc(16*var(--p));margin-bottom:calc(14*var(--p))}
+  html.so:not(.sonarrow) .sost{min-height:0;margin:0;padding:0;gap:calc(20*var(--p));align-items:center}
+  html.so:not(.sonarrow) .sodiv{display:none}
+  html.so:not(.sonarrow) .soL{flex-wrap:wrap;align-items:baseline;column-gap:calc(10*var(--p));margin-right:auto}
+  html.so:not(.sonarrow) .soN{font-size:calc(48*var(--p))}
   html.so:not(.sonarrow) .soNl{font-size:calc(20*var(--p))}
   html.so:not(.sonarrow) .soNl small{font-size:calc(14*var(--p))}
-  html.so:not(.sonarrow) .sodiv{height:calc(38*var(--p))}
-  html.so:not(.sonarrow) .sos b{font-size:calc(32*var(--p))}
+  html.so:not(.sonarrow) .soL.zero{display:none}
+  html.so:not(.sonarrow) .soOk{display:flex;align-items:center;gap:calc(16*var(--p));margin-right:auto;min-width:0}
+  html.so:not(.sonarrow) .soOk i{flex:none;width:calc(56*var(--p));height:calc(56*var(--p));border-radius:50%;background:#2F7A50;display:grid;place-items:center}
+  html.so:not(.sonarrow) .soOk i svg{width:calc(26*var(--p));height:calc(26*var(--p));stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  html.so:not(.sonarrow) .soOk b{display:block;font-size:calc(24*var(--p));color:#2F7A50;line-height:1.2}
+  html.so:not(.sonarrow) .soOk span{font-size:calc(15*var(--p));color:#8A8A90}
+  html.so:not(.sonarrow) .sos{gap:calc(30*var(--p))}
+  html.so:not(.sonarrow) .sos b{font-size:calc(34*var(--p))}
   html.so:not(.sonarrow) .sos span{font-size:calc(14*var(--p))}
-  html.so:not(.sonarrow) .sobar{width:calc(260*var(--p))}
-  html.so:not(.sonarrow) #soPend{grid-column:1;grid-row:4/span 2;grid-template-columns:1fr!important;align-content:start;gap:calc(12*var(--p));margin-bottom:0}
-  html.so:not(.sonarrow) .pt{min-height:calc(128*var(--p));padding:calc(16*var(--p)) calc(24*var(--p));gap:calc(22*var(--p));border-radius:calc(22*var(--p))}
-  html.so:not(.sonarrow) .pt .no,html.so:not(.sonarrow) .soPend.cp .pt .no{font-size:calc(58*var(--p))}
-  html.so:not(.sonarrow) .pt .tm,html.so:not(.sonarrow) .soPend.cp .pt .tm{font-size:calc(32*var(--p))}
-  html.so:not(.sonarrow) .pt .nm,html.so:not(.sonarrow) .soPend.cp .pt .nm{font-size:calc(22*var(--p))}
-  html.so:not(.sonarrow) .pt .wb b{font-size:calc(32*var(--p))}
-  html.so:not(.sonarrow) .pt .wb small{font-size:calc(12*var(--p))}
-  html.so:not(.sonarrow) .soem{min-height:calc(104*var(--p))}
-  html.so:not(.sonarrow) .soPend.cp .pt{min-height:calc(96*var(--p));padding:calc(10*var(--p)) calc(20*var(--p))}
-  html.so:not(.sonarrow) .soPend.cp .pt .no{font-size:calc(46*var(--p))}
-  html.so:not(.sonarrow) .soPend.cp .pt .tm{font-size:calc(26*var(--p))}
-  html.so:not(.sonarrow) #soDoneH{grid-column:2;grid-row:4;margin-bottom:calc(8*var(--p))}
-  html.so:not(.sonarrow) #soDone{grid-column:2;grid-row:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--p));align-content:start}
-  html.so:not(.sonarrow) .dt{min-height:calc(108*var(--p));padding:calc(10*var(--p)) calc(14*var(--p));border-radius:calc(16*var(--p))}
-  html.so:not(.sonarrow) .dt .r1 b{font-size:calc(26*var(--p))}
-  html.so:not(.sonarrow) .dt .r1 span{font-size:calc(16*var(--p))}
-  html.so:not(.sonarrow) .dt .nm{font-size:calc(17*var(--p))}
-  html.so:not(.sonarrow) .dt .rv{font-size:calc(15*var(--p))}
-  /* แถบล่าง: แถวเดียว (แถบรอบ+ชื่อ ซ้าย / ปุ่ม ขวา) */
-  html.so:not(.sonarrow) .actbar:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(20*var(--p));align-items:center;padding:calc(8*var(--p)) calc(32*var(--p))}
-  html.so:not(.sonarrow) .actbar .nstrip{grid-column:1;grid-row:1;max-width:none;margin:0 0 calc(4*var(--p))}
-  html.so:not(.sonarrow) .actbar .aname{grid-column:1;grid-row:2;max-width:none;margin:0}
-  html.so:not(.sonarrow) .actbar .arow{grid-column:2;grid-row:1/span 2;max-width:none;width:calc(460*var(--p));margin:0}
-  html.so:not(.sonarrow) .abtn{height:calc(52*var(--p));font-size:calc(19*var(--p))}
-  html.so:not(.sonarrow).hasact #so{padding-bottom:calc(16*var(--p) + 3.2*var(--p)*15 + var(--acth,0px))}
+  html.so:not(.sonarrow) .soz{display:block;text-align:center}
+  html.so:not(.sonarrow) .soz b{display:block;font-size:calc(34*var(--p));font-weight:700;line-height:1}
+  html.so:not(.sonarrow) .soz span{font-size:calc(14*var(--p));color:#8A8A90}
+  html.so:not(.sonarrow) .sobar2,html.so:not(.sonarrow) #soPend,html.so:not(.sonarrow) #soDoneH,html.so:not(.sonarrow) #soDone{display:none!important}
+  html.so:not(.sonarrow) .callwrap{padding:0;margin:0 0 calc(14*var(--p))}
+  /* แถบความคืบหน้า: ช่วงที่ผ่านแล้วเป็นคลื่นเบา ที่เหลือเส้นตรง · ปิดรอบ = เส้นตรงเต็ม */
+  html.so:not(.sonarrow) .sowave{display:flex;align-items:center;gap:calc(14*var(--p));margin-top:calc(14*var(--p));padding-top:calc(14*var(--p));border-top:1px solid #F1F1F3}
+  .swt{position:relative;flex:1;height:calc(26*var(--p))}
+  .swt .tr,.swt .ac{position:absolute;top:50%;height:calc(8*var(--p));margin-top:calc(-4*var(--p));border-radius:calc(4*var(--p))}
+  .swt .tr{right:0;background:#E8E9EE;transition:left .6s}
+  .swt .ac{left:0;background:#2F7A50;border-radius:calc(4*var(--p)) calc(2*var(--p)) calc(2*var(--p)) calc(4*var(--p));transition:width .6s}
+  .swt.fin .ac{border-radius:calc(4*var(--p))}
+  .swt .mk{position:absolute;top:50%;width:calc(3*var(--p));height:calc(24*var(--p));margin:calc(-12*var(--p)) 0 0 calc(-1.5*var(--p));border-radius:calc(2*var(--p));background:#1E1E22;transition:left .6s}
+  .swt .dd{position:absolute;right:calc(6*var(--p));top:50%;width:calc(4*var(--p));height:calc(4*var(--p));margin-top:calc(-2*var(--p));border-radius:50%;background:#2F7A50}
+  .swt.fin .mk,.swt.fin .dd{display:none}
+  .sowave small{font-size:calc(13*var(--p));color:#8A8A90;white-space:nowrap}
+  /* รายการรอบ */
+  html.so:not(.sonarrow) .soList{display:block;background:#fff;border:1px solid #ECECEF;border-radius:calc(20*var(--p));overflow:hidden}
+  .lr{position:relative;display:grid;grid-template-columns:calc(70*var(--p)) calc(70*var(--p)) minmax(0,1fr) auto;align-items:center;gap:calc(14*var(--p));padding:0 calc(20*var(--p));height:calc(44*var(--p));border-bottom:1px solid #F1F1F3;font-size:calc(16*var(--p))}
+  .lr:last-child{border-bottom:0}
+  .lr .n{font-weight:700;color:#9A9AA0;font-size:calc(18*var(--p))}
+  .lr .tm{color:#6B6B70}
+  .lr .who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lr.mu .who{color:#9A9AA0}
+  .lr.cur{background:#F1F8F3}
+  .lr .who.nx{color:#2F7A50;font-size:calc(14*var(--p))}
+  .lr.new{animation:sopop .5s ease-out}
+  .lc{font-size:calc(14*var(--p));font-weight:600;padding:calc(3*var(--p)) calc(12*var(--p));border-radius:99px;white-space:nowrap;background:#E6F4EB;color:#1F7A47;font-family:inherit;border:0}
+  .lc.n0{background:#EEEEF1;color:#6E6E75}
+  .lc.g{background:#fff;color:#1F7A47;box-shadow:inset 0 0 0 1px #9CCBAE}
+  .lc.y{background:#FDEBD0;color:#A8620A}
+  .lc.rd{background:#FBE3DF;color:#B23A2A}
+  .lc.mi{background:#fff;color:#A8620A;border:1px dashed #E3A03A;cursor:pointer}
+  html.so:not(.sonarrow) .somore{display:block;margin:calc(8*var(--p)) auto 0;border:0;background:none;color:#8A8A90;font:inherit;font-size:calc(14*var(--p));padding:calc(4*var(--p)) calc(12*var(--p));cursor:pointer}
+  /* แถบล่าง: กว้างเท่าการ์ด (แถบรอบ+ชื่อ ซ้าย / ปุ่ม ขวา) */
+  html.so:not(.sonarrow) .actbar:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) calc(310*var(--p));grid-template-rows:auto auto;column-gap:calc(12*var(--p));align-items:stretch;padding:calc(8*var(--p)) max(calc(32*var(--p)),calc(50% - 380*var(--p)))}
+  html.so:not(.sonarrow) .actbar .nstrip{grid-column:1;grid-row:1;max-width:none;margin:0;min-height:calc(58*var(--p));align-items:center}
+  html.so:not(.sonarrow) .actbar .arow{grid-column:2;grid-row:1;max-width:none;width:auto;margin:0;align-items:stretch}
+  html.so:not(.sonarrow) .actbar .arow .abtn{flex:1 1 0;height:auto;min-height:calc(58*var(--p));font-size:calc(17*var(--p))}
+  html.so:not(.sonarrow) .actbar .aname{grid-column:1/-1;grid-row:2;max-width:none;margin:calc(6*var(--p)) 0 0}
+  html.so:not(.sonarrow) #so,html.so:not(.sonarrow).hasact #so{padding-bottom:calc(2*var(--p) + var(--acth,0px) + var(--sofh,42px))}
+  html.so:not(.sonarrow) .sos em{font-style:normal}
   /* ===== summary มือถือ ===== */
   html.so.sonarrow #so{padding-top:calc(14*var(--p))}
   html.so.sonarrow .soh{margin-bottom:calc(6*var(--p))}
@@ -879,12 +931,17 @@
   <button class="sochip" id="soSnd" type="button" onclick="audio()">แตะหน้าจอ 1 ครั้งเพื่อเปิดเสียงแจ้งเตือน</button>
   <div class="somsg" id="soMsg" hidden></div>
   <div id="soBody" hidden>
-    <div class="sost" id="soStat"></div>
-    <div class="sobar2" id="soBar" aria-hidden="true" hidden></div>
+    <div class="socard" id="soCard">
+      <div class="sost" id="soStat"></div>
+      <div class="sobar2" id="soBar" aria-hidden="true" hidden></div>
+      <div class="sowave" id="soWave" aria-hidden="true"></div>
+    </div>
     <div class="callwrap" id="callB"></div>
     <div id="soPend" class="soPend"></div>
     <div class="sodh" id="soDoneH"></div>
     <div id="soDone" class="soDone"></div>
+    <div id="soList" class="soList"></div>
+    <button type="button" class="somore" id="soMore" hidden onclick="soToggle()"></button>
   </div>
   <div class="actbar" id="actB"></div>
   <div class="sofoot" id="soFoot"></div>
@@ -914,6 +971,7 @@
         <i>นาที</i>
       </span></div>
     <div class="line"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
+    <div class="line"><span>เอฟเฟกต์<small id="fxV"></small></span><button class="mini" id="fxB" data-act="fx" type="button"></button></div>
     <div class="line nso"><span>เสียงกดปุ่ม</span><button class="sw" id="swClick" data-act="click" role="switch" aria-label="เสียงกดปุ่ม"></button></div>
     <div class="line nso"><span>เตือนให้กดส่งในไลน์<small>ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
     <div class="line nso" id="rowNoff"><span>เด้งเมื่อ</span><span class="step"><button data-act="noff-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="noffV" style="min-width:64px;text-align:center">0</b><button data-act="noff+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
@@ -984,14 +1042,9 @@
   <div class="kbox">
     <div class="kgrab"></div>
     <div class="khead"><b id="kTitle">แก้เวลารอบรถ</b><small id="kSub"></small></div>
-    <div class="kdisp" id="kDisp" aria-live="polite"></div>
+    <div class="kwheel" id="kDisp" role="group" aria-label="เลือกเวลา"><div class="kw" id="kwH" aria-hidden="true"></div><em>:</em><div class="kw" id="kwM" aria-hidden="true"></div></div>
+    <span id="kSr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
     <div class="khint" id="kHint"></div>
-    <div class="kpad">
-      <button class="kb" data-k="1">1</button><button class="kb" data-k="2">2</button><button class="kb" data-k="3">3</button>
-      <button class="kb" data-k="4">4</button><button class="kb" data-k="5">5</button><button class="kb" data-k="6">6</button>
-      <button class="kb" data-k="7">7</button><button class="kb" data-k="8">8</button><button class="kb" data-k="9">9</button>
-      <button class="kb f" data-k="del" aria-label="ลบตัวเลขล่าสุด">ลบ</button><button class="kb" data-k="0">0</button><button class="kb f" data-k="clr" aria-label="ล้างทั้งหมด">ล้าง</button>
-    </div>
     <div class="kact"><button class="gbtn" data-k="cancel">ยกเลิก</button><button class="kok" id="kOk" data-k="ok">ตกลง</button></div>
   </div>
 </div>
@@ -1006,11 +1059,12 @@
       <li><div class="n">2</div><div><strong>วงแดงบนหน้าปัด</strong><span>ค่อยๆ หดลงตามเวลาที่เหลือ ตัวเลข 0–55 คือนาที จุดขาวที่ปลายวงชี้เวลาที่เหลือ ถ้ายังเหลือเกิน 1 ชั่วโมง วงจะเต็มรออยู่</span></div></li>
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
-      <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
+      <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ (เลื่อนล้อชั่วโมง/นาทีเลือกเวลา) เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียงตู๊ดยาวต่อเนื่อง ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
-      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
-      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม)</span></div></li>
+      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
+      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และเส้นคลื่นในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
+      <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
@@ -1270,6 +1324,34 @@ document.addEventListener("click", e => {
   const now = performance.now(); if(now - lastClickSnd < 40) return; lastClickSnd = now;
   clickSnd(b.matches(".hok,.kok,.abox .ok,.nbox .nok"));
 });
+/* ===== โหมดประหยัดเครื่อง: วัดความลื่นจริง ถ้าต่ำกว่าเกณฑ์ ตัดเอฟเฟกต์ แล้วจำไว้ ===== */
+const fxMode = () => { try{ return localStorage.getItem("brr-fx")==="off" ? "off" : "auto"; }catch(e){ return "auto"; } };
+function setFx(m){
+  try{ if(m==="off"){ localStorage.setItem("brr-fx","off"); } else { localStorage.removeItem("brr-fx"); localStorage.removeItem("brr-fxauto"); } }catch(e){}
+  const root = document.documentElement;
+  if(m==="off") root.classList.add("lite"); else { root.classList.remove("lite"); fxProbeSoon(1500); }
+  renderSettings();
+}
+let fxTimer = null, fxBusy = false;
+function fxProbe(){                                        // นับเฟรม ~2 วินาที: ช่วงห่างเฟรมค่ากลาง >25 ms (ต่ำกว่า ~40 fps) = เครื่องช้า
+  const root = document.documentElement;
+  if(fxBusy || fxMode()==="off" || root.classList.contains("lite") || document.hidden) return fxProbeSoon(5*60*1000);
+  fxBusy = true; let t0 = 0, last = 0; const gaps = [];
+  const step = t => {
+    if(document.hidden){ fxBusy = false; return fxProbeSoon(60*1000); }       // ยกเลิก: หน้าไม่ได้เปิดอยู่ ค่าที่วัดไม่จริง
+    if(!t0){ t0 = last = t; }
+    else{ gaps.push(t-last); last = t; }
+    if(t - t0 < 2000) return requestAnimationFrame(step);
+    fxBusy = false;
+    gaps.sort((a,b) => a-b);
+    const med = gaps.length >= 20 ? gaps[gaps.length>>1] : 0;                  // ใช้ค่ากลาง: สะดุดครั้งเดียวตอนโหลดหน้าไม่ทำให้ตัดเอฟเฟกต์ผิด
+    if(med > 25){ root.classList.add("lite"); try{ localStorage.setItem("brr-fxauto","lite"); }catch(e){} renderSettings(); }
+    else fxProbeSoon(5*60*1000);                                               // ผ่าน: ตรวจซ้ำทุก 5 นาที (เบามาก)
+  };
+  requestAnimationFrame(step);
+}
+function fxProbeSoon(ms){ clearTimeout(fxTimer); fxTimer = setTimeout(fxProbe, ms); }
+fxProbeSoon(2500);
 function toggleSound(){ cfg.sound=!cfg.sound; save(); if(!cfg.sound) callToneStop(); renderSettings(); }
 
 /* ===== ป๊อปอัพเตือน ===== */
@@ -1485,7 +1567,7 @@ function checkReceived(rows){
   }catch(e){}
 }
 function checkNudge(sec, operating, k){
-  if(!cfg.nudge || !operating){ if(nudgeAct) hideNudge(); return; }
+  if(!cfg.nudge || !operating || dayClosed()){ if(nudgeAct) hideNudge(); return; }      // ปิดรอบวันนี้แล้ว = ไม่เด้ง “ไม่มีเลือด?” อีก
   const done = getList("brr-nudge-", k);
   if(nudgeAct) return;                         // การ์ดกำลังโชว์ ปิดเองตามเวลา
   if(active) return;                           // กำลังมีเตือนก่อนถึงรอบ ให้รอ
@@ -1578,7 +1660,7 @@ function tick(){
     mainDial.set(0, false, "--:--", "", false);
     $("roundTag").classList.add("hide");
     $("note").textContent = !operating ? (isMuted(k) ? "ปิดเตือนวันนี้" : "วันนี้ไม่เปิดทำการ")
-                                       : (times.length ? "หมดรอบแล้ววันนี้" : "ยังไม่ได้ตั้งรอบรถ");
+                                       : (times.length ? (dayClosed() ? "ปิดรอบวันนี้แล้ว · ส่ง "+dayClosed().sent+" รับ "+dayClosed().recv : "หมดรอบแล้ววันนี้") : "ยังไม่ได้ตั้งรอบรถ");
   }
   renderGrid(times, sec, nextIdx, operating);
 
@@ -1642,6 +1724,9 @@ function renderSettings(){
   $("sLead").textContent = cfg.lead;
   $("swSound").classList.toggle("on", cfg.sound);
   $("swSound").setAttribute("aria-checked", cfg.sound);
+  { const off = fxMode()==="off", lite = document.documentElement.classList.contains("lite");
+    $("fxB").textContent = off ? "ปิด" : "อัตโนมัติ";
+    $("fxV").textContent = off ? "ตัดการเคลื่อนไหวทั้งหมด เบาเครื่องที่สุด" : (lite ? "ตอนนี้ปิดอยู่ เพราะเครื่องช้าหรือเปิดโหมดประหยัด" : "เครื่องช้าจะปิดเองอัตโนมัติ"); }
   $("swClick").classList.toggle("on", cfg.click);
   $("swClick").setAttribute("aria-checked", cfg.click);
   $("swNudge").classList.toggle("on", cfg.nudge);
@@ -1688,44 +1773,84 @@ function toggleMute(){
   renderSettings(); tick();
 }
 /* ===== แผงแป้นตัวเลขแก้/เพิ่มเวลารอบ ===== */
-const kp = {idx:null, digits:"", fresh:false, orig:""};
-function kpTime(){ return kp.digits.length===4 ? kp.digits.slice(0,2)+":"+kp.digits.slice(2) : null; }
+const kp = {idx:null, h:0, m:0, orig:"", sel:"m"};
+const KH = 44;                                                   // ความสูงหนึ่งแถวของล้อ (px)
+const pad2 = n => (n<10?"0":"")+n;
+function kpTime(){ return pad2(kp.h)+":"+pad2(kp.m); }
 function kpState(){
   const t = kpTime();
-  if(!t) return {ok:false, msg:""};
-  if(!TIME_RE.test(t)) return {ok:false, msg:"เวลาไม่ถูกต้อง ชั่วโมง 00–23 นาที 00–59"};
+  if(!TIME_RE.test(t)) return {ok:false, msg:"เวลาไม่ถูกต้อง"};
   if(t!==kp.orig && cfg.times.includes(t)) return {ok:false, msg:"มีรอบนี้แล้ว"};
   return {ok:true, msg:""};
 }
 function kpShake(){ const d=$("kDisp"); d.classList.remove("bad"); void d.offsetWidth; d.classList.add("bad"); }
 function renderKp(){
-  const box = i => '<span class="kd'+(i===kp.digits.length?' cur':'')+'">'+(kp.digits[i]||"")+'</span>';
-  $("kDisp").innerHTML = box(0)+box(1)+'<em>:</em>'+box(2)+box(3);
   const st = kpState();
   $("kOk").disabled = !st.ok;
-  $("kHint").textContent = st.msg || (kp.fresh ? "แตะตัวเลขเพื่อพิมพ์เวลาใหม่ทับ" : (kp.digits.length<4 ? "แตะตัวเลข 4 ตัว เช่น 0 8 3 0 = 08:30" : ""));
+  $("kHint").textContent = st.msg || "เลื่อนที่ชั่วโมงและนาทีเพื่อเลือกเวลา";
   $("kHint").classList.toggle("err", !!st.msg);
+  $("kSr").textContent = kpTime()+" น."+(st.msg ? " "+st.msg : "");
 }
-function kpKey(k){
-  if(/^\d$/.test(k)){
-    if(kp.fresh){ kp.digits = k; kp.fresh = false; }          // แตะตัวแรก = เริ่มพิมพ์ใหม่ทับของเดิม
-    else if(kp.digits.length<4) kp.digits += k;
-    else { kpShake(); return; }                                // ครบ 4 ตัวแล้ว
-  } else if(k==="del"){ kp.digits = kp.digits.slice(0,-1); kp.fresh = false; }
-  else if(k==="clr"){ kp.digits = ""; kp.fresh = false; }
-  renderKp();
-  if(kpTime() && kpState().msg) kpShake();
+/* ล้อเลือกเวลา: รายการซ้ำ 3 ชุดให้วนรอบได้ · scroll-snap ให้หยุดตรงเลข · เมาส์ลากได้ */
+function kwBuild(el, N){
+  let h = '<b></b>';
+  for(let c=0;c<3;c++) for(let v=0;v<N;v++) h += '<i>'+pad2(v)+'</i>';
+  el.innerHTML = h+'<b></b>'; el._N = N; el._g = -1;
 }
+function kwIdx(el){ return Math.round(el.scrollTop/KH); }
+function kwVal(el){ const N=el._N; return ((kwIdx(el)%N)+N)%N; }
+function kwSet(el, v){ el.scrollTop = (el._N+v)*KH; kwMark(el); }          // ตั้งทันที (ชุดกลาง)
+function kwStep(el, d){ el.scrollTo({top:(kwIdx(el)+d)*KH, behavior:"smooth"}); }
+function kwMark(el){                                                       // ไฮไลต์เลขที่อยู่กลาง
+  const g = kwIdx(el); if(g===el._g) return;
+  const c = el.children;
+  if(c[el._g+1]) c[el._g+1].classList.remove("on");
+  if(c[g+1]) c[g+1].classList.add("on");
+  el._g = g;
+}
+function kwLoop(el){                                                       // หยุดแล้วถ้าอยู่ชุดนอก ย้ายกลับชุดกลางแบบไม่เห็นรอยต่อ
+  const g = kwIdx(el), N = el._N;
+  if(g<N || g>=2*N){ el.classList.add("drag"); el.scrollTop = (N+kwVal(el))*KH; el.classList.remove("drag"); kwMark(el); }
+}
+function kwInit(el, key){
+  let tm = 0, down = null;
+  el.addEventListener("scroll", ()=>{
+    kwMark(el);
+    const v = kwVal(el); if(kp[key]!==v){ kp[key] = v; renderKp(); }
+    clearTimeout(tm); tm = setTimeout(()=>{ kwLoop(el); if(kpState().msg) kpShake(); }, 140);
+  });
+  el.addEventListener("pointerdown", e=>{
+    kp.sel = key;
+    if(e.pointerType!=="mouse" || e.button!==0) return;                    // นิ้วปัดเองตามปกติ · เมาส์ต้องลากเอง
+    down = {y:e.clientY, top:el.scrollTop, moved:false, t:e.target};
+    el.classList.add("drag"); try{ el.setPointerCapture(e.pointerId); }catch(x){}
+  });
+  el.addEventListener("pointermove", e=>{
+    if(!down) return;
+    const dy = e.clientY-down.y; if(Math.abs(dy)>4) down.moved = true;
+    el.scrollTop = down.top - dy;
+  });
+  const up = ()=>{
+    if(!down) return; const d = down; down = null; el.classList.remove("drag");
+    if(!d.moved && d.t && d.t.tagName==="I"){                              // แตะเลขข้างๆ = เลื่อนไปที่เลขนั้น
+      const g = Array.prototype.indexOf.call(el.children, d.t)-1;
+      el.scrollTo({top:g*KH, behavior:"smooth"});
+    } else el.scrollTo({top:kwIdx(el)*KH, behavior:"smooth"});
+  };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+}
+kwBuild($("kwH"), 24); kwBuild($("kwM"), 60); kwInit($("kwH"), "h"); kwInit($("kwM"), "m");
 function openKp(i){
   kp.idx = i;
-  const t = i===null ? "" : cfg.times[i];
-  kp.orig = t; kp.digits = t.replace(":",""); kp.fresh = i!==null;
+  const n = new Date();
+  const t = i===null ? pad2(n.getHours())+":"+pad2(n.getMinutes()) : cfg.times[i];
+  kp.orig = i===null ? "" : t; kp.h = +t.slice(0,2); kp.m = +t.slice(3,5); kp.sel = "m";
   $("kTitle").textContent = i===null ? "เพิ่มรอบรถ" : "แก้เวลารอบรถ";
   $("kSub").textContent = i===null ? "รอบใหม่" : "รอบที่ "+(i+1);
   rememberFocus("kp");
   $("kp").classList.add("show"); $("kp").setAttribute("aria-hidden","false");
-  syncInert(); renderKp();
-  setTimeout(()=>{ try{ ($("kOk").disabled ? document.querySelector('#kp .kb[data-k="1"]') : $("kOk")).focus({preventScroll:true}); }catch(e){} }, 30);
+  syncInert(); kwSet($("kwH"), kp.h); kwSet($("kwM"), kp.m); renderKp();
+  setTimeout(()=>{ try{ ($("kOk").disabled ? document.querySelector('#kp [data-k="cancel"]') : $("kOk")).focus({preventScroll:true}); }catch(e){} }, 30);
 }
 function closeKp(){
   $("kp").classList.remove("show"); $("kp").setAttribute("aria-hidden","true");
@@ -1744,7 +1869,7 @@ $("kp").addEventListener("click", e=>{
   if(e.target===$("kp")){ closeKp(); return; }                // แตะพื้นหลังมืด = ยกเลิก
   const b = e.target.closest("[data-k]"); if(!b) return;
   const k = b.dataset.k;
-  if(k==="cancel") closeKp(); else if(k==="ok") kpOk(); else kpKey(k);
+  if(k==="cancel") closeKp(); else if(k==="ok") kpOk();
 });
 $("drawer").addEventListener("click", e=>{
   const b = e.target.closest("[data-act]"); if(!b) return;
@@ -1752,6 +1877,7 @@ $("drawer").addEventListener("click", e=>{
     case "close": closeDrawer(); break;
     case "lead-": cfg.lead = Math.max(1, cfg.lead-1); save(); renderSettings(); tick(); break;
     case "lead+": cfg.lead = Math.min(60, cfg.lead+1); save(); renderSettings(); tick(); break;
+    case "fx": setFx(fxMode()==="off" ? "auto" : "off"); break;
     case "sound": cfg.sound = !cfg.sound; save(); if(!cfg.sound) callToneStop(); renderSettings(); break;
     case "click": cfg.click = !cfg.click; save(); renderSettings(); break;
     case "noff-": cfg.nudgeOff = Math.max(-5, cfg.nudgeOff-1); save(); renderSettings(); tick(); break;
@@ -1810,10 +1936,10 @@ document.addEventListener("keydown", e=>{
     if(e.key==="Escape"){ e.preventDefault(); closeAct(); return; }
     if(e.key==="Enter" && !document.activeElement.matches("#aCx,.aopt,.seg button")){ e.preventDefault(); actSubmit(); return; }
   }
-  if(topOverlay()==="kp"){                  // แผงแป้นตัวเลข: รับเลขจากคีย์บอร์ดด้วย
+  if(topOverlay()==="kp"){                  // แผงล้อเวลา: ลูกศรขึ้นลง = เลื่อนล้อ · ซ้ายขวา = สลับชั่วโมง/นาที
     if(e.key==="Escape"){ e.preventDefault(); closeKp(); return; }
-    if(/^\d$/.test(e.key)){ e.preventDefault(); kpKey(e.key); return; }
-    if(e.key==="Backspace"){ e.preventDefault(); kpKey("del"); return; }
+    if(e.key==="ArrowUp"||e.key==="ArrowDown"){ e.preventDefault(); kwStep($(kp.sel==="h"?"kwH":"kwM"), e.key==="ArrowUp"?-1:1); return; }
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ e.preventDefault(); kp.sel = e.key==="ArrowLeft" ? "h" : "m"; return; }
     if(e.key==="Enter" && !document.activeElement.matches('[data-k="cancel"]')){ e.preventDefault(); kpOk(); return; }   // Enter = ตกลง (ยกเว้นโฟกัสอยู่ที่ปุ่มยกเลิก)
   }
   if(e.key==="Escape"){
@@ -2142,6 +2268,7 @@ function actSync(){                          // บอกความสูง�
   const st = document.documentElement.style;
   st.setProperty("--sofh", ($("soFoot").offsetHeight||0)+"px");
   st.setProperty("--acth", ($("actB").offsetHeight||0)+"px");
+  if(SO && typeof soFit==="function" && lineRows!==null) soFit();      // ความสูงแถบล่างเปลี่ยน (รวมตอนฟอนต์โหลดเสร็จ) → จัดจำนวนแถวรอบใหม่
 }
 if(window.ResizeObserver){ const ro = new ResizeObserver(actSync); ro.observe($("soFoot")); ro.observe($("actB")); }
 window.addEventListener("resize", actSync);
@@ -2155,8 +2282,26 @@ const rStat = n => rSend(n) ? "send" : (rNone(n) ? "none" : "");
 const missRounds = () => { const c = curRound(), o = []; for(let n=1; n<c; n++) if(!rStat(n)) o.push(n); return o; };   // รอบก่อนหน้าที่ยังไม่ระบุ (ไม่ส่ง/ไม่มีส่ง)
 const rTime = n => schedTimes()[n-1] || "--:--";
 const rWin = n => { const T = schedTimes(); return T[n-1] ? (T[n] ? T[n-1]+"–"+T[n] : T[n-1]+" เป็นต้นไป") : ""; };
+/* ปิดรอบวันนี้: เลยเวลารอบสุดท้ายแล้ว + ทุกรอบถูกระบุครบ (ส่งหรือไม่มีส่ง) + ไม่มีเลือดค้างรับ · มีเลือดค้างเข้ามาใหม่ = เปิดอีกครั้งเอง */
+function dayClosed(){
+  if(lineRows===null) return null;
+  const T = schedTimes(), last = T.length ? toMin(T[T.length-1]) : null;
+  if(last==null || nowMin() < last) return null;
+  for(let n=1; n<=T.length; n++) if(!rStat(n)) return null;
+  if(lineRows.some(r => !r.recv && !isSelfRow(r))) return null;
+  return {rounds:T.length, sent:lineRows.length, recv:lineRows.filter(r => !!r.recv || isSelfRow(r)).length, none:(srvNones||[]).length};
+}
+/* รอบเพิ่ม (นอกตาราง): เลยเวลารอบสุดท้ายแล้ว และรอบสุดท้ายส่งไปแล้ว → กดส่งได้ เป็นเลขรอบต่อจากสูงสุด · คืนเลขรอบที่จะได้ (0 = ไม่ใช่กรณีนี้) */
+function extraNext(){
+  const T = schedTimes(); if(!T.length || lineRows===null) return 0;
+  const last = toMin(T[T.length-1]);
+  if(last==null || nowMin() < last || rStat(T.length)!=="send") return 0;
+  return Math.max.apply(null, lineRows.map(r => +nOf(r.n)||0).concat([T.length])) + 1;
+}
 function stripHtml(){                           // แถบบอกรอบปัจจุบัน เหนือปุ่มส่ง/รับ
   if(lineRows===null) return "";
+  const dc = dayClosed();
+  if(dc) return '<div class="nstrip sd cl"><div class="nt"><b>ปิดรอบวันนี้แล้ว</b><i>ส่ง '+dc.sent+' · รับ '+dc.recv+(dc.none ? ' · ไม่มีส่ง '+dc.none : '')+' · ครบ '+dc.rounds+' รอบ</i></div></div>';
   const c = curRound(), st = rStat(c), miss = missRounds();
   let cls = "", b, i1;
   if(st==="send"){ const r = rSend(c); cls = "sd"; b = "รอบ #"+c+" · "+rTime(c)+" ส่งแล้ว"; i1 = (r.send||"--:--")+" · โดย "+(r.sender||"-"); }
@@ -2185,6 +2330,7 @@ function renderAct(){
   ["actA","actB"].forEach(id => { $(id).innerHTML = html; });
   document.documentElement.classList.toggle("hasact", !!on);
   actSync();
+  if(SO && typeof soFit==="function" && lineRows!==null) soFit();      // แถบล่างเปลี่ยนความสูง → คำนวณจำนวนแถวรอบใหม่
 }
 function openAct(kind){
   if(actBusy || !$("act")) return;
@@ -2221,14 +2367,16 @@ function actPaint(){
     b.innerHTML = '<div class="ahint" style="margin-top:14px;font-size:14px;line-height:1.5">รายการนี้จะถูกลบออกจากชีต'+(rec.t==="recv" ? ' และรอบนี้จะกลับไปเป็น “ค้างรับ”' : (rec.t==="none" ? ' และรอบนี้จะกลับไปเป็น “ยังไม่ระบุ”' : ' ถ้ามีคนกดรับรอบนี้ไปแล้วจะยกเลิกไม่ได้'))+'</div>';
     g.className = "ago d"; g.textContent = "ยืนยันยกเลิก";
   }else if(actKind==="send"){
-    const cr = curRound(), cst = rStat(cr);
-    t.textContent = "ส่งเลือด"; s.textContent = "รอบ #"+cr+" ("+rTime(cr)+") · เวลา "+hm+" · ผู้กด "+meName();
+    const cr = curRound(), cst = rStat(cr), xr = extraNext();
+    t.textContent = xr ? "ส่งเลือดนอกรอบ" : "ส่งเลือด";
+    s.textContent = xr ? "รอบเพิ่ม #"+xr+" (นอกตาราง) · เวลา "+hm+" · ผู้กด "+meName() : "รอบ #"+cr+" ("+rTime(cr)+") · เวลา "+hm+" · ผู้กด "+meName();
     b.innerHTML = '<div class="seg" role="group" aria-label="วิธีส่ง">'+
-      '<button type="button" class="'+(actMethod==="truck"?"on":"")+'" aria-pressed="'+(actMethod==="truck")+'" onclick="actSetM(\'truck\')">'+actIc("truck")+'ไปกับรถ</button>'+
-      '<button type="button" class="'+(actMethod==="self"?"on":"")+'" aria-pressed="'+(actMethod==="self")+'" onclick="actSetM(\'self\')">'+actIc("walk")+'ถือไปเอง</button></div>'+
+      '<button type="button" class="'+(actMethod==="truck"?"on":"")+'" aria-pressed="'+(actMethod==="truck")+'" onclick="actSetM(\'truck\')">ไปกับรถ</button>'+
+      '<button type="button" class="'+(actMethod==="self"?"on":"")+'" aria-pressed="'+(actMethod==="self")+'" onclick="actSetM(\'self\')">ถือไปเอง</button></div>'+
       '<div class="ahint">'+(actMethod==="self" ? "ถือไปส่งเอง = ปิดรอบทันที ไม่ต้องมีใครไปรับ" : "ระบบนับรอบและบันทึกเวลาให้อัตโนมัติ")+'</div>';
     g.textContent = "ยืนยันส่งเลือด";
-    if(cst==="send"){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
+    if(xr) b.innerHTML += '<div class="ahint">รอบตามตารางครบแล้ว ส่งครั้งนี้นับเป็นรอบเพิ่ม และเปิดรอบอีกครั้งอัตโนมัติ</div>';
+    else if(cst==="send"){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
     else if(cst==="none") b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
   }else if(actKind==="none"){
     const c = curRound(), L = missRounds().concat(rStat(c)==="" ? [c] : []);       // รอบที่ยังไม่ระบุ (เก่า → ใหม่) + รอบปัจจุบันถ้ายังว่าง
@@ -2258,8 +2406,13 @@ function actDemo(q){                         // เดโม: จำลองผ
   const d = new Date(), tm = pad(d.getHours())+":"+pad(d.getMinutes());
   if(q.action==="setsched") return {ok:true, sched:String(q.times||"").split(","), by:q.name};
   if(q.action==="send"){
-    const n = curRound(), ex = demoSent.find(r => r.n===n);        // เดโม: ตรวจเฉพาะที่กดในเดโมนี้ (แถวตัวอย่างเลขรอบคงที่)
-    if(ex) return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime};
+    let n = curRound(); const ex = demoSent.find(r => r.n===n) || (n>5 ? rSend(n) : null);    // เดโม: ตรวจเฉพาะที่กดในเดโมนี้ (แถวตัวอย่างเลขรอบคงที่)
+    if(ex){
+      if(n===schedTimes().length){ n = Math.max.apply(null, normRows(demoRows()).map(r => +nOf(r.n)||0).concat([n])) + 1;   // รอบเพิ่ม
+        demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+        return {ok:true, dup:false, round:n, time:tm, extra:true}; }
+      return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime||ex.send};
+    }
     demoNones = demoNones.filter(x => x.n!==String(n));                      // ส่งทับรอบที่ระบุว่าไม่มีส่ง = แทนที่
     demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
     return {ok:true, dup:false, round:n, time:tm};
@@ -2365,11 +2518,11 @@ $("act").addEventListener("click", e => { if(e.target===$("act") && !actBusy) cl
 setInterval(renderAct, 1000);                // ให้ปุ่มกลับมากดได้เมื่อครบเวลากันกดซ้ำ
 
 /* ===== โหมดหน้าสรุปอย่างเดียว (#summary): ไม่มีหน้าปัด/เตือนรอบรถ แต่ยังเด้ง "มีเลือดส่งมา" และ "รับเลือดแล้ว" ===== */
-let soAll = false, soMin = -1, soKnown = null;
+let soAll = false, soMin = -1, soKnown = null, soKnownD = null;
 const soIc = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
 function soScale(){                       // ย่อ/ขยายทั้งหน้าตามขนาดจอ (ออกแบบไว้ที่ 1366×768)
   const w = innerWidth, h = innerHeight, narrow = w < 700;
-  const p = narrow ? Math.max(.6, Math.min(1.6, w/430)) : Math.max(.6, Math.min(w/1366, h/768, 2.4));
+  const p = narrow ? Math.max(.6, Math.min(1.6, w/430)) : Math.max(.6, Math.min(w/1366, h/640, 2.4));
   $("so").style.setProperty("--p", p.toFixed(3)+"px");
   document.documentElement.classList.toggle("sonarrow", narrow);
 }
@@ -2383,9 +2536,11 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
   const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
   const lc = pend.length ? cls(worst) : (rows.length ? "g" : "z");
   const B = { n: rows.length, pendN: pw.length, doneN: done.length + (srvNones||[]).length, cp: pw.length>=3 };
-  B.stat = '<div class="soL '+lc+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
+  const nzN = (srvNones||[]).length, zero = !pend.length && rows.length > 0;
+  B.stat = '<div class="soL '+lc+(zero?' zero':'')+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
+    (zero ? '<div class="soOk"><i>'+soIc("check")+'</i><div><b>ไม่มีเลือดค้างรับ</b><span>รับครบทุกรอบที่ส่งแล้ว</span></div></div>' : '')+
     '<div class="sodiv"></div>'+
-    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่ง<em>แล้ว</em></span></div><div><b>'+soIc("inn")+got+'</b><span>รับ<em>แล้ว</em></span></div></div>';
+    '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่ง<em>แล้ว</em></span></div><div><b>'+soIc("inn")+got+'</b><span>รับ<em>แล้ว</em></span></div><div class="soz"><b>'+nzN+'</b><span>ไม่มีส่ง</span></div></div>';
   B.bar = rows.length ? '<i style="width:'+Math.round(got/rows.length*100)+'%"></i>' : "";
   B.pend = !pw.length
     ? '<div class="soem'+(rows.length?'':' z')+'" style="grid-column:1/-1"><i>'+soIc(rows.length?"check":"hour")+'</i><div><b>'+
@@ -2394,7 +2549,7 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
     : pw.map(({r,w}) =>
       '<div class="pt '+cls(w)+(o.known && !o.known.has(incKey(r)) ? ' new' : '')+'"><b class="no">#'+escH(r.n||"-")+'</b>'+
       '<div class="pm"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
-      (w!=null ? '<div class="wb"><b>'+w+'</b><small>นาทีที่รอ</small></div>' : '')+'</div>').join("");
+      (w!=null ? '<div class="wb"><b>'+w+'</b><small>นาทีที่รอ</small></div><div class="wk" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(w/60*100))+'%"></i></div>' : '')+'</div>').join("");
   const nz = (srvNones||[]).map(x => ({n:+x.n||0, x}));                       // รอบ "ไม่มีส่ง" แทรกตามเลขรอบ (ใหม่ → เก่า)
   const items = done.map(r => ({n:+String(r.n).replace(/\D/g,"")||0, r})).concat(nz).sort((p,q) => q.n-p.n);
   const shown = o.all ? items : items.slice(0,o.max);
@@ -2404,11 +2559,69 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
     if(it.x) return '<div class="dt nn"><div class="r1"><b>#'+it.n+'</b><span>'+escH(schedTimes()[it.n-1]||"--:--")+'</span></div>'+
       '<div class="nm">ไม่มีส่ง</div><div class="rv">โดย '+escH(it.x.by||"-")+(it.x.time ? ' · '+escH(it.x.time) : '')+'</div></div>';
     const r = it.r, co = isSelfRow(r) && !r.recv;
-    return '<div class="dt"><div class="r1"><b>#'+escH(r.n||"-")+'</b><span>'+escH(r.send||"--:--")+'</span></div>'+
+    return '<div class="dt'+(o.knownD && !o.knownD.has(incKey(r)) ? ' new' : '')+'"><div class="r1"><b>#'+escH(r.n||"-")+'</b><span>'+escH(r.send||"--:--")+'</span></div>'+
       '<div class="nm">'+escH(r.sender||"-")+'</div>'+
       '<div class="rv">'+(co ? 'ปิดรอบ · ถือไปเอง' : 'รับ '+escH(r.recv)+(r.receiver ? ' · '+escH(r.receiver) : ''))+'</div></div>';
   }).join("");
   return B;
+}
+/* ----- หน้าสรุปจอกว้าง: รายการรอบ + แถบคลื่นความคืบหน้า ----- */
+let soListFull = [], soWaveSig = "";
+function soNone(n){ openAct("none"); if(actKind==="none"){ actSel = String(n); actPaint(); } }   // ปุ่ม "ระบุไม่มีส่ง" ในแถวรอบที่ลืม: เลือกรอบนั้นให้เลย
+function soListBuild(){
+  const rows = lineRows||[], c = curRound(), T = schedTimes();
+  const cls = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");
+  const maxN = Math.max(c, rows.reduce((m,r)=>Math.max(m, +nOf(r.n)||0), 0), (srvNones||[]).reduce((m,x)=>Math.max(m, +x.n||0), 0));
+  const out = [];
+  for(let n=maxN; n>=1; n--){
+    const r = rSend(n), z = rNone(n);
+    if(!r && !z && n>c) continue;
+    const tm = escH((T[n-1]) || (r && r.send) || "--:--");
+    let who = "", wc = "", chip = "", rc = "";
+    if(r){
+      who = escH(r.sender||"-");
+      const closed = !!r.recv || isSelfRow(r);
+      if(closed) chip = '<span class="lc">'+(r.recv ? 'รับ '+escH(r.recv)+(r.receiver ? ' · '+escH(r.receiver) : '') : 'ถือไปเอง')+'</span>';
+      else { const w = soWait(r); chip = '<span class="lc '+cls(w)+'">ค้างรับ'+(w!=null ? ' · '+waitText(w) : '')+'</span>'; }
+      if(soKnown && !soKnown.has(incKey(r))) rc += " new";
+    } else if(z){
+      who = "ไม่มีส่ง"; rc = " mu"; chip = '<span class="lc n0">ไม่มีส่ง'+(z.by ? ' · '+escH(z.by) : '')+'</span>';
+    } else if(n===c){
+      const nx = T[c] ? toMin(T[c]) - nowMin() : null;
+      who = nx!=null && nx>0 ? 'อีก '+waitText(nx)+' ถึงรอบ #'+(c+1) : 'รอบปัจจุบัน'; wc = " nx";
+      chip = '<span class="lc n0">ยังไม่มีการส่ง</span>';
+    } else {
+      who = "ยังไม่ระบุ"; rc = " mu";
+      chip = '<button type="button" class="lc mi" onclick="soNone('+n+')">ระบุไม่มีส่ง</button>';
+    }
+    out.push('<div class="lr'+(n===c ? ' cur' : '')+rc+'"><span class="n">#'+n+'</span><span class="tm">'+tm+'</span><span class="who'+wc+'">'+who+'</span>'+chip+'</div>');
+  }
+  return out;
+}
+function soWaveBuild(){
+  const T = schedTimes(), t1 = T.length ? toMin(T[0]) : null, tl = T.length ? toMin(T[T.length-1]) : null;
+  const dc = dayClosed(), c = curRound();
+  let f = 0; if(t1!=null && tl!=null && tl>t1) f = Math.max(0, Math.min(1, (nowMin()-t1)/(tl-t1)));
+  if(dc) f = 1;
+  const lab = dc ? 'ครบ '+dc.rounds+' / '+dc.rounds : 'รอบ '+Math.min(c, T.length||c)+' / '+(T.length||c);
+  const pct = Math.round(f*1000)/10, sig = pct+"|"+lab+"|"+(dc?1:0);
+  return {sig, html: dc ? '<div class="swt fin"><div class="ac" style="width:100%"></div></div><small>'+escH(lab)+'</small>'
+    : '<div class="swt"><div class="tr" style="left:calc('+pct+'% + 8*var(--p))"></div><div class="ac" style="width:max(0px,calc('+pct+'% - 3*var(--p)))"></div><div class="mk" style="left:'+pct+'%"></div><div class="dd"></div></div><small>'+escH(lab)+'</small>'};
+}
+function soFit(){                          // ตัดแถวท้ายที่ไม่พอดีความสูงจอ (เปิด "ดูทั้งหมด" = เลื่อนดูได้)
+  const L = $("soList"), M = $("soMore"); if(!L || !M) return;
+  L.innerHTML = soListFull.join("");
+  const tot = soListFull.length;
+  if(!soAll && tot>3 && innerWidth>=700){
+    const a = $("actB"), f = $("soFoot");
+    const lim = (a && a.offsetHeight ? a.getBoundingClientRect().top : (f ? f.getBoundingClientRect().top : innerHeight))
+      - (parseFloat(getComputedStyle($("so")).getPropertyValue("--p"))||1) * 62;     // เผื่อที่ให้ปุ่ม "ดูทั้งหมด"
+    const kids = L.children;
+    while(kids.length>3 && L.getBoundingClientRect().bottom > lim) L.removeChild(kids[kids.length-1]);
+  }
+  const shown = L.children.length;
+  M.hidden = !(tot>shown || (soAll && tot>3));
+  M.textContent = soAll ? "ย่อ ‹" : "ดูทั้งหมด "+tot+" รอบ ›";
 }
 function renderSO(){
   const msg = $("soMsg"), body = $("soBody"), foot = $("soFoot");
@@ -2417,7 +2630,7 @@ function renderSO(){
   if(!LINE_URL && !DEMO){ say("ยังไม่ได้เชื่อมต่อระบบไลน์"); return; }
   if(lineRows===null){ lineErr ? say("เชื่อมต่อไม่ได้","ลองใหม่อัตโนมัติทุก 30 วินาที · ตรวจสอบอินเทอร์เน็ตของเครื่องนี้","err") : say("กำลังโหลด…"); return; }
   msg.hidden = true; body.hidden = false;
-  const rows = lineRows, B = soBuild(rows, {all:soAll, known:soKnown, toggle:"soToggle", max:5});
+  const rows = lineRows, B = soBuild(rows, {all:soAll, known:soKnown, knownD:soKnownD, toggle:"soToggle", max:5});
   $("soStat").innerHTML = B.stat;
   $("soBar").hidden = !B.n; $("soBar").innerHTML = B.bar;                // แถบบางๆ ไม่มีตัวหนังสือ
   const P = $("soPend");
@@ -2426,9 +2639,12 @@ function renderSO(){
   P.innerHTML = B.pend;
   $("soDoneH").hidden = $("soDone").hidden = !B.doneN;
   $("soDoneH").innerHTML = B.doneH; $("soDone").innerHTML = B.done;
+  const W = soWaveBuild(); if(W.sig !== soWaveSig){ soWaveSig = W.sig; $("soWave").innerHTML = W.html; }
+  soListFull = soListBuild(); soFit();
   foot.className = "sofoot"+(lineErr ? " err" : "");
   foot.innerHTML = '<i></i>'+(lineErr ? 'เชื่อมต่อไม่ได้ ลองใหม่ใน 30 วินาที'+(lineAt ? ' · ข้อมูลล่าสุด '+escH(lineAt) : '') : 'อัปเดต '+escH(lineAt)+' · ทุก 30 วินาที');
   soKnown = new Set(rows.map(incKey));
+  soKnownD = new Set(rows.filter(r => !!r.recv || isSelfRow(r)).map(incKey));
 }
 function soTick(){                         // ทุกวินาทีแทน tick() ปกติ
   const n = new Date(), m = nowMin();
