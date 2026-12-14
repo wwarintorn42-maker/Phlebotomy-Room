@@ -722,6 +722,15 @@
   .ago.r{background:#2F7A50}
   .ago:disabled{opacity:.55;cursor:default}
   .acx{width:100%;height:44px;margin-top:4px;border:0;background:none;font:inherit;font-size:15px;color:#6A6A70;cursor:pointer}
+  .aname span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .aname .aundo{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;color:#B03A2A;text-decoration:none;font-weight:600}
+  .aname .aundo svg{width:14px;height:14px}
+  html.so .aname .aundo{gap:calc(5*var(--p))}
+  .ago.d{background:#B03A2A}
+  #utoast{position:fixed;left:50%;bottom:calc(var(--sofh,0px) + var(--acth,0px) + max(84px,env(safe-area-inset-bottom)));transform:translateX(-50%) translateY(8px);z-index:131;display:flex;align-items:center;gap:6px;background:#26262B;color:#fff;font-size:14px;padding:6px 6px 6px 18px;border-radius:12px;max-width:92vw;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+  html:not(.so) #utoast{bottom:max(84px,env(safe-area-inset-bottom))}
+  #utoast.show{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  #utoast button{flex:none;height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#FFB4A8;font:inherit;font-size:14px;font-weight:700;padding:0 14px;cursor:pointer}
   .mini{height:34px;border:1px solid var(--stroke);background:#fff;border-radius:10px;padding:0 14px;font:inherit;font-size:14px;color:#3A3A3C;cursor:pointer;flex:none}
   /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
   html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -921,7 +930,7 @@
       <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียง กดซ้ำได้ทุก 60 วินาที · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
-      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · ลงชีตเดียวกับปุ่มในไลน์ ใช้คู่กันได้ · ถ้ากดผิด ให้ผู้ดูแลลบแถวนั้นในชีต Log</span></div></li>
+      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · ลงชีตเดียวกับปุ่มในไลน์ ใช้คู่กันได้ · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
@@ -967,6 +976,7 @@
   <div id="rcv" role="status" aria-live="polite"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="utoast" role="status" aria-live="polite"><span id="utMsg"></span><button id="utBtn" type="button">ยกเลิก</button></div>
 
 <script>
 /* ===== ค่าเริ่มต้น (รอบรถสาขาเกาะหวาย) ===== */
@@ -1776,6 +1786,7 @@ const SI = {
   inn:'<path d="M17 7L7 17M15 17H7V9"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   sync:'<path d="M20 11a8 8 0 0 0-14-4M4 5v3h3M4 13a8 8 0 0 0 14 4M20 19v-3h-3"/>',
+  undo:'<path d="M9 5L4 10l5 5"/><path d="M4 10h9a6 6 0 0 1 0 12h-3"/>',
   warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>'
 };
 const ic = (n,t) => '<svg class="si" viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
@@ -1965,6 +1976,22 @@ function fetchLine(){
 /* ===== ปุ่มส่ง/รับเลือดในแอป (เขียนชีต Log เดียวกับปุ่มในไลน์ ผ่าน Apps Script) ===== */
 const ACT_COOL = 10000;                      // หลังส่งสำเร็จ ปุ่ม "ส่งเลือด" กดไม่ได้กี่มิลลิวินาที (กันกดซ้ำ)
 let actKind = "", actBusy = false, actCid = "", actSel = "", actMethod = "truck", actLast = 0, actNext = "", actSig = null, actSeq = 0;
+const ACT_UNDO_MS = 600000, UT_SHOW = 15000;             // ยกเลิกได้ภายใน 10 นาที · ข้อความแจ้งพร้อมปุ่มยกเลิกค้างกี่มิลลิวินาที
+const LAST_KEY = "brr-lastact";
+function lastRec(){                                       // รายการล่าสุดที่กดจากเครื่องนี้ (ยังอยู่ในเวลายกเลิก)
+  try{ const o = JSON.parse(localStorage.getItem(LAST_KEY)||"null");
+    if(o && o.day===dayKey(new Date()) && o.me===meName() && Date.now()-o.ts < ACT_UNDO_MS) return o; }catch(e){}
+  return null;
+}
+function setLastRec(o){ try{ if(o) localStorage.setItem(LAST_KEY, JSON.stringify(o)); else localStorage.removeItem(LAST_KEY); }catch(e){} }
+const recText = o => (o.t==="recv" ? "รับเลือด" : (o.t==="self" ? "ถือไปส่งเอง" : "ส่งเลือด"))+"รอบ #"+o.round;
+let utTimer = null, utFn = null;
+function hideUndoToast(){ $("utoast").classList.remove("show"); utFn = null; clearTimeout(utTimer); }
+function showUndoToast(msg, fn){
+  $("utMsg").textContent = msg; utFn = fn; $("utoast").classList.add("show");
+  clearTimeout(utTimer); utTimer = setTimeout(hideUndoToast, UT_SHOW);
+}
+$("utBtn").addEventListener("click", () => { const f = utFn; hideUndoToast(); if(f) f(); });
 const actIc = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
 const meName = () => cfg.me || "";
 const cleanName = v => String(v==null?"":v).replace(/[<>\u0000-\u001f\u007f]/g,"").replace(/^[=+\-@'\s]+/,"").trim().slice(0,30);
@@ -1979,13 +2006,15 @@ window.addEventListener("resize", actSync);
 function renderAct(){
   const on = cfg.act && (!!LINE_URL || DEMO);
   const pend = pendRows().length, cool = Date.now()-actLast < ACT_COOL;
-  const sig = !on ? "" : [meName(), pend>0, cool].join("|");
+  const rec = on ? lastRec() : null;
+  const sig = !on ? "" : [meName(), pend>0, cool, rec ? rec.ts : 0].join("|");
   if(sig === actSig) return;
   actSig = sig;
   const me = meName();
   const html = !on ? "" :
     '<div class="aname">'+actIc("user")+'<span>'+(me ? 'คุณคือ <b>'+escH(me)+'</b>' : 'ยังไม่ได้ตั้งชื่อ')+'</span>'+
-      '<button type="button" onclick="openAct(\'name\')">'+(me ? 'เปลี่ยน' : 'ตั้งชื่อ')+'</button></div>'+
+      '<button type="button" onclick="openAct(\'name\')">'+(me ? 'เปลี่ยน' : 'ตั้งชื่อ')+'</button>'+
+      (rec ? '<button type="button" class="aundo" onclick="openAct(\'undo\')">'+actIc("undo")+'ยกเลิก'+(rec.t==="recv"?"รับ":"ส่ง")+' #'+escH(rec.round)+'</button>' : '')+'</div>'+
     '<div class="arow">'+
       '<button class="abtn s" type="button" onclick="openAct(\'send\')"'+(cool?' disabled':'')+'>'+actIc("out")+(cool?'ส่งแล้ว':'ส่งเลือด')+'</button>'+
       '<button class="abtn r" type="button" onclick="openAct(\'recv\')"'+(pend?'':' disabled')+'>'+actIc("inn")+'รับเลือด</button></div>';
@@ -2019,6 +2048,14 @@ function actPaint(){
     t.textContent = "ชื่อของคุณ"; s.textContent = "ใช้บันทึกว่าใครกดส่ง/รับ · จำไว้ในเครื่องนี้ เปลี่ยนได้ทีหลัง";
     b.innerHTML = '<input class="ain" id="aIn" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="พิมพ์ชื่อ เช่น สมชาย" aria-label="ชื่อของคุณ" value="'+escH(meName())+'">';
     g.textContent = "บันทึกชื่อ";
+  }else if(actKind==="undo"){
+    const rec = lastRec();
+    t.textContent = "ยกเลิกรายการล่าสุด";
+    if(!rec){ s.textContent = ""; b.innerHTML = '<div class="aempty">ไม่มีรายการที่ยกเลิกได้ (ภายใน 10 นาทีหลังกด)</div>'; g.hidden = true; return; }
+    const d2 = new Date(rec.ts);
+    s.textContent = recText(rec)+" · "+pad(d2.getHours())+":"+pad(d2.getMinutes())+" · ผู้กด "+meName();
+    b.innerHTML = '<div class="ahint" style="margin-top:14px;font-size:14px;line-height:1.5">รายการนี้จะถูกลบออกจากชีต'+(rec.t==="recv" ? ' และรอบนี้จะกลับไปเป็น “ค้างรับ”' : ' ถ้ามีคนกดรับรอบนี้ไปแล้วจะยกเลิกไม่ได้')+'</div>';
+    g.className = "ago d"; g.textContent = "ยืนยันยกเลิก";
   }else if(actKind==="send"){
     t.textContent = "ส่งเลือด"; s.textContent = "เวลา "+hm+" · ผู้กด "+meName();
     b.innerHTML = '<div class="seg" role="group" aria-label="วิธีส่ง">'+
@@ -2048,6 +2085,14 @@ function actDemo(q){                         // เดโม: จำลองผ
     demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
     return {ok:true, dup:false, round:n, time:tm};
   }
+  if(q.action==="undo"){
+    const n = +q.round;
+    if(q.t==="recv"){ delete demoRecv[n]; return {ok:true, round:n, t:q.t, time:tm}; }
+    if(demoRecv[n]) return {ok:false, err:"received"};
+    const i = demoSent.findIndex(r => r.n===n && r.sender===q.name);
+    if(i<0) return {ok:false, err:"notfound"};
+    demoSent.splice(i,1); return {ok:true, round:n, t:q.t, time:tm};
+  }
   demoRecv[q.round] = {receiver:q.name, recvTime:tm};
   return {ok:true, dup:false, round:+q.round, time:tm};
 }
@@ -2060,12 +2105,36 @@ function actReq(q, done){
   const to = setTimeout(()=>end(null), 12000);
   window[cb] = d => end(d && typeof d==="object" ? d : null);
   sc.onerror = () => end(null);
-  const qs = ["action","name","method","round","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
+  const qs = ["action","name","method","round","t","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + qs + "&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
 }
+function actDoUndo(rec, fromSheet){
+  if(actBusy) return;
+  actBusy = true;
+  if(fromSheet){ $("aGo").disabled = true; $("aGo").textContent = "กำลังยกเลิก…"; $("aErr").hidden = true; }
+  const cid = fromSheet ? actCid : "u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  actReq({action:"undo", name:meName(), t:rec.t, round:rec.round, cid}, d => {
+    actBusy = false;
+    if(d && d.ok){
+      setLastRec(null); if(rec.t!=="recv") actLast = 0;
+      if(fromSheet) closeAct();
+      toast("ยกเลิก"+recText(rec)+"แล้ว");
+      actSig = null; renderAct(); setTimeout(fetchLine, 300);
+      return;
+    }
+    const e = d && d.err;
+    const msg = e==="received" ? "รอบนี้มีคนรับไปแล้ว ยกเลิกการส่งไม่ได้ (ต้องยกเลิกการรับก่อน)"
+              : e==="late" ? "เกิน 10 นาทีแล้ว ให้ผู้ดูแลลบแถวในชีต Log"
+              : e==="notfound" ? "ไม่พบรายการนี้ อาจถูกยกเลิกไปแล้ว" : null;
+    if(e==="late" || e==="notfound"){ setLastRec(null); actSig = null; renderAct(); fetchLine(); }
+    if(fromSheet){ $("aGo").disabled = false; $("aGo").textContent = "ยืนยันยกเลิก"; actErr(msg || "ยกเลิกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง"); }
+    else toast(msg || "ยกเลิกไม่สำเร็จ ลองใหม่ที่ปุ่ม “ยกเลิก…” ในบรรทัดชื่อ");
+  });
+}
 function actSubmit(){
   if(actBusy) return;
+  if(actKind==="undo"){ const rec = lastRec(); if(!rec){ closeAct(); return; } actDoUndo(rec, true); return; }
   if(actKind==="name"){
     const v = cleanName($("aIn").value);
     if(!v){ actErr("พิมพ์ชื่อก่อน"); return; }
@@ -2077,6 +2146,7 @@ function actSubmit(){
   }
   const send = actKind==="send";
   if(!send && !actSel) return;
+  const meth = actMethod;
   const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid} : {action:"recv", name:meName(), round:actSel, cid:actCid};
   actBusy = true; $("aGo").disabled = true; $("aGo").textContent = "กำลังบันทึก…"; $("aErr").hidden = true;
   actReq(q, d => {
@@ -2084,7 +2154,12 @@ function actSubmit(){
     if(d && d.ok){
       closeAct();
       if(send && !d.dup) actLast = Date.now();
-      toast(d.dup ? "มีบันทึกรอบ #"+d.round+" แล้ว (กดซ้ำ ไม่บันทึกเพิ่ม)" : (send ? "ส่งเลือดรอบ #"+d.round+" แล้ว · "+d.time : "รับเลือดรอบ #"+d.round+" แล้ว"));
+      if(d.dup) toast("มีบันทึกรอบ #"+d.round+" แล้ว (กดซ้ำ ไม่บันทึกเพิ่ม)");
+      else{
+        const rec = {t: send ? (meth==="self" ? "self" : "send") : "recv", round: d.round, ts: Date.now(), day: dayKey(new Date()), me: meName()};
+        setLastRec(rec);
+        showUndoToast((send ? "ส่งเลือดรอบ #"+d.round+" แล้ว · "+d.time : "รับเลือดรอบ #"+d.round+" แล้ว"), () => actDoUndo(rec, false));
+      }
       actSig = null; renderAct();
       setTimeout(fetchLine, 300);
     }else{
