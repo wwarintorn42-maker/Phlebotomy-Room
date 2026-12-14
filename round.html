@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="รอบเลือด">
 <meta name="theme-color" content="#FCFCFC">
-<script>if(/^#summary/i.test(location.hash))document.documentElement.className+=" so"</script>
+<script>if(/^#summary/i.test(location.hash)||/\/summary[^\/]*\.html?$/i.test(location.pathname))document.documentElement.className+=" so"</script>
 <style>
   @font-face{font-family:'Num';font-weight:300;src:url(data:font/ttf;base64,AAEAAAAMAIAAAwBAR1BPU0R2THUAAAfkAAAAIEdTVUIfSCdrAAAIBAAAADBPUy8yWQ9cHAAABagAAABgY21hcABZAHAAAAYIAAAAPGdseWbGvdrhAAAAzAAAA/hoZWFkGuYkWQAABQgAAAA2aGhlYQySAjwAAAWEAAAAJGhtdHgghgLvAAAFQAAAAERsb2NhBs0HuQAABOQAAAAkbWF4cAAnARMAAATEAAAAIG5hbWUfjjbmAAAGRAAAAYBwb3N0/7gAMgAAB8QAAAAg//8AHgFVAaMBkAACABDdAAABACn/+wCOAGIACwAAFiY1NDYzMhYVFAYjRh0dFhUdHRUFHhYWHR0WFh4AAAEALv9aAYcDrAADAAABASMBAYf+7EUBEgOs+64EUgAAAgBB//4CJwLXAAsAGwAAEjYzMhYVFAYjIiY1JCYmIyIGBhUUFhYzMjY2NUFqiYlqaomKaQGhGkxISEwaGkxISEwaAhm+vqyvwMCvXYBOToBdYIFOToFgAAEAHwAAAMkCzQAFAAATNTMRIxEfqkcCjj/9MwKOAAEAMwAFAhAC2QAWAAA2NjU0JiMiBgcjNjYzMhYVFAYHIRUhNevJRU5MUwVEBn1lYXjJkwFy/iPB22lFU19Pb3ttZHnjbDsyAAEAMv/7AgoC2gAoAAASNjMyFhYVFAYHFRYWFRQGIyImJzMWFjMyNjU0IyM1MzI1NCYjIgYHI0V/ZUNgMUpER1RzbWiGCkQJXk1MUdsWF8xMRkRZCEQCcWkwUzQ/XAsFDl9NVm1tZENTUD6YO4U6R0dAAAIAIgAAAkwCyQAKAA0AADc1ATMRMxUjFSM1EwEhIgFsU2trRQP+1AEsqjUB6v4ePaqqAdL+awAAAQBI//0CMALOACAAAAEhETY2MzIWFhUUBgYjIiYnMxYWMzI2NTQmIyIGByMRIQIF/pIZYDhSaC41bVFngA5FDV5FV1laVDpYFUIBrwKR/wAjLUNrPUZxQmtbQkhnVVNdNi4BjQAAAgBI//0COALbABcAJAAAACMiBhc2NjMyFhUUBgYjIiY1EDMyFhcjDgIVFBYzMjY1NCYjAceBYmIEFHFJaXszaU6Vcf5gbgpBxVQ1YFxNXFpTAqCYrTxFgXFCa0C+rgFyaVR+Jk04UWxeUVdiAAABABoAAAHuAswABgAAAQEjASE1IQHu/ulHARr+cAHUApb9agKQPAAAAwA6/+sCNgLXABsAJwAzAAASJjU0NjYzMhYWFRQGBxYWFRQGBiMiJiY1NDY3JCYjIgYVFBYzMjY1BgYVFBYzMjY1NCYjjkE3akpKajdBPkROP3NMTHM/TkQBE1pNTVpcS0tc+WhkVlVkZ1IBiFY9NlUxMVU2PFgTEWBFQF80NF9ARWAR4UhHQz5KSj6+SktIUlNHSksAAgBF//0CLgLaABkAJgAANhYzMjYnBgYjIiY1NDY2MzIWFRQGIyImJzM+AjU0JiMiBhUUFjOpTkReWwQTa0VpfzRqTY5wb4djbgpByU8wXVdNXVxUfkaTqjc/fnBDbD65rbu8a1d8J0w1UmpgUFRg//8AKf/7AI4CFQAiAAMAAAAHAAMAAAGzAAEAQQFVAcYBkAADAAABFSE1Acb+ewGQOzsAAQAAABEAlwAMAHkABgABAAAAAAAAAAAAAAAAAAMAAgAAAAAAAAAIAB4ALgBaAGkAjQDGAOIBFQFMAWABqwHjAe8B/AABAAAABAEGMriTxl8PPPUAAwPoAAAAANikqbsAAAAA2xY2y/3y/cwKHwQdAAAABwACAAAAAAAAAfQAAAESAAACBwAeALYAKQG5AC4CaABBASQAHwI8ADMCSQAyAmUAIgJpAEgCdQBIAhUAGgJwADoCcQBFALkAKQIHAEEAAQAABBr+ogBkCgP98vmFCh8AAQAAAAAAAAAAAAAAAAAAABEABANMASwABQAAAooCWAAAAEsCigJYAAABXgAyAUcAAAAABAAAAAAAAAAAAAABAAAAAAAAAAAAAAAASVRGTwDAACAAOgQa/qIAZARvAnMAAAABAAAAAAIiArwAAAAgAAQAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACACAAOv//AAAAIAAt////4f/VAAEAAAAAAAAAAAAHAFoAAwABBAkAAACiAAAAAwABBAkAAQAaAKIAAwABBAkAAgAOALwAAwABBAkAAwA4AMoAAwABBAkABAAaAKIAAwABBAkABQAKAQIAAwABBAkABgAaAQwAQwBvAHAAeQByAGkAZwBoAHQAIAAyADAAMgAwACAAVABoAGUAIABQAG8AcABwAGkAbgBzACAAUAByAG8AagBlAGMAdAAgAEEAdQB0AGgAbwByAHMAIAAoAGgAdAB0AHAAcwA6AC8ALwBnAGkAdABoAHUAYgAuAGMAbwBtAC8AaQB0AGYAbwB1AG4AZAByAHkALwBQAG8AcABwAGkAbgBzACkAUABvAHAAcABpAG4AcwAgAEwAaQBnAGgAdABSAGUAZwB1AGwAYQByAEkAVABGAE8AOwAgAFAAbwBwAHAAaQBuAHMAIABMAGkAZwBoAHQAOwAgADQALgAwADAANABiADgANAAuADAAMAA0AFAAbwBwAHAAaQBuAHMALQBMAGkAZwBoAHQAAwAAAAAAAP+1ADIAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKACwALgADREZMVAAUZGV2MgAeZGV2YQAeAAQAAAAA//8AAAAAAAAAAAAA) format('truetype')}
   @font-face{font-family:'Num';font-weight:500;src:url(data:font/ttf;base64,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) format('truetype')}
@@ -342,7 +342,7 @@
   #alert.show{display:flex}
   .abox{background:#fff;border-radius:32px;padding:3vh 4vh 4vh;display:flex;flex-direction:column;align-items:center;
     box-shadow:0 24px 70px rgba(0,0,0,.4);animation:pop .3s ease-out,shake .6s .3s}
-  .abox .dialwrap{width:min(50vh,80vw)}
+  #alert .abox .dialwrap{width:min(50vh,80vw)}   /* ใส่ #alert กันกฎ html.wide .dialwrap ทับ แล้วหน้าปัดล้นการ์ด */
   .abox .ok{margin-top:2.5vh;font-size:min(3.2vh,22px);font-weight:700;border:0;cursor:pointer;color:#fff;
     background:var(--red);border-radius:18px;padding:1.6vh 8vh;box-shadow:0 6px 0 var(--red-d)}
   .abox .ok:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
@@ -697,8 +697,8 @@
   html.so.sonarrow.hasact #so{padding-bottom:calc(22*var(--p) + 42px + env(safe-area-inset-bottom,0px) + var(--acth,0px))}
   #act{display:none;position:fixed;inset:0;z-index:75;background:rgba(20,20,22,.4);align-items:flex-end;justify-content:center;padding:8px}
   #act.show{display:flex}
-  .abox{width:100%;max-width:420px;max-height:calc(100vh - 16px);overflow:auto;background:#fff;border-radius:24px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 40px rgba(0,0,0,.2);animation:sheet .25s ease-out}
-  @media(min-width:600px){ #act{align-items:center} .abox{width:380px;box-shadow:0 24px 70px rgba(0,0,0,.3)} .abox .kgrab{display:none} }
+  #act .abox{width:100%;max-width:420px;max-height:calc(100vh - 16px);overflow:auto;background:#fff;border-radius:24px;padding:12px 18px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 40px rgba(0,0,0,.2);animation:sheet .25s ease-out}
+  @media(min-width:600px){ #act{align-items:center} #act .abox{width:380px;box-shadow:0 24px 70px rgba(0,0,0,.3)} #act .abox .kgrab{display:none} }
   .at{font-size:20px;font-weight:700;line-height:1.3}
   .as{color:var(--muted);font-size:13.5px;margin-top:2px}
   .seg{display:flex;background:#F1F1F3;border-radius:12px;padding:3px;margin-top:14px}
@@ -727,10 +727,30 @@
   .aname .aundo svg{width:14px;height:14px}
   html.so .aname .aundo{gap:calc(5*var(--p))}
   .ago.d{background:#B03A2A}
-  #utoast{position:fixed;left:50%;bottom:calc(var(--sofh,0px) + var(--acth,0px) + max(84px,env(safe-area-inset-bottom)));transform:translateX(-50%) translateY(8px);z-index:131;display:flex;align-items:center;gap:6px;background:#26262B;color:#fff;font-size:14px;padding:6px 6px 6px 18px;border-radius:12px;max-width:92vw;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+  #utoast{--st:#2E9A5C;position:fixed;left:50%;width:min(calc(100vw - 24px),420px);bottom:calc(var(--sofh,0px) + var(--acth,0px) + 10px);transform:translateX(-50%) translateY(8px);z-index:131;overflow:hidden;background:#fff;border-radius:16px;border-left:5px solid var(--st);padding:9px 10px 9px 11px;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;box-shadow:0 10px 28px rgba(40,10,5,.22),0 0 0 1px rgba(0,0,0,.07);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+  #utoast.rs{--st:#5B7DB8}
   html:not(.so) #utoast{bottom:max(84px,env(safe-area-inset-bottom))}
   #utoast.show{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-  #utoast button{flex:none;height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#FFB4A8;font:inherit;font-size:14px;font-weight:700;padding:0 14px;cursor:pointer}
+  #utoast.show::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--st);opacity:.55;transform-origin:left;animation:utb 15s linear forwards}
+  @keyframes utb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  #utoast .sbtn{height:40px;padding:0 18px}
+  .nstrip{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 8px 8px 12px;background:#fff;border:1px solid #ECECEF;border-left:4px solid var(--st,#E3A03A);border-radius:14px;overflow:hidden}
+  .nstrip.sd{--st:#2E9A5C}
+  .nstrip.nn{--st:#8A8A90;background:#F6F6F8}
+  .nstrip .nt{flex:1;min-width:0}
+  .nstrip b{display:block;font-size:15px;font-weight:700;color:#26262B;line-height:1.25}
+  .nstrip i{display:block;font-style:normal;font-size:12px;color:#8A8A90;line-height:1.35}
+  .nstrip i.miss{color:#A8620A;font-weight:600}
+  .nstrip button{flex:none;height:38px;padding:0 14px;border:1.5px solid #8A8A90;background:#fff;color:#3A3A40;border-radius:11px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .nstrip button:active{transform:scale(.97)}
+  html.so .nstrip{max-width:calc(620*var(--p));margin:0 auto calc(8*var(--p));padding:calc(8*var(--p)) calc(8*var(--p)) calc(8*var(--p)) calc(12*var(--p));border-radius:calc(14*var(--p))}
+  html.so .nstrip b{font-size:calc(15*var(--p))}
+  html.so .nstrip i{font-size:calc(12*var(--p))}
+  html.so .nstrip button{height:calc(38*var(--p));font-size:calc(14*var(--p));padding:0 calc(14*var(--p))}
+  #utoast.nn{--st:#8A8A90}
+  .dt.nn{background:#F6F6F8}
+  .dt.nn .nm,.dt.nn .rv,.dt.nn .r1 span{color:#8A8A90}
+  .cdr.nn .cr,.cdr.nn .cw{color:#8A8A90}
   .mini{height:34px;border:1px solid var(--stroke);background:#fff;border-radius:10px;padding:0 14px;font:inherit;font-size:14px;color:#3A3A3C;cursor:pointer;flex:none}
   /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
   html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -873,6 +893,7 @@
     <h4>รอบรถ<small id="cnt"></small></h4>
     <div class="chips" id="times"></div>
     <button class="addb" data-act="add">+ เพิ่มรอบ</button>
+    <div class="line"><span>ใช้เวลารอบร่วมกันทุกเครื่อง<small id="syncV"></small></span><button class="sw" id="swSync" data-act="synct" role="switch" aria-label="ใช้เวลารอบร่วมกันทุกเครื่อง"></button></div>
   </section>
 
   <section class="nso">
@@ -930,7 +951,8 @@
       <li><div class="n">5</div><div><strong>ปุ่มด้านล่าง</strong><span>ลำโพง = เปิด/ปิดเสียง · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือนมุมจอ</strong><span>ไม่บังหน้าจอ แยกตามสีขอบซ้าย · แดง “ตามให้ไปรับเลือด” มีเสียงซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียง กดซ้ำได้ทุก 60 วินาที · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
-      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · ลงชีตเดียวกับปุ่มในไลน์ ใช้คู่กันได้ · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
+      <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
+      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม)</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
@@ -976,7 +998,7 @@
   <div id="rcv" role="status" aria-live="polite"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<div id="utoast" role="status" aria-live="polite"><span id="utMsg"></span><button id="utBtn" type="button">ยกเลิก</button></div>
+<div id="utoast" role="status" aria-live="polite"><div class="stt"><b id="utMsg"></b><i id="utSub"></i></div><button id="utBtn" class="sbtn ghost" type="button">ยกเลิก</button></div>
 
 <script>
 /* ===== ค่าเริ่มต้น (รอบรถสาขาเกาะหวาย) ===== */
@@ -995,6 +1017,7 @@ const DEFAULTS = {
   callRecv: false,            // เครื่องรับ: เด้งเมื่อมีคนตาม
   act: false,                 // มีปุ่ม "ส่งเลือด / รับเลือด" ในแอป (กดแทน/คู่กับไลน์)
   me: "",                    // ชื่อผู้กดของเครื่องนี้
+  syncT: false,               // ใช้ตารางเวลารอบร่วมกันทุกเครื่อง (ตั้งที่เครื่องไหน เครื่องอื่นตาม)
   recvAlert: false            // การ์ด "รับเลือดแล้ว" เมื่อมีคนกดรับในไลน์
 };
 const DAYNAMES = ["อา","จ","อ","พ","พฤ","ศ","ส"];
@@ -1026,6 +1049,7 @@ function sanitize(c){
   o.callSend = o.callSend === true;
   o.callRecv = o.callRecv === true;
   o.act = o.act === true;
+  o.syncT = o.syncT === true;
   o.me = String(o.me==null?"":o.me).replace(/[<>\u0000-\u001f\u007f]/g,"").trim().slice(0,30);
   o.m1 = o.m1 === true;
   o.incDelay = Math.min(30, Math.max(0, Math.round(+o.incDelay) || 0));
@@ -1033,7 +1057,7 @@ function sanitize(c){
   o.nudgeDur = Math.min(10, Math.max(1, Math.round(+o.nudgeDur) || DEFAULTS.nudgeDur));
   return o;
 }
-const SO = /^#summary/i.test(location.hash);                 // โหมดหน้าสรุปอย่างเดียว
+const SO = /^#summary/i.test(location.hash) || /\/summary[^\/]*\.html?$/i.test(location.pathname);   // ชื่อไฟล์ summary*.html = เปิดหน้าสรุปเลย (ทางลัด Windows ตัด #summary ทิ้ง)                 // โหมดหน้าสรุปอย่างเดียว
 document.documentElement.classList.toggle("so", SO);
 const CFG_KEY = SO ? "brr-cfg-so" : "brr-cfg";               // แยกการตั้งค่าออกจากโหมดปกติ
 function load(){
@@ -1052,6 +1076,8 @@ function load(){
   catch(e){ return sanitize({}); }
 }
 function save(){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){} }
+let srvSched = null, srvSchedBy = "", srvCustom = false, srvNones = [], schedDirty = false, schedBusy = false;
+const schedTimes = () => (srvSched && srvSched.length) ? srvSched : cfg.times;   // ตารางที่ใช้นับรอบ: ตารางกลางถ้ามี ไม่งั้นของเครื่องนี้   // ตารางเวลากลาง + รอบ "ไม่มีส่ง" จากเซิร์ฟเวอร์
 let cfg = load();
 
 const dayKey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1559,6 +1585,8 @@ function renderSettings(){
   $("swCallS").classList.toggle("on", cfg.callSend); $("swCallS").setAttribute("aria-checked", cfg.callSend);
   $("swAct").classList.toggle("on", cfg.act); $("swAct").setAttribute("aria-checked", cfg.act);
   $("meV").textContent = cfg.me || "ยังไม่ได้ตั้งชื่อ";
+  $("swSync").classList.toggle("on", cfg.syncT); $("swSync").setAttribute("aria-checked", cfg.syncT);
+  $("syncV").textContent = cfg.syncT ? (srvCustom && srvSchedBy ? "ตั้งล่าสุดโดย "+srvSchedBy+" · แก้ที่เครื่องนี้ ทุกเครื่องตาม" : "แก้เวลาที่เครื่องนี้ ทุกเครื่องที่เปิดข้อนี้จะตาม") : "ตั้งที่เครื่องไหน เครื่องอื่นตามอัตโนมัติ";
   $("swCallR").classList.toggle("on", cfg.callRecv); $("swCallR").setAttribute("aria-checked", cfg.callRecv);
   $("lineSub").style.display = (cfg.incoming || cfg.recvAlert) ? "" : "none";
   $("rowIncD").style.display = cfg.incoming ? "" : "none";
@@ -1582,6 +1610,7 @@ function renderSettings(){
 function commitTimes(){
   cfg.times = [...new Set(cfg.times)].sort();
   save(); renderSettings(); tick();
+  if(cfg.syncT){ schedDirty = true; pushSched(); }                 // ส่งตารางใหม่ขึ้นเซิร์ฟเวอร์ ให้ทุกเครื่องตาม
 }
 function toggleMute(){
   const k = dayKey(new Date());
@@ -1665,6 +1694,10 @@ $("drawer").addEventListener("click", e=>{
     case "recv": cfg.recvAlert = !cfg.recvAlert; save(); renderSettings(); break;
     case "calls": cfg.callSend = !cfg.callSend; save(); renderSettings(); renderCallBtn(); break;
     case "act": cfg.act = !cfg.act; save(); renderSettings(); renderAct(); break;
+    case "synct":
+      cfg.syncT = !cfg.syncT; save();
+      if(cfg.syncT){ if(srvCustom && srvSched){ cfg.times = srvSched.slice(); save(); } else { schedDirty = true; pushSched(); } }   // มีตารางกลางแล้ว = เครื่องนี้ตาม · ยังไม่มี = ใช้ของเครื่องนี้เป็นตารางกลาง
+      renderSettings(); if(!SO) tick(); break;
     case "myname": openAct("name"); break;
     case "callr": cfg.callRecv = !cfg.callRecv; save(); renderSettings(); if(!cfg.callRecv) hideCall(); else renderCall(); break;
     case "line": { const on = !(cfg.incoming || cfg.recvAlert); cfg.incoming = cfg.recvAlert = on; save(); renderSettings(); renderIncoming(); break; }
@@ -1684,7 +1717,8 @@ $("drawer").addEventListener("click", e=>{
         resetArmed = true; renderSettings();
         resetTimer = setTimeout(()=>{ resetArmed=false; renderSettings(); }, 3000);
       } else {
-        clearTimeout(resetTimer); resetArmed = false; cfg = sanitize({}); save(); renderSettings(); tick();
+        clearTimeout(resetTimer); resetArmed = false; cfg = sanitize({me:cfg.me, act:cfg.act, syncT:cfg.syncT}); save(); renderSettings(); tick();
+        if(cfg.syncT){ schedDirty = true; pushSched(); }
       }
       break;
   }
@@ -1762,7 +1796,7 @@ function normRows(list){
              sender: clip(r.sender,60), receiver: clip(r.receiver,60), recv: clip(r.recvTime,5) };
   });
 }
-let demoSent = [], demoRecv = {};          // ตัวอย่างเดโม: แถวที่กดส่ง/รับในหน้าเดโม
+let demoSent = [], demoRecv = {}, demoNones = [];          // ตัวอย่างเดโม: แถวที่กดส่ง/รับในหน้าเดโม
 function demoRows(){
   const t = (h,m)=>String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
   const c = nowMin();
@@ -1802,7 +1836,7 @@ function cardBuild(rows, all){               // ชิ้นส่วนกา�
   const cls = w => w==null||w<30 ? "g" : (w<60 ? "y" : "rd");
   const pw = pend.map(r=>({r, w:soWait(r)})).sort((a,b)=>(b.w==null?-1:b.w)-(a.w==null?-1:a.w));
   const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
-  const B = { n: rows.length, pendN: pw.length, doneN: done.length };
+  const B = { n: rows.length, pendN: pw.length, doneN: done.length + (srvNones||[]).length };
   B.cls = "cs "+(pend.length ? cls(worst) : (rows.length ? "g" : "z"));
   B.stat = '<div class="cn"><b>'+pend.length+'</b><span>รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
     '<div class="cio"><div><b>'+rows.length+'</b><span>ส่งแล้ว</span></div><div><b>'+got+'</b><span>รับแล้ว</span></div></div>';
@@ -1814,10 +1848,12 @@ function cardBuild(rows, all){               // ชิ้นส่วนกา�
       '<div class="cpr cp-row '+cls(w)+'"><b class="cno">#'+escH(r.n||"-")+'</b>'+
       '<div class="cmid"><div class="ctm">'+escH(r.send||"--:--")+'</div><div class="cnm">'+escH(r.sender||"-")+'</div></div>'+
       (w!=null ? '<div class="cwt"><b>'+waitText(w)+'</b><small>รอรับ</small></div>' : '')+'</div>').join("");
-  const max = 5, shown = all ? done : done.slice(0,max);
-  B.doneH = '<span>รับแล้ว · '+done.length+'</span>'+(done.length>max ? '<button type="button" onclick="toggleDone()">'+(all ? 'ย่อ ‹' : 'ดูทั้งหมด ›')+'</button>' : '');
-  B.done = shown.map(r => {
-    const co = isSelfRow(r) && !r.recv;
+  const max = 5, nz = (srvNones||[]).map(x => ({n:+x.n||0, x}));
+  const items = done.map(r => ({n:+String(r.n).replace(/\D/g,"")||0, r})).concat(nz).sort((p,q) => q.n-p.n), shown = all ? items : items.slice(0,max);
+  B.doneH = '<span>รับแล้ว · '+done.length+(nz.length ? ' · ไม่มีส่ง '+nz.length : '')+'</span>'+(items.length>max ? '<button type="button" onclick="toggleDone()">'+(all ? 'ย่อ ‹' : 'ดูทั้งหมด ›')+'</button>' : '');
+  B.done = shown.map(it => {
+    if(it.x) return '<div class="cdr cd-row nn"><i></i><b>#'+it.n+'</b><span class="ct">'+escH(schedTimes()[it.n-1]||"--:--")+'</span><span class="cw">โดย '+escH(it.x.by||"-")+'</span><span class="cr">ไม่มีส่ง</span></div>';
+    const r = it.r, co = isSelfRow(r) && !r.recv;
     const who = escH(r.sender||"-") + (co ? ' · ถือไปเอง' : (r.receiver ? ' → '+escH(r.receiver) : ''));
     return '<div class="cdr cd-row"><i></i><b>#'+escH(r.n||"-")+'</b><span class="ct">'+escH(r.send||"--:--")+'</span><span class="cw">'+who+'</span>'+
       '<span class="cr'+(co?' cl':'')+'">'+(co ? 'ปิดรอบ' : escH(r.recv))+'</span></div>';
@@ -1950,8 +1986,32 @@ function sendCall(){
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + "action=call&rounds="+encodeURIComponent(rounds)+"&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
 }
-function lineOk(rows, calls){
+function normNones(l){ return (Array.isArray(l)?l:[]).filter(x => x && typeof x==="object").map(x => ({n: clip(x.n,3).replace(/\D/g,""), time: clip(x.time,5), by: clip(x.by,60)})).filter(x => x.n); }
+function adoptSched(ex){                       // รับตารางเวลากลาง + รอบ "ไม่มีส่ง" จากฟีด
+  if(!ex || typeof ex!=="object") return;
+  srvNones = normNones(ex.nones);
+  if(Array.isArray(ex.sched)){
+    const t = ex.sched.filter(x => typeof x==="string" && TIME_RE.test(x));
+    if(t.length){ srvSched = t; srvSchedBy = clip(ex.schedBy,30); srvCustom = ex.custom === true; }
+  }
+  if(schedDirty){ pushSched(); return; }       // มีตารางใหม่ของเครื่องนี้ค้างส่งอยู่ ส่งก่อน ไม่ให้ค่าเก่าจากฟีดทับ
+  if(cfg.syncT && srvSched && srvCustom && srvSched.join() !== cfg.times.join()){
+    cfg.times = srvSched.slice(); save(); renderSettings(); if(!SO) tick();
+  }
+}
+function pushSched(){
+  if(schedBusy) return;
+  schedBusy = true;
+  actReq({action:"setsched", name: meName() || "เครื่องตั้งค่า", times: cfg.times.join(","), cid:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}, d => {
+    schedBusy = false;
+    if(d && d.ok){ schedDirty = false; srvSched = Array.isArray(d.sched) ? d.sched : cfg.times.slice(); srvCustom = true; srvSchedBy = clip(d.by,30); renderSettings(); actSig = null; renderAct(); toast("ตั้งเวลารอบให้ทุกเครื่องแล้ว"); }
+    else if(d && d.err==="times"){ schedDirty = false; toast("ส่งตารางเวลาไม่สำเร็จ (เวลาไม่ถูกต้อง)"); }
+    // เน็ตหลุด: คงสถานะค้างไว้ ลองใหม่เมื่อฟีดรอบถัดไป
+  });
+}
+function lineOk(rows, calls, ex){
   lineRows = rows; lineErr = false;
+  adoptSched(ex);
   checkIncoming(rows); checkReceived(rows);
   if(Array.isArray(calls)) checkCalls(normCalls(calls));
   renderCallBtn(); renderAct();
@@ -1960,14 +2020,14 @@ function lineOk(rows, calls){
 }
 function lineFail(){ lineErr = true; renderLine(); if(SO) renderSO(); }
 function fetchLine(){
-  if(DEMO){ lineOk(normRows(demoRows()), demoCalls); return; }
+  if(DEMO){ lineOk(normRows(demoRows()), demoCalls, {nones: demoNones}); return; }
   if(!LINE_URL || lineBusy) return;
   lineBusy = true;
   const cb = "__brrLine"+(++lineSeq), sc = document.createElement("script");
   let done = false;
   const end = ok => { if(done) return; done = true; lineBusy = false; clearTimeout(to); delete window[cb]; sc.remove(); if(!ok) lineFail(); };
   const to = setTimeout(()=>end(false), 12000);
-  window[cb] = d => { try{ if(d && d.ok && Array.isArray(d.rows)){ lineOk(normRows(d.rows), d.calls); end(true); } else end(false); }catch(e){ end(false); } };
+  window[cb] = d => { try{ if(d && d.ok && Array.isArray(d.rows)){ lineOk(normRows(d.rows), d.calls, d); end(true); } else end(false); }catch(e){ end(false); } };
   sc.onerror = () => end(false);
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + "action=today&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
@@ -1984,11 +2044,12 @@ function lastRec(){                                       // รายการ�
   return null;
 }
 function setLastRec(o){ try{ if(o) localStorage.setItem(LAST_KEY, JSON.stringify(o)); else localStorage.removeItem(LAST_KEY); }catch(e){} }
-const recText = o => (o.t==="recv" ? "รับเลือด" : (o.t==="self" ? "ถือไปส่งเอง" : "ส่งเลือด"))+"รอบ #"+o.round;
+const recText = o => (o.t==="recv" ? "รับเลือด" : (o.t==="self" ? "ถือไปส่งเอง" : (o.t==="none" ? "ไม่มีส่ง" : "ส่งเลือด")))+"รอบ #"+o.round;
 let utTimer = null, utFn = null;
 function hideUndoToast(){ $("utoast").classList.remove("show"); utFn = null; clearTimeout(utTimer); }
-function showUndoToast(msg, fn){
-  $("utMsg").textContent = msg; utFn = fn; $("utoast").classList.add("show");
+function showUndoToast(msg, fn, sub, kind){
+  $("utMsg").textContent = msg; $("utSub").textContent = sub||""; $("utoast").classList.toggle("rs", kind==="recv"); $("utoast").classList.toggle("nn", kind==="none"); utFn = fn;
+  const u = $("utoast"); u.classList.remove("show"); void u.offsetWidth; u.classList.add("show");   // เริ่มเส้นไล่เวลาใหม่ทุกครั้ง
   clearTimeout(utTimer); utTimer = setTimeout(hideUndoToast, UT_SHOW);
 }
 $("utBtn").addEventListener("click", () => { const f = utFn; hideUndoToast(); if(f) f(); });
@@ -2003,18 +2064,40 @@ function actSync(){                          // บอกความสูง�
 }
 if(window.ResizeObserver){ const ro = new ResizeObserver(actSync); ro.observe($("soFoot")); ro.observe($("actB")); }
 window.addEventListener("resize", actSync);
+/* ----- รอบตามตารางเวลา + "ไม่มีส่ง" ----- */
+const roundOfMin = (T,m) => { let i=-1; T.forEach((t,k) => { const x = toMin(t); if(x!=null && x<=m) i = k; }); return i<0 ? 1 : i+1; };   // รอบที่เวลาเริ่มล่าสุดไม่เกินตอนนี้ (ก่อนรอบแรก = รอบ 1)
+const curRound = () => roundOfMin(schedTimes(), nowMin());
+const nOf = v => String(v==null?"":v).replace(/\D/g,"");
+const rSend = n => (lineRows||[]).find(r => nOf(r.n)===String(n));
+const rNone = n => (srvNones||[]).find(x => x.n===String(n));
+const rStat = n => rSend(n) ? "send" : (rNone(n) ? "none" : "");
+const missRounds = () => { const c = curRound(), o = []; for(let n=1; n<c; n++) if(!rStat(n)) o.push(n); return o; };   // รอบก่อนหน้าที่ยังไม่ระบุ (ไม่ส่ง/ไม่มีส่ง)
+const rTime = n => schedTimes()[n-1] || "--:--";
+const rWin = n => { const T = schedTimes(); return T[n-1] ? (T[n] ? T[n-1]+"–"+T[n] : T[n-1]+" เป็นต้นไป") : ""; };
+function stripHtml(){                           // แถบบอกรอบปัจจุบัน เหนือปุ่มส่ง/รับ
+  if(lineRows===null) return "";
+  const c = curRound(), st = rStat(c), miss = missRounds();
+  let cls = "", b, i1;
+  if(st==="send"){ const r = rSend(c); cls = "sd"; b = "รอบ #"+c+" · "+rTime(c)+" ส่งแล้ว"; i1 = (r.send||"--:--")+" · โดย "+(r.sender||"-"); }
+  else if(st==="none"){ const x = rNone(c); cls = "nn"; b = "รอบ #"+c+" · "+rTime(c)+" · ไม่มีส่ง"; i1 = "โดย "+(x.by||"-")+(x.time ? " · "+x.time : ""); }
+  else { b = "รอบ #"+c+" · "+rTime(c); i1 = "ช่วง "+rWin(c)+" · ยังไม่มีการส่ง"; }
+  return '<div class="nstrip '+cls+'"><div class="nt"><b>'+escH(b)+'</b><i>'+escH(i1)+'</i>'+
+    (miss.length ? '<i class="miss">ยังไม่ระบุ รอบ '+miss.map(n => "#"+n).join(" ")+'</i>' : '')+'</div>'+
+    ((st==="" || miss.length) ? '<button type="button" onclick="openAct(\'none\')">ไม่มีส่ง</button>' : '')+'</div>';
+}
 function renderAct(){
   const on = cfg.act && (!!LINE_URL || DEMO);
   const pend = pendRows().length, cool = Date.now()-actLast < ACT_COOL;
   const rec = on ? lastRec() : null;
-  const sig = !on ? "" : [meName(), pend>0, cool, rec ? rec.ts : 0].join("|");
+  const strip = on ? stripHtml() : "";
+  const sig = !on ? "" : [meName(), pend>0, cool, rec ? rec.ts : 0, strip].join("|");
   if(sig === actSig) return;
   actSig = sig;
   const me = meName();
-  const html = !on ? "" :
+  const html = !on ? "" : strip +
     '<div class="aname">'+actIc("user")+'<span>'+(me ? 'คุณคือ <b>'+escH(me)+'</b>' : 'ยังไม่ได้ตั้งชื่อ')+'</span>'+
       '<button type="button" onclick="openAct(\'name\')">'+(me ? 'เปลี่ยน' : 'ตั้งชื่อ')+'</button>'+
-      (rec ? '<button type="button" class="aundo" onclick="openAct(\'undo\')">'+actIc("undo")+'ยกเลิก'+(rec.t==="recv"?"รับ":"ส่ง")+' #'+escH(rec.round)+'</button>' : '')+'</div>'+
+      (rec ? '<button type="button" class="aundo" onclick="openAct(\'undo\')">'+actIc("undo")+'ยกเลิก'+(rec.t==="recv"?"รับ":(rec.t==="none"?"ไม่มีส่ง":"ส่ง"))+' #'+escH(rec.round)+'</button>' : '')+'</div>'+
     '<div class="arow">'+
       '<button class="abtn s" type="button" onclick="openAct(\'send\')"'+(cool?' disabled':'')+'>'+actIc("out")+(cool?'ส่งแล้ว':'ส่งเลือด')+'</button>'+
       '<button class="abtn r" type="button" onclick="openAct(\'recv\')"'+(pend?'':' disabled')+'>'+actIc("inn")+'รับเลือด</button></div>';
@@ -2054,15 +2137,27 @@ function actPaint(){
     if(!rec){ s.textContent = ""; b.innerHTML = '<div class="aempty">ไม่มีรายการที่ยกเลิกได้ (ภายใน 10 นาทีหลังกด)</div>'; g.hidden = true; return; }
     const d2 = new Date(rec.ts);
     s.textContent = recText(rec)+" · "+pad(d2.getHours())+":"+pad(d2.getMinutes())+" · ผู้กด "+meName();
-    b.innerHTML = '<div class="ahint" style="margin-top:14px;font-size:14px;line-height:1.5">รายการนี้จะถูกลบออกจากชีต'+(rec.t==="recv" ? ' และรอบนี้จะกลับไปเป็น “ค้างรับ”' : ' ถ้ามีคนกดรับรอบนี้ไปแล้วจะยกเลิกไม่ได้')+'</div>';
+    b.innerHTML = '<div class="ahint" style="margin-top:14px;font-size:14px;line-height:1.5">รายการนี้จะถูกลบออกจากชีต'+(rec.t==="recv" ? ' และรอบนี้จะกลับไปเป็น “ค้างรับ”' : (rec.t==="none" ? ' และรอบนี้จะกลับไปเป็น “ยังไม่ระบุ”' : ' ถ้ามีคนกดรับรอบนี้ไปแล้วจะยกเลิกไม่ได้'))+'</div>';
     g.className = "ago d"; g.textContent = "ยืนยันยกเลิก";
   }else if(actKind==="send"){
-    t.textContent = "ส่งเลือด"; s.textContent = "เวลา "+hm+" · ผู้กด "+meName();
+    const cr = curRound(), cst = rStat(cr);
+    t.textContent = "ส่งเลือด"; s.textContent = "รอบ #"+cr+" ("+rTime(cr)+") · เวลา "+hm+" · ผู้กด "+meName();
     b.innerHTML = '<div class="seg" role="group" aria-label="วิธีส่ง">'+
       '<button type="button" class="'+(actMethod==="truck"?"on":"")+'" aria-pressed="'+(actMethod==="truck")+'" onclick="actSetM(\'truck\')">'+actIc("truck")+'ไปกับรถ</button>'+
       '<button type="button" class="'+(actMethod==="self"?"on":"")+'" aria-pressed="'+(actMethod==="self")+'" onclick="actSetM(\'self\')">'+actIc("walk")+'ถือไปเอง</button></div>'+
       '<div class="ahint">'+(actMethod==="self" ? "ถือไปส่งเอง = ปิดรอบทันที ไม่ต้องมีใครไปรับ" : "ระบบนับรอบและบันทึกเวลาให้อัตโนมัติ")+'</div>';
     g.textContent = "ยืนยันส่งเลือด";
+    if(cst==="send"){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
+    else if(cst==="none") b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
+  }else if(actKind==="none"){
+    const c = curRound(), L = missRounds().concat(rStat(c)==="" ? [c] : []);       // รอบที่ยังไม่ระบุ (เก่า → ใหม่) + รอบปัจจุบันถ้ายังว่าง
+    if(!L.some(n => String(n)===actSel)) actSel = String(rStat(c)==="" ? c : (L[0] || ""));
+    t.textContent = "ไม่มีส่งรอบไหน"; s.textContent = "แตะเลือกรอบที่ไม่มีเลือดส่ง แล้วกดยืนยัน · ผู้กด "+meName();
+    if(!L.length){ b.innerHTML = '<div class="aempty">ทุกรอบถึงตอนนี้ระบุครบแล้ว</div>'; g.hidden = true; return; }
+    b.innerHTML = '<div class="aopts">'+L.map(n => { const sel = String(n)===actSel;
+      return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actPick(\''+n+'\')"><span class="no">#'+n+'</span>'+
+        '<span><b>'+escH(rTime(n))+'</b><small>'+(n===c ? 'รอบนี้' : 'ยังไม่ระบุ')+' · ช่วง '+escH(rWin(n))+'</small></span><span class="ck">'+actIc("check")+'</span></button>'; }).join("")+'</div>';
+    g.textContent = "ยืนยัน ไม่มีส่งรอบ #"+actSel;
   }else{
     const P = pendRows();
     if(!P.some(r => String(r.n)===actSel)) actSel = P.length ? String(P[0].n) : "";
@@ -2080,13 +2175,25 @@ function actPaint(){
 function actErr(msg){ const e = $("aErr"); e.textContent = msg; e.hidden = false; }
 function actDemo(q){                         // เดโม: จำลองผลโดยไม่เรียกเซิร์ฟเวอร์
   const d = new Date(), tm = pad(d.getHours())+":"+pad(d.getMinutes());
+  if(q.action==="setsched") return {ok:true, sched:String(q.times||"").split(","), by:q.name};
   if(q.action==="send"){
-    const n = Math.max(0, ...normRows(demoRows()).map(r => +r.n||0)) + 1;
+    const n = curRound(), ex = demoSent.find(r => r.n===n);        // เดโม: ตรวจเฉพาะที่กดในเดโมนี้ (แถวตัวอย่างเลขรอบคงที่)
+    if(ex) return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime};
+    demoNones = demoNones.filter(x => x.n!==String(n));                      // ส่งทับรอบที่ระบุว่าไม่มีส่ง = แทนที่
     demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+    return {ok:true, dup:false, round:n, time:tm};
+  }
+  if(q.action==="none"){
+    const n = +q.round || curRound();
+    if(n>curRound()) return {ok:false, err:"future"};
+    const ex = demoSent.find(r => r.n===n); if(ex) return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime};
+    const nx = rNone(n); if(nx) return {ok:true, dup:true, round:n, by:nx.by, time:nx.time};
+    demoNones.push({n:String(n), time:tm, by:q.name});
     return {ok:true, dup:false, round:n, time:tm};
   }
   if(q.action==="undo"){
     const n = +q.round;
+    if(q.t==="none"){ const k = demoNones.findIndex(x => x.n===String(n) && x.by===q.name); if(k<0) return {ok:false, err:"notfound"}; demoNones.splice(k,1); return {ok:true, round:n, t:q.t, time:tm}; }
     if(q.t==="recv"){ delete demoRecv[n]; return {ok:true, round:n, t:q.t, time:tm}; }
     if(demoRecv[n]) return {ok:false, err:"received"};
     const i = demoSent.findIndex(r => r.n===n && r.sender===q.name);
@@ -2105,7 +2212,7 @@ function actReq(q, done){
   const to = setTimeout(()=>end(null), 12000);
   window[cb] = d => end(d && typeof d==="object" ? d : null);
   sc.onerror = () => end(null);
-  const qs = ["action","name","method","round","t","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
+  const qs = ["action","name","method","round","t","times","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + qs + "&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
 }
@@ -2144,10 +2251,11 @@ function actSubmit(){
     else closeAct();
     return;
   }
-  const send = actKind==="send";
+  const send = actKind==="send", none = actKind==="none";
   if(!send && !actSel) return;
   const meth = actMethod;
-  const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid} : {action:"recv", name:meName(), round:actSel, cid:actCid};
+  const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid} :
+            (none ? {action:"none", name:meName(), round:actSel, cid:actCid} : {action:"recv", name:meName(), round:actSel, cid:actCid});
   actBusy = true; $("aGo").disabled = true; $("aGo").textContent = "กำลังบันทึก…"; $("aErr").hidden = true;
   actReq(q, d => {
     actBusy = false;
@@ -2156,15 +2264,18 @@ function actSubmit(){
       if(send && !d.dup) actLast = Date.now();
       if(d.dup) toast("มีบันทึกรอบ #"+d.round+" แล้ว (กดซ้ำ ไม่บันทึกเพิ่ม)");
       else{
-        const rec = {t: send ? (meth==="self" ? "self" : "send") : "recv", round: d.round, ts: Date.now(), day: dayKey(new Date()), me: meName()};
+        const rec = {t: send ? (meth==="self" ? "self" : "send") : (none ? "none" : "recv"), round: d.round, ts: Date.now(), day: dayKey(new Date()), me: meName()};
         setLastRec(rec);
-        showUndoToast((send ? "ส่งเลือดรอบ #"+d.round+" แล้ว · "+d.time : "รับเลือดรอบ #"+d.round+" แล้ว"), () => actDoUndo(rec, false));
+        showUndoToast((send ? "ส่งเลือดรอบ #"+d.round+" แล้ว" : (none ? "รอบ #"+d.round+" · ไม่มีส่ง" : "รับเลือดรอบ #"+d.round+" แล้ว")), () => actDoUndo(rec, false),
+          (send && d.time ? d.time+" · " : "")+"โดย "+meName(), send ? "" : (none ? "none" : "recv"));
       }
       actSig = null; renderAct();
       setTimeout(fetchLine, 300);
     }else{
-      $("aGo").disabled = false; $("aGo").textContent = send ? "ยืนยันส่งเลือด" : "ยืนยันรับเลือด #"+actSel;
-      if(d && d.err==="notfound"){ actErr("ไม่พบรอบนี้ อาจมีคนรับไปแล้ว ปิดแล้วเปิดใหม่เพื่อดูรายการล่าสุด"); fetchLine(); }
+      $("aGo").disabled = false; $("aGo").textContent = send ? "ยืนยันส่งเลือด" : (none ? "ยืนยัน ไม่มีส่งรอบ #"+actSel : "ยืนยันรับเลือด #"+actSel);
+      if(d && d.err==="exists"){ actErr("รอบ #"+d.round+" มีการส่งแล้ว (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+")"); actSig = null; fetchLine(); }
+      else if(d && d.err==="future") actErr("ยังไม่ถึงรอบนี้");
+      else if(d && d.err==="notfound"){ actErr("ไม่พบรอบนี้ อาจมีคนรับไปแล้ว ปิดแล้วเปิดใหม่เพื่อดูรายการล่าสุด"); fetchLine(); }
       else actErr("บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง (ระบบกันบันทึกซ้ำให้)");
     }
   });
@@ -2190,7 +2301,7 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
   const pw = pend.map(r=>({r, w:soWait(r)})).sort((a,b)=>(b.w==null?-1:b.w)-(a.w==null?-1:a.w));   // รอนานสุดอยู่ก่อน
   const worst = pw.reduce((m,x)=>Math.max(m, x.w==null?0:x.w), 0);
   const lc = pend.length ? cls(worst) : (rows.length ? "g" : "z");
-  const B = { n: rows.length, pendN: pw.length, doneN: done.length, cp: pw.length>=3 };
+  const B = { n: rows.length, pendN: pw.length, doneN: done.length + (srvNones||[]).length, cp: pw.length>=3 };
   B.stat = '<div class="soL '+lc+'"><b class="soN">'+pend.length+'</b><span class="soNl">รอบค้างรับ'+(pend.length?'<small>นานที่สุดรอ '+waitText(worst)+'</small>':'')+'</span></div>'+
     '<div class="sodiv"></div>'+
     '<div class="sos"><div><b>'+soIc("out")+rows.length+'</b><span>ส่ง<em>แล้ว</em></span></div><div><b>'+soIc("inn")+got+'</b><span>รับ<em>แล้ว</em></span></div></div>';
@@ -2203,11 +2314,15 @@ function soBuild(rows, o){                 // ตัวสร้างชิ้�
       '<div class="pt '+cls(w)+(o.known && !o.known.has(incKey(r)) ? ' new' : '')+'"><b class="no">#'+escH(r.n||"-")+'</b>'+
       '<div class="pm"><div class="tm">'+escH(r.send||"--:--")+'</div><div class="nm">'+escH(r.sender||"-")+'</div></div>'+
       (w!=null ? '<div class="wb"><b>'+w+'</b><small>นาทีที่รอ</small></div>' : '')+'</div>').join("");
-  const shown = o.all ? done : done.slice(0,o.max);
-  B.doneH = '<span>รับแล้ว · '+done.length+' รอบ</span>'+
-    (done.length>o.max ? '<button type="button" onclick="'+o.toggle+'()">'+(o.all ? 'ย่อ ‹' : 'ดูทั้งหมด ('+done.length+') ›')+'</button>' : '');
-  B.done = shown.map(r => {
-    const co = isSelfRow(r) && !r.recv;
+  const nz = (srvNones||[]).map(x => ({n:+x.n||0, x}));                       // รอบ "ไม่มีส่ง" แทรกตามเลขรอบ (ใหม่ → เก่า)
+  const items = done.map(r => ({n:+String(r.n).replace(/\D/g,"")||0, r})).concat(nz).sort((p,q) => q.n-p.n);
+  const shown = o.all ? items : items.slice(0,o.max);
+  B.doneH = '<span>รับแล้ว · '+done.length+' รอบ'+(nz.length ? ' · ไม่มีส่ง '+nz.length : '')+'</span>'+
+    (items.length>o.max ? '<button type="button" onclick="'+o.toggle+'()">'+(o.all ? 'ย่อ ‹' : 'ดูทั้งหมด ('+items.length+') ›')+'</button>' : '');
+  B.done = shown.map(it => {
+    if(it.x) return '<div class="dt nn"><div class="r1"><b>#'+it.n+'</b><span>'+escH(schedTimes()[it.n-1]||"--:--")+'</span></div>'+
+      '<div class="nm">ไม่มีส่ง</div><div class="rv">โดย '+escH(it.x.by||"-")+(it.x.time ? ' · '+escH(it.x.time) : '')+'</div></div>';
+    const r = it.r, co = isSelfRow(r) && !r.recv;
     return '<div class="dt"><div class="r1"><b>#'+escH(r.n||"-")+'</b><span>'+escH(r.send||"--:--")+'</span></div>'+
       '<div class="nm">'+escH(r.sender||"-")+'</div>'+
       '<div class="rv">'+(co ? 'ปิดรอบ · ถือไปเอง' : 'รับ '+escH(r.recv)+(r.receiver ? ' · '+escH(r.receiver) : ''))+'</div></div>';
