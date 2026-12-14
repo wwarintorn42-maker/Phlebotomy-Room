@@ -755,6 +755,64 @@
   /* กันแตะซ้ำเร็วๆ (กด + / − สองครั้ง) แล้วหน้าจอซูมบนมือถือ */
   html,body,button,.step button,.kb,.rbtn,.sw,.hnd,.tabs button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   button{-webkit-user-select:none;user-select:none}
+
+  /* ===== summary หน้ากว้าง = 2 คอลัมน์ ===== */
+  html.so:not(.sonarrow) #so{padding:calc(18*var(--p)) calc(32*var(--p)) calc(16*var(--p))}
+  html.so:not(.sonarrow) .soh{margin-bottom:calc(10*var(--p));align-items:center}
+  html.so:not(.sonarrow) .soh h1{font-size:calc(26*var(--p))}
+  html.so:not(.sonarrow) .soh small{font-size:calc(14*var(--p));margin-top:0}
+  html.so:not(.sonarrow) #soClock{font-size:calc(38*var(--p))}
+  html.so:not(.sonarrow) .sobtn{width:calc(40*var(--p));height:calc(40*var(--p))}
+  html.so:not(.sonarrow) .sochip{position:absolute;top:calc(20*var(--p));left:50%;transform:translateX(-50%);margin:0;font-size:calc(13*var(--p));padding:calc(6*var(--p)) calc(14*var(--p))}
+  html.so:not(.sonarrow) #soBody:not([hidden]){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:calc(24*var(--p));align-content:start;grid-template-rows:auto auto auto auto 1fr}
+  html.so:not(.sonarrow) #soBody>.sost,html.so:not(.sonarrow) #soBody>.sobar2,html.so:not(.sonarrow) #soBody>.callwrap{grid-column:1/-1}
+  html.so:not(.sonarrow) .sost{min-height:0;margin-bottom:calc(12*var(--p));gap:calc(22*var(--p))}
+  html.so:not(.sonarrow) .soN{font-size:calc(56*var(--p))}
+  html.so:not(.sonarrow) .soNl{font-size:calc(20*var(--p))}
+  html.so:not(.sonarrow) .soNl small{font-size:calc(14*var(--p))}
+  html.so:not(.sonarrow) .sodiv{height:calc(38*var(--p))}
+  html.so:not(.sonarrow) .sos b{font-size:calc(32*var(--p))}
+  html.so:not(.sonarrow) .sos span{font-size:calc(14*var(--p))}
+  html.so:not(.sonarrow) .sobar{width:calc(260*var(--p))}
+  html.so:not(.sonarrow) #soPend{grid-column:1;grid-row:4/span 2;grid-template-columns:1fr!important;align-content:start;gap:calc(12*var(--p));margin-bottom:0}
+  html.so:not(.sonarrow) .pt{min-height:calc(128*var(--p));padding:calc(16*var(--p)) calc(24*var(--p));gap:calc(22*var(--p));border-radius:calc(22*var(--p))}
+  html.so:not(.sonarrow) .pt .no,html.so:not(.sonarrow) .soPend.cp .pt .no{font-size:calc(58*var(--p))}
+  html.so:not(.sonarrow) .pt .tm,html.so:not(.sonarrow) .soPend.cp .pt .tm{font-size:calc(32*var(--p))}
+  html.so:not(.sonarrow) .pt .nm,html.so:not(.sonarrow) .soPend.cp .pt .nm{font-size:calc(22*var(--p))}
+  html.so:not(.sonarrow) .pt .wb b{font-size:calc(32*var(--p))}
+  html.so:not(.sonarrow) .pt .wb small{font-size:calc(12*var(--p))}
+  html.so:not(.sonarrow) .soem{min-height:calc(104*var(--p))}
+  html.so:not(.sonarrow) .soPend.cp .pt{min-height:calc(96*var(--p));padding:calc(10*var(--p)) calc(20*var(--p))}
+  html.so:not(.sonarrow) .soPend.cp .pt .no{font-size:calc(46*var(--p))}
+  html.so:not(.sonarrow) .soPend.cp .pt .tm{font-size:calc(26*var(--p))}
+  html.so:not(.sonarrow) #soDoneH{grid-column:2;grid-row:4;margin-bottom:calc(8*var(--p))}
+  html.so:not(.sonarrow) #soDone{grid-column:2;grid-row:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(10*var(--p));align-content:start}
+  html.so:not(.sonarrow) .dt{min-height:calc(108*var(--p));padding:calc(10*var(--p)) calc(14*var(--p));border-radius:calc(16*var(--p))}
+  html.so:not(.sonarrow) .dt .r1 b{font-size:calc(26*var(--p))}
+  html.so:not(.sonarrow) .dt .r1 span{font-size:calc(16*var(--p))}
+  html.so:not(.sonarrow) .dt .nm{font-size:calc(17*var(--p))}
+  html.so:not(.sonarrow) .dt .rv{font-size:calc(15*var(--p))}
+  /* แถบล่าง: แถวเดียว (แถบรอบ+ชื่อ ซ้าย / ปุ่ม ขวา) */
+  html.so:not(.sonarrow) .actbar:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(20*var(--p));align-items:center;padding:calc(8*var(--p)) calc(32*var(--p))}
+  html.so:not(.sonarrow) .actbar .nstrip{grid-column:1;grid-row:1;max-width:none;margin:0 0 calc(4*var(--p))}
+  html.so:not(.sonarrow) .actbar .aname{grid-column:1;grid-row:2;max-width:none;margin:0}
+  html.so:not(.sonarrow) .actbar .arow{grid-column:2;grid-row:1/span 2;max-width:none;width:calc(460*var(--p));margin:0}
+  html.so:not(.sonarrow) .abtn{height:calc(52*var(--p));font-size:calc(19*var(--p))}
+  html.so:not(.sonarrow).hasact #so{padding-bottom:calc(16*var(--p) + 3.2*var(--p)*15 + var(--acth,0px))}
+  /* ===== summary มือถือ ===== */
+  html.so.sonarrow #so{padding-top:calc(14*var(--p))}
+  html.so.sonarrow .soh{margin-bottom:calc(6*var(--p))}
+  html.so.sonarrow .soN{font-size:calc(40*var(--p))}
+  html.so.sonarrow .soNl{font-size:calc(17*var(--p))}
+  html.so.sonarrow .sos b{font-size:calc(30*var(--p))}
+  html.so.sonarrow .sost{margin-bottom:calc(10*var(--p))}
+  html.so.sonarrow .soPend{gap:calc(10*var(--p));margin-bottom:calc(14*var(--p))}
+  html.so.sonarrow .soPend .pt{min-height:calc(92*var(--p));padding:calc(12*var(--p)) calc(16*var(--p));border-radius:calc(20*var(--p))}
+  html.so.sonarrow .soPend .pt .no{font-size:calc(38*var(--p))}
+  html.so.sonarrow .soPend .pt .tm{font-size:calc(24*var(--p))}
+  html.so.sonarrow .soPend .pt .nm{font-size:calc(17*var(--p))}
+  html.so.sonarrow .pt .wb b{font-size:calc(26*var(--p))}
+  html.so.sonarrow .dt{min-height:calc(84*var(--p))}
 </style>
 </head>
 <body>
