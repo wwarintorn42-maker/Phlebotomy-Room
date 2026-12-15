@@ -354,6 +354,10 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   .abox{background:#fff;border-radius:32px;padding:3vh 4vh 4vh;display:flex;flex-direction:column;align-items:center;
     box-shadow:0 24px 70px rgba(0,0,0,.4);animation:pop .3s ease-out,shake .6s .3s}
   #alert .abox .dialwrap{width:min(50vh,80vw)}   /* ใส่ #alert กันกฎ html.wide .dialwrap ทับ แล้วหน้าปัดล้นการ์ด */
+  /* ป้าย “รอบ” ในการ์ดเตือน: อยู่ในการ์ดเสมอ ไม่ลอยไปมุมจอเหมือนป้ายหน้าหลัก */
+  html #alert .abox .tag{position:static;align-self:center;margin:0 0 1.2vh;padding:6px 20px;border-radius:18px;gap:10px;top:auto;left:auto}
+  html #alert .abox .tag span{font-size:18px}
+  html #alert .abox .tag b{font-size:34px}
   .abox .ok{margin-top:2.5vh;font-size:min(3.2vh,22px);font-weight:700;border:0;cursor:pointer;color:#fff;
     background:var(--red);border-radius:18px;padding:1.6vh 8vh;box-shadow:0 6px 0 var(--red-d)}
   .abox .ok:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
@@ -687,6 +691,11 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #bigstack>*,#bigstack .rc{pointer-events:auto}
   #bigstack>#rcv{align-items:center;width:100%}
   #bigstack .scard{width:min(86vw,520px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 28px 26px;border-radius:28px;border-left:0;border-top:8px solid var(--st,#3A3A40);box-shadow:0 24px 60px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05)}
+  /* ตอนหน้าต่างเตือนก่อนรอบเปิดอยู่: การ์ด “ถึงรอบ” เป็นแถบบางด้านบนสุด ไม่บังวงนับถอยหลังและปุ่มรับทราบ */
+  html.alerton #nudge{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;width:min(92vw,560px);margin-left:calc(min(92vw,560px) / -2)}
+  html.alerton #nudge .scard{width:100%;flex-direction:row;align-items:center;text-align:left;gap:10px;padding:8px 8px 8px 20px;border-radius:16px;border-top:0;border-left:6px solid var(--st,#3A3A40)}
+  html.alerton #nudge .stt{width:auto;flex:1;order:0} html.alerton #nudge .stt b{font-size:19px} html.alerton #nudge .stt i{display:none}
+  html.alerton #nudge .sbtn{order:0;width:auto;height:42px;font-size:16px;padding:0 18px;border-radius:12px;margin:0;flex:none}
   #bigstack .stt{order:1;width:100%}
   #bigstack .stt b{font-size:30px;line-height:1.2}
   #bigstack .stt i{font-size:17px;margin-top:6px;white-space:normal}
@@ -701,6 +710,9 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #bigstack .rc .rt{position:static;order:2;font-size:22px;color:#4A4A50}
   #bigstack .rc .r2{order:3;white-space:normal;font-size:17px;margin-top:2px}
   #bigstack{animation:none}
+  .appo{display:none}
+  html.app .appo{display:flex}
+  html.app #stack,html.app #bigstack,html.app #soSnd,html.app #rowNudge,html.app #rowNoff{display:none!important}   /* แอป: ไม่แสดงการ์ด/ปุ่มเปิดเสียงในหน้า */
   /* การ์ด "ตามให้ไปรับเลือด": ใหญ่กลางจอ + ฉากมืด (ทับสไตล์การ์ดเตี้ยมุมจอ) */
   #bigstack #call{width:min(86vw,520px)}
   #bigstack .ccard{display:block;border-left:0;border-top:8px solid #D4503C;border-radius:28px;padding:28px 28px 26px;text-align:center;box-shadow:0 24px 60px rgba(40,10,5,.34),0 0 0 1px rgba(176,58,42,.12)}
@@ -1033,8 +1045,10 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       </span></div>
     <div class="line"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
     <div class="line"><span>เอฟเฟกต์<small id="fxV"></small></span><button class="mini" id="fxB" data-act="fx" type="button"></button></div>
+    <div class="line appo" id="rowAppN"><span>แจ้งเตือนของเครื่อง<small id="appNV">กำลังตรวจ…</small></span><button class="mini" type="button" onclick="appOpen('notif')">ตั้งค่า</button></div>
+    <div class="line appo" id="rowAppB"><span>ไม่จำกัดแบตเตอรี่<small id="appBV">กำลังตรวจ…</small></span><button class="mini" type="button" onclick="appOpen('battery')">ตั้งค่า</button></div>
     <div class="line nso"><span>เสียงกดปุ่ม</span><button class="sw" id="swClick" data-act="click" role="switch" aria-label="เสียงกดปุ่ม"></button></div>
-    <div class="line"><span>เตือนให้กดส่งในไลน์<small class="nso">ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
+    <div class="line" id="rowNudge"><span>เตือนให้กดส่งในไลน์<small class="nso">ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
     <div class="line nso" id="rowNoff"><span>เด้งเมื่อ</span><span class="step"><button data-act="noff-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="noffV" style="min-width:64px;text-align:center">0</b><button data-act="noff+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
     <div class="line nso" id="rowNdur"><span>ค้างหน้าจอ</span><span class="step"><button data-act="ndur-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="ndurV" style="min-width:64px;text-align:center">0</b><button data-act="ndur+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
   </section>
@@ -1121,7 +1135,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มมุมล่างขวา</strong><span>ลำโพง = เปิด/ปิดเสียง · ? = วิธีใช้งาน · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ (เลื่อนล้อชั่วโมง/นาทีเลือกเวลา) เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
-      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
+      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · ในแอปมือถือการ์ดเหล่านี้ไม่ขึ้นในหน้าจอ แต่เด้งเป็นแจ้งเตือนของเครื่องแทน (มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด) ตรวจสถานะได้ที่ ตั้งค่า > “แจ้งเตือนของเครื่อง / ไม่จำกัดแบตเตอรี่” · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที (ถ้าหน้าต่างเตือนก่อนรอบยังเปิดอยู่ จะเป็นแถบบางด้านบนสุดแทน) มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียงเหมือนสายเรียกเข้า (สองโน้ตขึ้น-ลง วนซ้ำ) ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
       <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
@@ -1235,6 +1249,8 @@ function sanitize(c){
 }
 const SO = /^#summary/i.test(location.hash) || /\/summary[^\/]*\.html?$/i.test(location.pathname);   // ชื่อไฟล์ summary*.html = เปิดหน้าสรุปเลย (ทางลัด Windows ตัด #summary ทิ้ง)                 // โหมดหน้าสรุปอย่างเดียว
 document.documentElement.classList.toggle("so", SO);
+const APP = !!window.AndroidApp;                // เปิดในแอปแอนดรอยด์: การ์ดไม่ขึ้นหน้าจอ ให้แอปเด้งแจ้งเตือนของเครื่องแทน
+document.documentElement.classList.toggle("app", APP);
 const CFG_KEY = SO ? "brr-cfg-so" : "brr-cfg";               // แยกการตั้งค่าออกจากโหมดปกติ
 function load(){
   try{
@@ -1252,10 +1268,14 @@ function load(){
   }
   catch(e){ return sanitize({}); }
 }
-function save(){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){} }
+function save(){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch(e){} try{ syncNative(); }catch(e){} }
 let srvSched = null, srvSchedBy = "", srvCustom = false, srvNones = [], schedDirty = false, schedBusy = false;
 const schedTimes = () => (srvSched && srvSched.length) ? srvSched : cfg.times;   // ตารางที่ใช้นับรอบ: ตารางกลางถ้ามี ไม่งั้นของเครื่องนี้   // ตารางเวลากลาง + รอบ "ไม่มีส่ง" จากเซิร์ฟเวอร์
 let cfg = load();
+if(APP){ cfg.nudge = false; cfg.syncT = true; }          // แอป: ไม่มีการ์ด “ถึงรอบ” · ใช้เวลารอบกลาง
+function syncNative(){ try{ if(!APP) return;       // บอกตัวเฝ้าเบื้องหลังของแอปว่าต้องแจ้งเตือนอะไร
+  window.AndroidApp.setWatch(JSON.stringify({on:!!(cfg.incoming||cfg.recvAlert||cfg.callRecv)&&!!LINE_URL, url:LINE_URL, incoming:!!cfg.incoming, incDelay:cfg.incDelay, recvAlert:!!cfg.recvAlert, callRecv:!!cfg.callRecv, sound:!!cfg.sound}));
+}catch(e){} }
 
 const dayKey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const toSec = t => { const [h,m]=t.split(":").map(Number); return h*3600+m*60; };
@@ -1426,7 +1446,7 @@ let beepTimer = null, titleTimer = null;
 function showAlert(a){
   active = a;
   if(!$("alert").classList.contains("show")) rememberFocus("alert");
-  $("alert").classList.add("show");
+  $("alert").classList.add("show"); document.documentElement.classList.add("alerton");
   syncInert();
   beepLoop();
   clearInterval(beepTimer);
@@ -1439,7 +1459,7 @@ function showAlert(a){
 }
 function beepLoop(){ if(cfg.sound) beep(); }
 function hideAlert(){
-  $("alert").classList.remove("show");
+  $("alert").classList.remove("show"); document.documentElement.classList.remove("alerton");
   syncInert(); restoreFocus("alert");
   $("soundWarn").classList.remove("show");
   clearInterval(beepTimer); clearInterval(titleTimer);
@@ -1492,7 +1512,7 @@ function hideNudge(){
   if(!$("nudge").classList.contains("show")) return;
   $("nudge").classList.remove("show"); stackSync();
 }
-function nudgeBeep(){                         // ติ๊ด 3 ครั้ง ดังชัดแต่นุ่ม คนละเสียงกับเตือนก่อนถึงรอบ (สี่เหลี่ยม 880 Hz)
+function nudgeBeep(){ if(APP) return;                         // ติ๊ด 3 ครั้ง ดังชัดแต่นุ่ม คนละเสียงกับเตือนก่อนถึงรอบ (สี่เหลี่ยม 880 Hz)
   const c = audio(); if(!c || c.state!=="running") return;
   [0,0.3,0.6].forEach(d=>{
     const t = c.currentTime+d, o = c.createOscillator(), g = c.createGain();
@@ -1523,7 +1543,7 @@ function incPending(){
   const keys = getList("brr-incp-", dayKey(new Date())), now = nowMin();
   return lineRows.filter(r => keys.includes(incKey(r)) && !r.recv && !isSelfRow(r) && (toMin(r.send)==null || toMin(r.send)+cfg.incDelay <= now));
 }
-function incBeep(){                            // ติ๊ง-ต่อง (ขึ้นสูง) คนละเสียงกับเตือนอื่น
+function incBeep(){ if(APP) return;                            // ติ๊ง-ต่อง (ขึ้นสูง) คนละเสียงกับเตือนอื่น
   const c = audio(); if(!c || c.state!=="running") return;
   [[0,659,.5],[0.28,880,.7]].forEach(([d,f,len])=>{
     const t = c.currentTime+d, o = c.createOscillator(), g = c.createGain();
@@ -1589,7 +1609,7 @@ function checkIncoming(rows){
   renderIncoming();
 }
 /* ===== การ์ด "รับเลือดแล้ว" (มุมจอ ปิดเอง ไม่ต้องกด) ===== */
-function rcvBeep(){                            // ติ๊งเดียว เบาๆ
+function rcvBeep(){ if(APP) return;                            // ติ๊งเดียว เบาๆ
   const c = audio(); if(!c || c.state!=="running") return;
   const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
   o.type = "sine"; o.frequency.value = 988;
@@ -1773,7 +1793,14 @@ try{ new ResizeObserver(stackSync).observe($("stack")); new ResizeObserver(stack
 
 /* ===== ตั้งค่า ===== */
 let resetArmed = false, resetTimer = null;
-function openDrawer(){
+function appStatus(){                           // แอป: แสดงสถานะแจ้งเตือน/แบตเตอรี่ (ให้ผู้ใช้ตรวจเองได้)
+  if(!APP) return;
+  let st = {}; try{ st = JSON.parse(window.AndroidApp.status()||"{}") || {}; }catch(e){}
+  const set = (id, ok) => { const e = $(id); e.textContent = ok ? "เปิดอยู่ ✓" : "ยังไม่ได้ตั้ง · แตะ “ตั้งค่า”"; e.style.color = ok ? "" : "var(--red)"; };
+  set("appNV", !!st.notif); set("appBV", !!st.battery);
+}
+function appOpen(what){ try{ window.AndroidApp.openSettings(what); }catch(e){} }
+function openDrawer(){ appStatus();
   closeSum(false);
   rememberFocus("drawer");
   $("drawer").classList.add("show"); $("scrim").classList.add("show"); $("drawer").setAttribute("aria-hidden","false");
@@ -2042,6 +2069,7 @@ function startTicker(){
 
 /* ===== เลือดที่ส่งวันนี้: ดึงอ่านอย่างเดียวจาก Apps Script (JSONP ใช้ได้แม้เปิดจากไฟล์ในเครื่อง) ===== */
 const LINE_URL = "https://script.google.com/macros/s/AKfycbzy9pdCSuIYCeyK9lKXMQXEKnvNheZWmJukRLRkYvhZP_6rgEp1uJt4eFUnYLUxGZmJqQ/exec";            // ใส่ลิงก์ Web App ของระบบไลน์ (ลงท้าย /exec) เมื่อสร้างจุดอ่านข้อมูลแล้ว
+syncNative();                                   // ครั้งแรกตอนโหลดหน้า (เฉพาะในแอป)
 const LINE_EVERY = 30000;       // ดึงทุก 30 วินาที
 const DEMO = /^#(demo|summary-demo)$/i.test(location.hash);
 let lineRows = null, lineAt = "", lineErr = false, lineBusy = false, lineSeq = 0;
@@ -2187,7 +2215,7 @@ function callNote(c, t, f, list){                       // โน้ตเดี
   o1.start(t); o2.start(t); o1.stop(t+0.32); o2.stop(t+0.32);
   list.push({g, o1, o2});
 }
-function callToneStart(){
+function callToneStart(){ if(APP) return;
   const c = audio(); if(!c || c.state!=="running" || callTone) return;
   const nodes = [];
   const play = () => { if(c.state!=="running") return; const t = c.currentTime+0.02; callNote(c, t, 880, nodes); callNote(c, t+0.3, 660, nodes); if(nodes.length>12) nodes.splice(0, nodes.length-12); };
