@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+<meta name="google" content="notranslate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เตือนรอบส่งเลือด</title>
@@ -353,11 +354,17 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #alert.show{display:flex}
   .abox{background:#fff;border-radius:32px;padding:3vh 4vh 4vh;display:flex;flex-direction:column;align-items:center;
     box-shadow:0 24px 70px rgba(0,0,0,.4);animation:pop .3s ease-out,shake .6s .3s}
-  #alert .abox .dialwrap{width:min(50vh,80vw)}   /* ใส่ #alert กันกฎ html.wide .dialwrap ทับ แล้วหน้าปัดล้นการ์ด */
-  /* ป้าย “รอบ” ในการ์ดเตือน: อยู่ในการ์ดเสมอ ไม่ลอยไปมุมจอเหมือนป้ายหน้าหลัก */
-  html #alert .abox .tag{position:static;align-self:center;margin:0 0 1.2vh;padding:6px 20px;border-radius:18px;gap:10px;top:auto;left:auto}
-  html #alert .abox .tag span{font-size:18px}
-  html #alert .abox .tag b{font-size:34px}
+  /* การ์ดเตือนก่อนถึงรอบ: ตัวเลขนับถอยหลังใหญ่ + แถบเวลา + เวลารถออก */
+  .aq{width:min(62vh,88vw);display:flex;flex-direction:column;align-items:center;text-align:center;padding:1vh 0 .5vh}
+  .aq-lab{font-size:clamp(18px,3vh,28px);color:#6A6A70;font-weight:500}
+  .aq-num{font-family:"Num",sans-serif;font-weight:700;font-size:clamp(60px,min(17vh,21vw),170px);line-height:1.02;letter-spacing:-.02em;color:#1D1D20;margin-top:1.6vh;font-variant-numeric:tabular-nums}
+  .aq-unit{font-size:clamp(14px,2.2vh,22px);color:#8A8A90;min-height:1.3em}
+  .aq-bar{width:100%;height:clamp(8px,1.3vh,14px);border-radius:99px;background:#EAEAEE;margin-top:3vh;overflow:hidden}
+  .aq-bar i{display:block;height:100%;width:0;border-radius:99px;background:#3A3A40;transition:background .4s}
+  .aq-dep{margin-top:2.4vh;font-size:clamp(20px,3.4vh,34px);font-weight:600;color:#26262B}
+  .aq-dep b{font-family:"Num",sans-serif;color:#B03A2A}
+  #alert.aq-warn .aq-num{color:#A8620A} #alert.aq-warn .aq-bar i{background:#D99A2B}
+  #alert.aq-hot .aq-num{color:#D64545} #alert.aq-hot .aq-bar i{background:#D64545}
   .abox .ok{margin-top:2.5vh;font-size:min(3.2vh,22px);font-weight:700;border:0;cursor:pointer;color:#fff;
     background:var(--red);border-radius:18px;padding:1.6vh 8vh;box-shadow:0 6px 0 var(--red-d)}
   .abox .ok:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-d)}
@@ -891,12 +898,12 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   .lr.cur{background:#F1F8F3}
   .lr .who.nx{color:#2F7A50;font-size:calc(14*var(--p))}
   .lr.new{animation:sopop .5s ease-out}
-  .lc{font-size:calc(14*var(--p));font-weight:600;padding:calc(3*var(--p)) calc(12*var(--p));border-radius:99px;white-space:nowrap;background:#E6F4EB;color:#1F7A47;font-family:inherit;border:0}
-  .lc.n0{background:#EEEEF1;color:#6E6E75}
-  .lc.g{background:#fff;color:#1F7A47;box-shadow:inset 0 0 0 1px #9CCBAE}
-  .lc.y{background:#FDEBD0;color:#A8620A}
-  .lc.rd{background:#FBE3DF;color:#B23A2A}
-  .lc.mi{background:#fff;color:#A8620A;border:1px dashed #E3A03A;cursor:pointer}
+  .lc{font-size:calc(14*var(--p));font-weight:600;padding:calc(3*var(--p)) 0;border-radius:99px;white-space:nowrap;background:none;color:#1F7A47;font-family:inherit;border:0}
+  .lc.n0{color:#6E6E75}
+  .lc.g{color:#1F7A47}
+  .lc.y{color:#A8620A}
+  .lc.rd{color:#B23A2A}
+  .lc.mi{background:#fff;color:#A8620A;border:1px dashed #E3A03A;cursor:pointer;padding:calc(3*var(--p)) calc(12*var(--p))}
   html.so:not(.sonarrow) .somore{display:block;margin:calc(8*var(--p)) auto 0;border:0;background:none;color:#8A8A90;font:inherit;font-size:calc(14*var(--p));padding:calc(4*var(--p)) calc(12*var(--p));cursor:pointer}
   /* แถบล่าง: กว้างเท่าการ์ด (แถบรอบ+ชื่อ ซ้าย / ปุ่ม ขวา) */
   html.so:not(.sonarrow) .actbar:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) calc(310*var(--p));grid-template-rows:auto auto;column-gap:calc(12*var(--p));align-items:stretch;padding:calc(8*var(--p)) max(calc(32*var(--p)),calc(50% - 380*var(--p)))}
@@ -1133,12 +1140,12 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">1</div><div><strong>ตัวเลขใหญ่กลางวง</strong><span>คือเวลาที่เหลือก่อนรถรอบถัดไปจะออก อ่านเป็น นาที : วินาที เช่น 25:00 = อีก 25 นาที ถ้าเหลือเกิน 1 ชั่วโมง จะแสดงเป็น ชั่วโมง : นาที เช่น 1:18</span></div></li>
       <li><div class="n">2</div><div><strong>เส้นโค้งบนหน้าปัด</strong><span>เส้นบางๆ ค่อยๆ สั้นลงตามเวลาที่เหลือ (เทาเข้ม → ส้มเมื่อใกล้รอบ → แดงเมื่อเหลือน้อย) ตัวเลข 0–55 คือนาที ถ้ายังเหลือเกิน 1 ชั่วโมง เส้นจะเต็มวงรออยู่</span></div></li>
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
-      <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
+      <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง ตัวเลขใหญ่คือเวลาที่เหลือก่อนรถออก (นาที : วินาที) แถบด้านล่างค่อยๆ เต็มจนถึงเวลารถออก ช่วง 3 นาทีสุดท้ายเป็นสีส้ม และ 1 นาทีสุดท้ายเป็นสีแดง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มมุมล่างขวา</strong><span>ลำโพง = เปิด/ปิดเสียง · ? = วิธีใช้งาน · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ (เลื่อนล้อชั่วโมง/นาทีเลือกเวลา) เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · ในแอปมือถือการ์ดเหล่านี้ไม่ขึ้นในหน้าจอ แต่เด้งเป็นแจ้งเตือนของเครื่องแทน (มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด) ตรวจสถานะได้ที่ ตั้งค่า > “แจ้งเตือนของเครื่อง / ไม่จำกัดแบตเตอรี่” · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที (ถ้าหน้าต่างเตือนก่อนรอบยังเปิดอยู่ จะเป็นแถบบางด้านบนสุดแทน) มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียงเหมือนสายเรียกเข้า (สองโน้ตขึ้น-ลง วนซ้ำ) ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
-      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ารอบนั้นกด “ไม่มีส่ง” ไว้แล้วมีคนกด “ส่งเลือด” ระบบจะถามว่าเป็นรอบนี้ (แทนที่ “ไม่มีส่ง”) หรือรอบถัดไป (เก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
+      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากด “ส่งเลือด” ก่อนเริ่มรอบถัดไปไม่เกิน 10 นาที หรือรอบนั้นกด “ไม่มีส่ง” ไว้แล้ว ระบบจะถามว่าเลือดนี้เป็นรอบนี้หรือรอบถัดไป (เลือกรอบถัดไปจะเก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
@@ -1149,8 +1156,13 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
 <!-- ป๊อปอัพเตือน -->
 <div id="alert" role="alertdialog" aria-label="ใกล้ถึงรอบส่งเลือด">
   <div class="abox">
-    <div class="tag" id="aTag"><span>รอบ</span><b id="aTagT">--:--</b></div>
-    <div class="dialwrap"><svg id="adial" class="dial" viewBox="0 0 400 400"></svg></div>
+    <div class="aq">
+      <div class="aq-lab" id="aqLab">เหลือเวลาก่อนรถออก</div>
+      <div class="aq-num" id="aqNum">10:00</div>
+      <div class="aq-unit" id="aqUnit">นาที : วินาที</div>
+      <div class="aq-bar"><i id="aqFill"></i></div>
+      <div class="aq-dep">รถออก <b id="aqDep">--:--</b> น.</div>
+    </div>
     <button class="ok" id="okBtn" onclick="ack()">รับทราบ</button>
   </div>
 </div>
@@ -1333,7 +1345,7 @@ function buildDial(svg){
     }
   };
 }
-const mainDial = buildDial($("dial")), alertDial = buildDial($("adial"));
+const mainDial = buildDial($("dial"));
 
 /* ===== โฟกัส: เมื่อมีหน้าต่างเปิด ฉากหลังกดไม่ได้ + คืนโฟกัสเมื่อปิด ===== */
 const OVERLAYS = ["alert","help","act","kp","drawer"];          // เรียงจากบนสุดลงล่าง
@@ -1471,6 +1483,14 @@ function showAlert(a){
   try{ window.focus(); }catch(e){}
   setTimeout(()=>{ try{ $("okBtn").focus({preventScroll:true}); }catch(e){} }, 50);
 }
+function alertSet(left){                                       // ตัวเลขนับถอยหลังในการ์ดเตือน (left = วินาทีที่เหลือก่อนรถออก)
+  const done = left <= 0, a = $("alert");
+  $("aqLab").textContent = done ? "ถึงเวลารถออกแล้ว" : "เหลือเวลาก่อนรถออก";
+  $("aqNum").textContent = done ? "00:00" : fmtFull(left);
+  $("aqUnit").textContent = done ? "" : unitOf(left);
+  a.classList.toggle("aq-warn", !done && left <= 180 && left > 60);   // 1–3 นาทีสุดท้าย = ส้ม
+  a.classList.toggle("aq-hot", done || left <= 60);                   // ไม่ถึง 1 นาที / ถึงเวลาแล้ว = แดง
+}
 function beepLoop(){ if(cfg.sound) beep(); }
 function hideAlert(){
   $("alert").classList.remove("show"); document.documentElement.classList.remove("alerton");
@@ -1490,8 +1510,7 @@ function ack(){
 function testAlert(){
   audio(); closeDrawer();
   showAlert({time:"ทดสอบ", sec:0, test:true});
-  $("aTagT").textContent = "09:15";
-  alertDial.set(10/60, true, "10:00", "นาที : วินาที", true);
+  $("aqDep").textContent = "09:15"; alertSet(600); $("aqFill").style.width = "0%";
 }
 
 
@@ -1725,7 +1744,10 @@ function frame(){
   const s = n.getHours()*3600 + n.getMinutes()*60 + n.getSeconds() + n.getMilliseconds()/1000;
   const f = t => Math.min(1, Math.max(0, (t - s)/3600));
   if(mainTarget!==null) mainDial.arc(f(mainTarget));
-  if(active && !active.test) alertDial.arc(f(active.sec));
+  if(active && !active.test){                                   // แถบเวลาในการ์ดเตือน: เต็มเมื่อถึงเวลารถออก (ลื่นทุกเฟรม)
+    const tot = cfg.lead*60, fr = 1 - (active.sec - s)/tot;
+    $("aqFill").style.width = (100*Math.min(1, Math.max(0, fr))).toFixed(2)+"%";
+  }
   requestAnimationFrame(frame);
 }
 
@@ -1779,8 +1801,8 @@ function tick(){
 
   if(active && !active.test){
     const left = active.sec - sec;
-    $("aTagT").textContent = active.time;
-    alertDial.set(Math.min(1,Math.max(0,left/3600)), true, left>0 ? fmtFull(left) : "ถึงเวลา!", left>0 ? unitOf(left) : "", true);
+    $("aqDep").textContent = active.time;
+    alertSet(left);
   }
 }
 
@@ -2408,6 +2430,14 @@ function dayClosed(){
   return {rounds:T.length, sent:lineRows.length, recv:lineRows.filter(r => !!r.recv || isSelfRow(r)).length, none:(srvNones||[]).length};
 }
 /* รอบเพิ่ม (นอกตาราง): เลยเวลารอบสุดท้ายแล้ว และรอบสุดท้ายส่งไปแล้ว → กดส่งได้ เป็นเลขรอบต่อจากสูงสุด · คืนเลขรอบที่จะได้ (0 = ไม่ใช่กรณีนี้) */
+/* ใกล้ถึงรอบถัดไป: กดก่อนเริ่มรอบ cr+1 ไม่เกิน NEAR_MIN นาที (ต้องตรงกับ NEAR_MIN ใน Dashboard.gs) */
+const NEAR_MIN = 10;
+function nearNextC(cr){
+  const T = schedTimes(); if(!(cr >= 1 && cr < T.length)) return false;
+  const st = toMin(T[cr]); if(st==null) return false;
+  const n = new Date(), d = st*60 - (n.getHours()*3600 + n.getMinutes()*60 + n.getSeconds());
+  return d > 0 && d <= NEAR_MIN*60;
+}
 function extraNext(){
   const T = schedTimes(); if(!T.length || lineRows===null) return 0;
   const last = toMin(T[T.length-1]);
@@ -2492,16 +2522,24 @@ function actPaint(){
       '<div class="ahint">'+(actMethod==="self" ? "ถือไปส่งเอง = ปิดรอบทันที ไม่ต้องมีใครไปรับ" : "ระบบนับรอบและบันทึกเวลาให้อัตโนมัติ")+'</div>';
     g.textContent = "ยืนยันส่งเลือด";
     if(xr) b.innerHTML += '<div class="ahint">รอบตามตารางครบแล้ว ส่งครั้งนี้นับเป็นรอบเพิ่ม และเปิดรอบอีกครั้งอัตโนมัติ</div>';
-    else if(cst==="send"){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
-    else if(cst==="none"){
-      if(cr < schedTimes().length){                  // รอบนี้ถูกกด “ไม่มีส่ง” ไว้ -> ให้เลือกว่าเลือดนี้เป็นรอบไหน (ต้องเลือกก่อนยืนยัน)
-        const x = rNone(cr), opts = [[cr, "เปลี่ยนเป็นส่งจริง", "แทนที่ “ไม่มีส่ง”"], [cr+1, "รอบถัดไป", "เก็บ “ไม่มีส่ง” รอบ #"+cr+" ไว้"]];
-        b.innerHTML += '<div class="ahint">รอบ #'+cr+' ถูกกด “ไม่มีส่ง” ไว้'+(x && x.time ? ' เมื่อ '+escH(x.time) : '')+(x && x.by ? ' โดย '+escH(x.by) : '')+' · เลือดนี้เป็นรอบไหน</div>'+
+    else{
+      const near = nearNextC(cr), last = cr >= schedTimes().length;
+      if(cst==="send" && !near){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
+      else if(!last && (cst==="send" || cst==="none" || near)){      // ถูกกด “ไม่มีส่ง” ไว้ / ส่งแล้ว / ใกล้ถึงรอบถัดไป -> ให้เลือกว่าเลือดนี้เป็นรอบไหน (ต้องเลือกก่อนยืนยัน)
+        const x = rNone(cr), r0 = rSend(cr), nt = rTime(cr+1);
+        const opts = cst==="send" ? [[cr+1, "รอบถัดไป", "รอบ #"+cr+" ส่งไปแล้ว"]] :
+          cst==="none" ? [[cr, "เปลี่ยนเป็นส่งจริง", "แทนที่ “ไม่มีส่ง”"], [cr+1, "รอบถัดไป", "เก็บ “ไม่มีส่ง” รอบ #"+cr+" ไว้"]] :
+          [[cr, "รอบปัจจุบัน", "ยังไม่มีการส่ง"], [cr+1, "รอบถัดไป", "ใกล้ถึงเวลา "+nt]];
+        if(opts.length===1 && !actSel) actSel = String(opts[0][0]);
+        const hint = cst==="send" ? 'รอบ #'+cr+' มีการส่งแล้ว'+(r0 && r0.send ? ' เมื่อ '+escH(r0.send) : '')+(r0 && r0.sender ? ' โดย '+escH(r0.sender) : '')+' · ใกล้ถึงรอบ #'+(cr+1)+' ส่งเป็นรอบถัดไปไหม' :
+          cst==="none" ? 'รอบ #'+cr+' ถูกกด “ไม่มีส่ง” ไว้'+(x && x.time ? ' เมื่อ '+escH(x.time) : '')+(x && x.by ? ' โดย '+escH(x.by) : '')+' · เลือดนี้เป็นรอบไหน' :
+          'ใกล้ถึงรอบ #'+(cr+1)+' ('+escH(nt)+') · เลือดนี้เป็นรอบไหน';
+        b.innerHTML += '<div class="ahint">'+hint+'</div>'+
           '<div class="aopts">'+opts.map(o => { const sel = String(o[0])===actSel;
             return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actPick(\''+o[0]+'\')"><span class="no">#'+o[0]+'</span>'+
               '<span><b>'+escH(rTime(o[0]))+'</b><small>'+o[1]+' · '+o[2]+'</small></span><span class="ck">'+actIc("check")+'</span></button>'; }).join("")+'</div>';
         if(!actSel) g.disabled = true;
-      }else b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
+      }else if(cst==="none") b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
     }
   }else if(actKind==="none"){
     const c = curRound(), L = missRounds().concat(rStat(c)==="" ? [c] : []);       // รอบที่ยังไม่ระบุ (เก่า → ใหม่) + รอบปัจจุบันถ้ายังว่าง
@@ -2531,19 +2569,26 @@ function actDemo(q){                         // เดโม: จำลองผ
   const d = new Date(), tm = pad(d.getHours())+":"+pad(d.getMinutes());
   if(q.action==="setsched") return {ok:true, sched:String(q.times||"").split(","), by:q.name};
   if(q.action==="send"){
-    let n = curRound(); const ex = demoSent.find(r => r.n===n) || (n>5 ? rSend(n) : null);    // เดโม: ตรวจเฉพาะที่กดในเดโมนี้ (แถวตัวอย่างเลขรอบคงที่)
+    let n = curRound(); const ex = demoSent.find(r => r.n===n) || (n>5 ? rSend(n) : null);
+    const nearD = n < schedTimes().length && nearNextC(n), L0 = schedTimes().length;
+    if(ex && n!==L0){
+      if(!nearD) return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime||ex.send};
+      if(+q.rr!==n+1) return {ok:false, err:"nonepending", round:n, next:n+1, taken:true, by:ex.sender, time:ex.sendTime||ex.send};
+      if(demoSent.find(r => r.n===n+1)) return {ok:false, err:"exists", round:n+1, by:"-", time:""};
+      demoSent.push({n:n+1, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+      return {ok:true, dup:false, round:n+1, time:tm, method:q.method==="self"?"self":"truck"};
+    }
     if(ex){
-      if(n===schedTimes().length){ n = Math.max.apply(null, normRows(demoRows()).map(r => +nOf(r.n)||0).concat([n])) + 1;   // รอบเพิ่ม
-        demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
-        return {ok:true, dup:false, round:n, time:tm, extra:true}; }
-      return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime||ex.send};
+      n = Math.max.apply(null, normRows(demoRows()).map(r => +nOf(r.n)||0).concat([n])) + 1;   // รอบเพิ่ม
+      demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+      return {ok:true, dup:false, round:n, time:tm, extra:true};
     }
     const nz = demoNones.find(x => x.n===String(n));
-    if(nz && n < schedTimes().length){                                       // รอบนี้ถูกกดไม่มีส่งไว้ -> ต้องเลือกรอบ
+    if((nz || nearD) && n < L0){                                             // รอบนี้ถูกกดไม่มีส่งไว้ / ใกล้ถึงรอบถัดไป -> ต้องเลือกรอบ
       if(+q.rr===n+1){ if(demoSent.find(r => r.n===n+1)) return {ok:false, err:"exists", round:n+1, by:"-", time:""};
         demoSent.push({n:n+1, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
         return {ok:true, dup:false, round:n+1, time:tm, method:q.method==="self"?"self":"truck"}; }
-      if(+q.rr!==n) return {ok:false, err:"nonepending", round:n, next:n+1, by:nz.by, time:nz.time};
+      if(+q.rr!==n) return {ok:false, err:"nonepending", round:n, next:n+1, by:nz?nz.by:"", time:nz?nz.time:"", none:!!nz};
     }
     demoNones = demoNones.filter(x => x.n!==String(n));                      // ส่งทับรอบที่ระบุว่าไม่มีส่ง = แทนที่
     demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
@@ -2640,7 +2685,7 @@ function actSubmit(){
     }else{
       $("aGo").disabled = false; $("aGo").textContent = send ? "ยืนยันส่งเลือด" : (none ? "ยืนยัน ไม่มีส่งรอบ #"+actSel : "ยืนยันรับเลือด #"+actSel);
       if(d && d.err==="exists"){ actErr("รอบ #"+d.round+" มีการส่งแล้ว (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+")"); actSig = null; fetchLine(); }
-      else if(d && d.err==="nonepending"){ actErr("รอบ #"+d.round+" ถูกกด “ไม่มีส่ง” ไว้ (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+") ปิดแล้วเปิดใหม่เพื่อเลือกรอบ"); actSig = null; fetchLine(); }
+      else if(d && d.err==="nonepending"){ actErr(d.taken ? "รอบ #"+d.round+" มีการส่งแล้ว และใกล้ถึงรอบ #"+d.next+" ปิดแล้วเปิดใหม่เพื่อเลือกรอบ" : (d.none ? "รอบ #"+d.round+" ถูกกด “ไม่มีส่ง” ไว้ (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+") ปิดแล้วเปิดใหม่เพื่อเลือกรอบ" : "ใกล้ถึงรอบ #"+d.next+" ปิดแล้วเปิดใหม่เพื่อเลือกรอบ")); actSig = null; fetchLine(); }
       else if(d && d.err==="future") actErr("ยังไม่ถึงรอบนี้");
       else if(d && d.err==="notfound"){ actErr("ไม่พบรอบนี้ อาจมีคนรับไปแล้ว ปิดแล้วเปิดใหม่เพื่อดูรายการล่าสุด"); fetchLine(); }
       else actErr("บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง (ระบบกันบันทึกซ้ำให้)");
