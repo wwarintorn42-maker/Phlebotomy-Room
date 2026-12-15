@@ -15,7 +15,7 @@
 <script>if(/^#summary/i.test(location.hash)||/\/summary[^\/]*\.html?$/i.test(location.pathname))document.documentElement.className+=" so"</script>
 <script>/* โหมดประหยัดเครื่อง (ตัดเอฟเฟกต์): ตั้งปิดเอง (brr-fx=off) · เครื่องช้า/ประหยัดพลังงาน/ผลวัดความลื่นครั้งก่อน (brr-fxauto=lite) */
 (function(){try{var d=document.documentElement,m=localStorage.getItem("brr-fx"),l=false;
-if(m==="off")l=true;
+if(m==="off"||window.AndroidApp)l=true;   /* แอปแอนดรอยด์: ปิดแอนิเมชันเสมอ (แอนิเมชันวนซ้ำทำให้ WebView วาดซ้ำทุกเฟรม กิน CPU/แบต) */
 else{var n=navigator;
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)l=true;
 if(n.hardwareConcurrency&&n.hardwareConcurrency<=2)l=true;
@@ -381,6 +381,12 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
     .grid{--g:10px}.cell{width:calc((100% - 2*var(--g))/3)} .mid .t{font-size:18px} .mid .c{font-size:12px}
     #clock{font-size:36px} #date{font-size:15px}
   }
+  /* มือถือแนวนอน (จอเตี้ย): หน้าปัดย่อตามความสูง ไม่ใช่ความกว้าง ไม่งั้นล้นจอ */
+  @media(max-width:820px) and (orientation:landscape) and (max-height:520px){
+    .app{padding:8px 20px}
+    .dialwrap,.btns{width:min(88vw,420px,48vh)}
+    #clock{font-size:28px} #date{font-size:13px}
+  }
 
   /* ===== สรุปเลือดที่ส่งวันนี้ (อ่านอย่างเดียวจากระบบไลน์) ===== */
   .si{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -717,9 +723,12 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #bigstack .rc .rt{position:static;order:2;font-size:22px;color:#4A4A50}
   #bigstack .rc .r2{order:3;white-space:normal;font-size:17px;margin-top:2px}
   #bigstack{animation:none}
+  html.so #soSoundBtn,html.so #rowFx,html.so #rowNudge,html.so #rowNoff,html.so #rowNdur{display:none!important}   /* เว็บแอปหน้าสรุป (iPhone/คอม): ตัดตั้งค่าที่ไม่ใช้ออก เหลือ เสียง · แจ้งเตือนไลน์ · ตามให้ไปรับ · ปุ่มส่ง/รับ */
   .appo{display:none}
+  .appsec{display:none}
+  html.app .appsec{display:block}
   html.app .appo{display:flex}
-  html.app #stack,html.app #bigstack,html.app #soSnd,html.app #rowNudge,html.app #rowNoff{display:none!important}   /* แอป: ไม่แสดงการ์ด/ปุ่มเปิดเสียงในหน้า */
+  html.app #stack,html.app #bigstack,html.app #soSnd,html.app #rowNudge,html.app #rowNoff,html.app #hfootWeb,html.app #soundBtn,html.app #soSoundBtn,html.app #rowSound,html.app #rowFx{display:none!important}   /* แอป: ไม่แสดงการ์ด/ปุ่มเปิดเสียงในหน้า */
   /* การ์ด "ตามให้ไปรับเลือด": ใหญ่กลางจอ + ฉากมืด (ทับสไตล์การ์ดเตี้ยมุมจอ) */
   #bigstack #call{width:min(86vw,520px)}
   #bigstack .ccard{display:block;border-left:0;border-top:8px solid #D4503C;border-radius:28px;padding:28px 28px 26px;text-align:center;box-shadow:0 24px 60px rgba(40,10,5,.34),0 0 0 1px rgba(176,58,42,.12)}
@@ -945,9 +954,20 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   html.so.sonarrow .dt .rv{font-size:calc(14*var(--p));font-weight:500;text-align:right;padding-left:calc(6*var(--p))}
   html.so.sonarrow .dt.nn{background:none}
   html.so.sonarrow .dt.nn .rv{color:#9A9AA0}
+  /* มือถือ: แสดงหน้าแจ้งเตือนอย่างเดียว ซ่อนแถบสลับล่าง */
+  html.phone .tabs{display:none!important}
+  html.phone .app{padding-bottom:20px}
+  /* มือถือแนวนอน: ขอให้หมุนกลับเป็นแนวตั้ง (iOS ล็อกการหมุนจากเว็บไม่ได้ จึงใช้แผ่นปิดทับ) */
+  #rot{display:none}
+  @media(max-width:932px) and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    #rot{display:flex;position:fixed;inset:0;z-index:99999;background:#FCFCFC;color:#26262B;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;font-weight:600;font-size:20px;line-height:1.4}
+    #rot svg{width:54px;height:54px;fill:none;stroke:#8A8A90;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    #rot small{font-size:14px;font-weight:400;color:#8A8A90}
+  }
 </style>
 </head>
 <body>
+<div id="rot" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><div>หมุนมือถือเป็นแนวตั้ง</div><small>แจ้งเตือนยังทำงานตามปกติ</small></div>
 <div class="banner" id="soundWarn">เสียงยังถูกบล็อกโดยเบราว์เซอร์ — คลิกที่หน้านี้ 1 ครั้งเพื่อเปิดเสียง</div>
 
 <div class="app">
@@ -1050,8 +1070,8 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
         <button data-act="lead+" aria-label="เพิ่มเวลา"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
         <i>นาที</i>
       </span></div>
-    <div class="line"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
-    <div class="line"><span>เอฟเฟกต์<small id="fxV"></small></span><button class="mini" id="fxB" data-act="fx" type="button"></button></div>
+    <div class="line" id="rowSound"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
+    <div class="line" id="rowFx"><span>เอฟเฟกต์<small id="fxV"></small></span><button class="mini" id="fxB" data-act="fx" type="button"></button></div>
     <div class="line appo" id="rowAppN"><span>แจ้งเตือนของเครื่อง<small id="appNV">กำลังตรวจ…</small></span><button class="mini" type="button" onclick="appOpen('notif')">ตั้งค่า</button></div>
     <div class="line appo" id="rowAppB"><span>ไม่จำกัดแบตเตอรี่<small id="appBV">กำลังตรวจ…</small></span><button class="mini" type="button" onclick="appOpen('battery')">ตั้งค่า</button></div>
     <div class="line nso"><span>เสียงกดปุ่ม</span><button class="sw" id="swClick" data-act="click" role="switch" aria-label="เสียงกดปุ่ม"></button></div>
@@ -1085,6 +1105,16 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   <section class="nso">
     <h4>วันที่เปิดทำการ</h4>
     <div class="days" id="days"></div>
+  </section>
+
+  <section class="appsec" id="secHr">
+    <h4>เวลาเฝ้า</h4>
+    <div class="line"><span>เฝ้าเฉพาะเวลาทำงาน<small id="hrV"></small></span><button class="sw" id="swHr" data-act="hr" role="switch" aria-label="เฝ้าเฉพาะเวลาทำงาน"></button></div>
+    <div class="subw" id="hrSub">
+      <div class="line"><span>เริ่มเฝ้า</span><span class="step"><button data-act="hrf-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="hrfV" style="min-width:64px;text-align:center"></b><button data-act="hrf+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
+      <div class="line"><span>หยุดเฝ้า</span><span class="step"><button data-act="hrt-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="hrtV" style="min-width:64px;text-align:center"></b><button data-act="hrt+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
+      <div class="days" id="hrDays"></div>
+    </div>
   </section>
 
   <section class="nso">
@@ -1147,8 +1177,11 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
       <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากด “ส่งเลือด” ก่อนเริ่มรอบถัดไปไม่เกิน 10 นาที หรือรอบนั้นกด “ไม่มีส่ง” ไว้แล้ว ระบบจะถามว่าเลือดนี้เป็นรอบนี้หรือรอบถัดไป (เลือกรอบถัดไปจะเก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
+          <li><div class="n">11</div><div><strong>เวลาเฝ้า (แอป)</strong><span>ตัวเฝ้าทำงานเฉพาะเวลาทำงาน ค่าเริ่มต้น จันทร์–ศุกร์ 08:30–16:30 ปรับได้ที่ตั้งค่า → เวลาเฝ้า นอกเวลานี้แอปไม่เฝ้าและไม่แจ้งเตือน (เลือดที่ส่งก่อนเริ่มเฝ้าจะไม่แจ้งย้อนหลัง ดูได้ในหน้าสรุป) ปิดสวิตช์ถ้าต้องการให้เฝ้าตลอดเวลา</span></div></li>
+      <li><div class="n">12</div><div><strong>ใช้แนวตั้งเท่านั้น (มือถือ)</strong><span>ถ้าหมุนมือถือเป็นแนวนอน จะขึ้นข้อความให้หมุนกลับเป็นแนวตั้ง แจ้งเตือนยังทำงานตามปกติ</span></div></li>
     </ol>
-    <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
+    <div class="hfoot" id="hfootWeb">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
+    <div class="hfoot appo">ในแอปบนมือถือ: การแจ้งเตือนทั้งหมดเด้งเป็นแจ้งเตือนของเครื่อง ไม่มีการ์ดในหน้าจอ และไม่มีปุ่มเปิด/ปิดเสียง แอปปิดการเคลื่อนไหวหน้าจอและปล่อยให้จอดับได้เองเพื่อประหยัดแบตเตอรี่ เสียงและการสั่นใช้ตามที่ตั้งไว้ในเครื่อง (ตั้งค่าเครื่อง → แอป → รอบเลือด → การแจ้งเตือน หรือปรับโหมดเงียบ/สั่นของเครื่อง)</div>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
   </div>
 </div>
@@ -1220,6 +1253,7 @@ const DEFAULTS = {
   act: false,                 // มีปุ่ม "ส่งเลือด / รับเลือด" ในแอป (กดแทน/คู่กับไลน์)
   me: "",                    // ชื่อผู้กดของเครื่องนี้
   syncT: false,               // ใช้ตารางเวลารอบร่วมกันทุกเครื่อง (ตั้งที่เครื่องไหน เครื่องอื่นตาม)
+  hrOn: true, hrFrom: 510, hrTo: 990, hrDays: [1,2,3,4,5],   // แอป: ตัวเฝ้าทำงานเฉพาะเวลาทำงาน (นาทีนับจากเที่ยงคืน: 510=08:30, 990=16:30 · 0=อาทิตย์)
   recvAlert: false            // การ์ด "รับเลือดแล้ว" เมื่อมีคนกดรับในไลน์
 };
 const DAYNAMES = ["อา","จ","อ","พ","พฤ","ศ","ส"];
@@ -1254,6 +1288,10 @@ function sanitize(c){
   o.syncT = o.syncT === true;
   o.me = String(o.me==null?"":o.me).replace(/[<>\u0000-\u001f\u007f]/g,"").trim().slice(0,30);
   o.m1 = o.m1 === true; o.nm = o.nm === true;
+  o.hrOn = o.hrOn !== false;
+  o.hrFrom = Math.min(1410, Math.max(0, Math.round((+o.hrFrom)/30)*30)); if(!Number.isFinite(o.hrFrom)) o.hrFrom = 510;
+  o.hrTo = Math.min(1440, Math.max(o.hrFrom+30, Math.round((+o.hrTo)/30)*30)); if(!Number.isFinite(o.hrTo)) o.hrTo = 990;
+  o.hrDays = Array.isArray(o.hrDays) ? [...new Set(o.hrDays.filter(d=>Number.isInteger(d) && d>=0 && d<=6))] : [1,2,3,4,5];
   o.incDelay = Math.min(30, Math.max(0, Math.round(+o.incDelay) || 0));
   o.nudgeOff = Math.min(15, Math.max(-5, Math.round(+o.nudgeOff) || 0));
   o.nudgeDur = Math.min(10, Math.max(1, Math.round(+o.nudgeDur) || DEFAULTS.nudgeDur));
@@ -1284,9 +1322,13 @@ function save(){ try{ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }catch
 let srvSched = null, srvSchedBy = "", srvCustom = false, srvNones = [], schedDirty = false, schedBusy = false;
 const schedTimes = () => (srvSched && srvSched.length) ? srvSched : cfg.times;   // ตารางที่ใช้นับรอบ: ตารางกลางถ้ามี ไม่งั้นของเครื่องนี้   // ตารางเวลากลาง + รอบ "ไม่มีส่ง" จากเซิร์ฟเวอร์
 let cfg = load();
-if(APP){ cfg.nudge = false; cfg.syncT = true; }          // แอป: ไม่มีการ์ด “ถึงรอบ” · ใช้เวลารอบกลาง
+if(APP){ cfg.nudge = false; cfg.syncT = true; cfg.sound = true; }
+if(APP){                                                  // วิธีใช้ในแอป: ตัดข้อ 1–6 (หน้าปัด/เตือนก่อนรอบ/ปุ่มลำโพง/การ์ดในจอ ที่แอปนี้ไม่มี) แล้วเรียงเลขใหม่
+  document.querySelectorAll("#help .steps > li").forEach((li,i)=>{ if(i<6 || i===9) li.remove(); });
+  document.querySelectorAll("#help .steps .n").forEach((n,i)=>{ n.textContent = i+1; });
+}          // แอป: ไม่มีการ์ด “ถึงรอบ” · ใช้เวลารอบกลาง
 function syncNative(){ try{ if(!APP) return;       // บอกตัวเฝ้าเบื้องหลังของแอปว่าต้องแจ้งเตือนอะไร
-  window.AndroidApp.setWatch(JSON.stringify({on:!!(cfg.incoming||cfg.recvAlert||cfg.callRecv)&&!!LINE_URL, url:LINE_URL, incoming:!!cfg.incoming, incDelay:cfg.incDelay, recvAlert:!!cfg.recvAlert, callRecv:!!cfg.callRecv, sound:!!cfg.sound}));
+  window.AndroidApp.setWatch(JSON.stringify({on:!!(cfg.incoming||cfg.recvAlert||cfg.callRecv)&&!!LINE_URL, url:LINE_URL, incoming:!!cfg.incoming, incDelay:cfg.incDelay, recvAlert:!!cfg.recvAlert, callRecv:!!cfg.callRecv, sound:!!cfg.sound, hours:{on:!!cfg.hrOn, from:cfg.hrFrom, to:cfg.hrTo, days:cfg.hrDays}}));
 }catch(e){} }
 
 const dayKey = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1353,7 +1395,7 @@ const lastFocus = {};
 function topOverlay(){ return OVERLAYS.find(id=>$(id).classList.contains("show")) || null; }
 function syncInert(){
   const top = topOverlay();
-  document.querySelector(".app").inert = !!top;
+  document.querySelector("body .app").inert = !!top;   // "body .app" = div หน้าหลัก (ในโหมดแอป <html> ก็มีคลาส app ด้วย ห้ามไปล็อกตัวนั้น)
   $("so").inert = !!top;
   OVERLAYS.forEach(id=>{ $(id).inert = (id!==top); });
 }
@@ -1685,7 +1727,7 @@ function checkReceived(rows){
   }catch(e){}
 }
 function checkNudge(sec, operating, k){
-  if(!cfg.nudge || !operating || dayClosed()){ if(nudgeAct) hideNudge(); return; }      // ปิดรอบวันนี้แล้ว = ไม่เด้ง “ไม่มีเลือด?” อีก
+  if(SO || !cfg.nudge || !operating || dayClosed()){ if(nudgeAct) hideNudge(); return; }      // ปิดรอบวันนี้แล้ว = ไม่เด้ง “ไม่มีเลือด?” อีก
   const done = getList("brr-nudge-", k);
   if(nudgeAct) return;                         // การ์ดกำลังโชว์ ปิดเองตามเวลา
   const t = cfg.times.find(x=>{ const r = toSec(x) + cfg.nudgeOff*60; return sec >= r && sec < r+cfg.nudgeDur*60 && !done.includes(x); });
@@ -1832,7 +1874,8 @@ let resetArmed = false, resetTimer = null;
 function appStatus(){                           // แอป: แสดงสถานะแจ้งเตือน/แบตเตอรี่ (ให้ผู้ใช้ตรวจเองได้)
   if(!APP) return;
   let st = {}; try{ st = JSON.parse(window.AndroidApp.status()||"{}") || {}; }catch(e){}
-  const set = (id, ok) => { const e = $(id); e.textContent = ok ? "เปิดอยู่ ✓" : "ยังไม่ได้ตั้ง · แตะ “ตั้งค่า”"; e.style.color = ok ? "" : "var(--red)"; };
+  const set = (id, ok) => { const e = $(id); e.textContent = ok ? "เปิดอยู่ ✓" : "ยังไม่ได้ตั้ง · แตะ “ตั้งค่า”"; e.style.color = ok ? "" : "var(--red)";
+    const b = e.closest(".line").querySelector("button"); if(b) b.style.display = ok ? "none" : "";   /* ตั้งครบแล้ว = ซ่อนปุ่ม "ตั้งค่า" (ถ้าหลุดภายหลังปุ่มจะกลับมาเอง) */ };
   set("appNV", !!st.notif); set("appBV", !!st.battery);
 }
 function appOpen(what){ try{ window.AndroidApp.openSettings(what); }catch(e){} }
@@ -1882,6 +1925,12 @@ function renderSettings(){
   const muted = isMuted(dayKey(new Date()));
   $("swMute").classList.toggle("on", muted);
   $("swMute").setAttribute("aria-checked", muted);
+  const hm = m => pad(Math.floor(m/60)%24)+":"+pad(m%60);
+  $("swHr").classList.toggle("on", cfg.hrOn); $("swHr").setAttribute("aria-checked", cfg.hrOn);
+  $("hrSub").style.display = cfg.hrOn ? "" : "none";
+  $("hrfV").textContent = hm(cfg.hrFrom); $("hrtV").textContent = cfg.hrTo>=1440 ? "24:00" : hm(cfg.hrTo);
+  $("hrV").textContent = cfg.hrOn ? "นอกเวลานี้จะไม่เฝ้า ไม่แจ้งเตือน (ประหยัดแบต)" : "เฝ้าตลอดเวลา";
+  $("hrDays").innerHTML = DAYNAMES.map((n,i)=>'<button class="day'+(cfg.hrDays.includes(i)?' on':'')+'" data-act="hrday" data-d="'+i+'">'+n+'</button>').join("");
   $("days").innerHTML = DAYNAMES.map((n,i)=>
     '<button class="day'+(cfg.days.includes(i)?' on':'')+'" data-act="day" data-d="'+i+'">'+n+'</button>').join("");
   $("cnt").textContent = cfg.times.length+" รอบ";
@@ -2014,6 +2063,12 @@ $("drawer").addEventListener("click", e=>{
     case "noff+": cfg.nudgeOff = Math.min(15, cfg.nudgeOff+1); save(); renderSettings(); tick(); break;
     case "ndur-": cfg.nudgeDur = Math.max(1, cfg.nudgeDur-1); save(); renderSettings(); break;
     case "ndur+": cfg.nudgeDur = Math.min(10, cfg.nudgeDur+1); save(); renderSettings(); break;
+    case "hr": cfg.hrOn = !cfg.hrOn; save(); renderSettings(); break;
+    case "hrf-": cfg.hrFrom = Math.max(0, cfg.hrFrom-30); save(); renderSettings(); break;
+    case "hrf+": cfg.hrFrom = Math.min(cfg.hrTo-30, cfg.hrFrom+30); save(); renderSettings(); break;
+    case "hrt-": cfg.hrTo = Math.max(cfg.hrFrom+30, cfg.hrTo-30); save(); renderSettings(); break;
+    case "hrt+": cfg.hrTo = Math.min(1440, cfg.hrTo+30); save(); renderSettings(); break;
+    case "hrday": { const d = +b.dataset.d; cfg.hrDays = cfg.hrDays.includes(d) ? cfg.hrDays.filter(x=>x!==d) : [...cfg.hrDays, d]; save(); renderSettings(); break; }
     case "incd-": cfg.incDelay = Math.max(0, cfg.incDelay-1); save(); renderSettings(); renderIncoming(); break;
     case "incd+": cfg.incDelay = Math.min(30, cfg.incDelay+1); save(); renderSettings(); renderIncoming(); break;
     case "inc": cfg.incoming = !cfg.incoming; save(); renderSettings(); renderIncoming(); break;
@@ -2087,6 +2142,7 @@ document.addEventListener("keydown", e=>{
 
 /* ===== กันหน้าจอดับ (ถ้าเบราว์เซอร์รองรับ) ===== */
 async function keepAwake(){
+  if(APP) return;                                  // แอป: ปล่อยให้จอดับได้ ตัวเฝ้าเบื้องหลังทำงานเอง
   try{ if(navigator.wakeLock) await navigator.wakeLock.request("screen"); }catch(e){}
 }
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden){ keepAwake(); tick(); } });
@@ -2699,8 +2755,8 @@ setInterval(renderAct, 1000);                // ให้ปุ่มกลั�
 let soAll = false, soMin = -1, soKnown = null, soKnownD = null;
 const soIc = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
 function soScale(){                       // ย่อ/ขยายทั้งหน้าตามขนาดจอ (ออกแบบไว้ที่ 1366×768)
-  const w = innerWidth, h = innerHeight, narrow = w < 700;
-  const p = narrow ? Math.max(.6, Math.min(1.6, w/430)) : Math.max(.6, Math.min(w/1366, h/640, 2.4));
+  const w = innerWidth, h = innerHeight, narrow = (w < 700 && h >= w*0.8) || (w < 900 && h >= w*1.25);       // จอแคบแนวตั้ง = เลย์เอาต์มือถือ · มือถือพลิกแนวนอน (กว้างแต่เตี้ย) = เลย์เอาต์จอกว้าง ไม่ให้ขยายตามความกว้างจนล้น
+  const p = narrow ? Math.max(.6, Math.min(1.6, w/430)) : Math.max(w < 700 ? .72 : .6, Math.min(w/1366, h/640, 2.4));
   $("so").style.setProperty("--p", p.toFixed(3)+"px");
   document.documentElement.classList.toggle("sonarrow", narrow);
 }
@@ -2815,7 +2871,7 @@ function renderSO(){
   $("soStat").innerHTML = B.stat;
   $("soBar").hidden = !B.n; $("soBar").innerHTML = B.bar;                // แถบบางๆ ไม่มีตัวหนังสือ
   const P = $("soPend");
-  P.style.setProperty("--pc", innerWidth<700 ? 1 : (B.pendN>=3 ? 3 : 2));
+  P.style.setProperty("--pc", document.documentElement.classList.contains("sonarrow") ? 1 : (B.pendN>=3 ? 3 : 2));
   P.classList.toggle("cp", B.cp);
   P.innerHTML = B.pend;
   $("soDoneH").hidden = $("soDone").hidden = !B.doneN;
@@ -2830,7 +2886,9 @@ function renderSO(){
 function soTick(){                         // ทุกวินาทีแทน tick() ปกติ
   const n = new Date(), m = nowMin();
   $("soClock").textContent = pad(n.getHours())+":"+pad(n.getMinutes());
-  $("soDate").textContent = n.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
+  $("soDate").textContent = (APP || document.documentElement.classList.contains("sonarrow"))   // แอป: ย่อวันในสัปดาห์ให้สั้นลง (ตัวย่อเขียนเองให้ผลเหมือนกันทุกเครื่อง)
+    ? ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."][n.getDay()]+" "+n.getDate()+" "+["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][n.getMonth()]+" "+(n.getFullYear()+543)
+    : n.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
   if(m !== soMin){ soMin = m; renderSO(); }                  // นาทีเปลี่ยน: อัปเดตเวลารอ/สี
   $("soSnd").classList.toggle("show", cfg.sound && (!ctx || ctx.state!=="running"));
   checkNudge(n.getHours()*3600+n.getMinutes()*60+n.getSeconds(), cfg.days.includes(n.getDay()), dayKey(n));   // การ์ด “ถึงรอบแล้ว”
@@ -2866,13 +2924,13 @@ function openSum(){
   if($("sum").classList.contains("open")) return;
   if($("drawer").classList.contains("show")) return;
   sumFocusBack = document.activeElement;
-  $("sum").classList.add("open"); $("sumScrim").classList.add("show"); document.querySelector(".app").classList.add("dopen");
+  $("sum").classList.add("open"); $("sumScrim").classList.add("show"); document.querySelector("body .app").classList.add("dopen");
   $("sumHnd").setAttribute("aria-expanded","true"); placeSum(); panelSync();
   setTimeout(()=>{ try{ $("sumClose").focus({preventScroll:true}); }catch(e){} }, 40);
 }
 function closeSum(restore=true){
   if(!$("sum").classList.contains("open")) return;
-  $("sum").classList.remove("open"); $("sumScrim").classList.remove("show"); document.querySelector(".app").classList.remove("dopen");
+  $("sum").classList.remove("open"); $("sumScrim").classList.remove("show"); document.querySelector("body .app").classList.remove("dopen");
   $("sumHnd").setAttribute("aria-expanded","false"); placeSum(); panelSync();
   if(restore){ try{ ($("sumHnd")).focus({preventScroll:true}); }catch(e){} }
 }
@@ -2883,7 +2941,7 @@ wideMQ.addEventListener("change", ()=>{ closeSum(false); applyWide(); placeSum()
 window.addEventListener("resize", placeSum);
 
 
-/* มือถือแนวตั้ง: เปิดมาเป็นหน้า "สรุป" เสมอ แล้วสลับไป "แจ้งเตือน" ที่แถบล่าง */
+/* มือถือ: เปิดมาเป็นหน้า "แจ้งเตือน" อย่างเดียว (ไม่มีแถบสลับ) */
 const phoneMQ = window.matchMedia("(max-width:820px)");
 function setView(v){
   document.documentElement.classList.toggle("v-sum", v==="sum");
@@ -2892,13 +2950,14 @@ function setView(v){
 function applyPhone(){
   const ph = phoneMQ.matches && !wideMQ.matches;
   document.documentElement.classList.toggle("phone", ph);
-  if(ph){ closeSum(false); setView(document.documentElement.classList.contains("v-sum") ? "sum" : "sum"); }
+  if(ph){ closeSum(false); setView("ale"); }          // มือถือ (iPhone): เห็นแค่หน้า “แจ้งเตือน” ไม่มีแถบสลับ/หน้าสรุป
   else document.documentElement.classList.remove("v-sum");
 }
 $("tabSum").addEventListener("click", ()=>setView("sum"));
 $("tabAle").addEventListener("click", ()=>setView("ale"));
 phoneMQ.addEventListener("change", applyPhone);
 applyPhone();
+try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(()=>{}); }catch(e){}   // ล็อกแนวตั้งถ้าเครื่องรองรับ (iOS ไม่รองรับ → ใช้แผ่น #rot)
 
 setInterval(fetchLine, LINE_EVERY);
 setInterval(renderLine, 20000);                        // อัปเดตเวลารอรับให้เดินต่อ
@@ -2906,7 +2965,7 @@ document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) fetchLi
 renderLine(); fetchLine();
 
 window.addEventListener("hashchange", ()=>location.reload());
-renderSettings(); keepAwake(); tick(); startTicker(); requestAnimationFrame(frame);
+renderSettings(); keepAwake(); tick(); startTicker(); if(!APP) requestAnimationFrame(frame);
 </script>
 </body>
 </html>
