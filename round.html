@@ -463,11 +463,11 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   html.wide .dialwrap, html.wide .btns{width:min(70vh,48vw)}
   html.wide .right{position:fixed;top:3.2vh;right:4vw;width:auto;max-width:44vw;align-items:flex-end;text-align:right}
   html.wide .right .cap, html.wide .right .grid{display:none}
-  html.wide .tag{position:fixed;top:3.2vh;left:4vw;z-index:10;padding:10px 22px;border-radius:22px;gap:10px;margin:0}
-  html.wide .tag span{font-size:20px}
-  html.wide .tag b{font-size:46px}
-  html.wide #clock{font-size:46px;font-weight:400;letter-spacing:.5px}
-  html.wide #date{font-size:18px;margin-top:6px}
+  html.wide .tag{position:fixed;top:3.2vh;left:4vw;z-index:10;padding:14px 30px;border-radius:26px;gap:14px;margin:0}
+  html.wide .tag span{font-size:27px}
+  html.wide .tag b{font-size:66px}
+  html.wide #clock{font-size:66px;font-weight:400;letter-spacing:.5px}
+  html.wide #date{font-size:25px;margin-top:8px}
   html.wide #note{font-size:16px;margin-top:3px;min-height:0}
   html.wide .sum{top:140px}
   html.wide #sumScrim{display:none!important}
@@ -681,7 +681,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #inc .ilist em{font-size:12px;text-align:left;padding:0}
   .rc .r2{display:block;margin:1px 0 0;font-size:11.5px;color:#8A8A90;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* การ์ดใหญ่กลางจอ (#bigstack): มีเลือดส่งมา / ถึงรอบ / รับเลือดแล้ว · ฉากมืดเฉพาะ "มีเลือดส่งมา" (class dim ตั้งจาก JS) */
-  #bigstack{position:fixed;inset:0;z-index:97;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;pointer-events:none;overflow-y:auto}
+  #bigstack{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;pointer-events:none;overflow-y:auto}
   #bigstack:empty,#bigstack:not(.has){display:none}
   #bigstack.dim{background:rgba(20,20,22,.45);pointer-events:auto}
   #bigstack>*,#bigstack .rc{pointer-events:auto}
@@ -701,6 +701,21 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   #bigstack .rc .rt{position:static;order:2;font-size:22px;color:#4A4A50}
   #bigstack .rc .r2{order:3;white-space:normal;font-size:17px;margin-top:2px}
   #bigstack{animation:none}
+  /* การ์ด "ตามให้ไปรับเลือด": ใหญ่กลางจอ + ฉากมืด (ทับสไตล์การ์ดเตี้ยมุมจอ) */
+  #bigstack #call{width:min(86vw,520px)}
+  #bigstack .ccard{display:block;border-left:0;border-top:8px solid #D4503C;border-radius:28px;padding:28px 28px 26px;text-align:center;box-shadow:0 24px 60px rgba(40,10,5,.34),0 0 0 1px rgba(176,58,42,.12)}
+  #bigstack .chd{display:flex;flex-direction:column;align-items:center;gap:10px}
+  #bigstack .cbell{width:64px;height:64px;grid-row:auto}
+  #bigstack .cbell svg{width:34px;height:34px;transform-origin:50% 8px}
+  #bigstack .ctt{flex:none;width:100%}
+  #bigstack .ctt b{font-size:30px;line-height:1.2}
+  #bigstack .ctt i{font-size:17px;margin-top:6px;white-space:normal}
+  #bigstack .cchips{justify-content:center;gap:10px;margin:18px 0 0}
+  #bigstack .cchips span{font-size:38px;padding:8px 18px;background:#FFF3DF;border-radius:14px}
+  #bigstack .cchips span.t{font-size:24px;background:#F5F5F7}
+  #bigstack .ccard .cok{width:100%;height:62px;margin-top:18px;padding:0;font-size:22px;border-radius:18px;box-shadow:0 4px 0 #111,0 8px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+  #bigstack .ccard .cok:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+  @media (hover:hover){#bigstack .ccard .cok small{display:inline}}
   /* #summary ทุกขนาดจอ (รวมแท็บเล็ตแนวนอน): แถบอัปเดตตรึงที่ขอบล่างของจอ */
   html.so .sofoot{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:calc(10*var(--p)) 12px calc(10*var(--p) + env(safe-area-inset-bottom,0px));
     background:rgba(246,246,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #E9E9EC}
@@ -1019,7 +1034,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
     <div class="line"><span>เสียงเตือน</span><button class="sw" id="swSound" data-act="sound" role="switch" aria-label="เสียงเตือน"></button></div>
     <div class="line"><span>เอฟเฟกต์<small id="fxV"></small></span><button class="mini" id="fxB" data-act="fx" type="button"></button></div>
     <div class="line nso"><span>เสียงกดปุ่ม</span><button class="sw" id="swClick" data-act="click" role="switch" aria-label="เสียงกดปุ่ม"></button></div>
-    <div class="line nso"><span>เตือนให้กดส่งในไลน์<small>ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
+    <div class="line"><span>เตือนให้กดส่งในไลน์<small class="nso">ตั้งเวลาเด้งได้ด้านล่าง</small></span><button class="sw" id="swNudge" data-act="nudge" role="switch" aria-label="เตือนให้กดส่งในไลน์ตอนถึงรอบ"></button></div>
     <div class="line nso" id="rowNoff"><span>เด้งเมื่อ</span><span class="step"><button data-act="noff-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="noffV" style="min-width:64px;text-align:center">0</b><button data-act="noff+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
     <div class="line nso" id="rowNdur"><span>ค้างหน้าจอ</span><span class="step"><button data-act="ndur-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="ndurV" style="min-width:64px;text-align:center">0</b><button data-act="ndur+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
   </section>
@@ -1102,14 +1117,14 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <button class="rbtn" onclick="closeHelp()" aria-label="ปิด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <ol class="steps">
       <li><div class="n">1</div><div><strong>ตัวเลขใหญ่กลางวง</strong><span>คือเวลาที่เหลือก่อนรถรอบถัดไปจะออก อ่านเป็น นาที : วินาที เช่น 25:00 = อีก 25 นาที ถ้าเหลือเกิน 1 ชั่วโมง จะแสดงเป็น ชั่วโมง : นาที เช่น 1:18</span></div></li>
-      <li><div class="n">2</div><div><strong>วงแดงบนหน้าปัด</strong><span>ค่อยๆ หดลงตามเวลาที่เหลือ ตัวเลข 0–55 คือนาที จุดขาวที่ปลายวงชี้เวลาที่เหลือ ถ้ายังเหลือเกิน 1 ชั่วโมง วงจะเต็มรออยู่</span></div></li>
+      <li><div class="n">2</div><div><strong>เส้นโค้งบนหน้าปัด</strong><span>เส้นบางๆ ค่อยๆ สั้นลงตามเวลาที่เหลือ (เทาเข้ม → ส้มเมื่อใกล้รอบ → แดงเมื่อเหลือน้อย) ตัวเลข 0–55 คือนาที ถ้ายังเหลือเกิน 1 ชั่วโมง เส้นจะเต็มวงรออยู่</span></div></li>
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มมุมล่างขวา</strong><span>ลำโพง = เปิด/ปิดเสียง · ? = วิธีใช้งาน · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ (เลื่อนล้อชั่วโมง/นาทีเลือกเวลา) เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
-      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · แดง “ตามให้ไปรับเลือด” การ์ดมุมจอ มีเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · การ์ดใหญ่กลางจอ 3 ใบ: ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
+      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียงเหมือนสายเรียกเข้า (สองโน้ตขึ้น-ลง วนซ้ำ) ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
-      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และเส้นคลื่นในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
+      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
@@ -1127,7 +1142,9 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
 </div>
 
 <!-- กองการ์ดแจ้งเตือน: จอกว้างอยู่มุมขวาบน มือถืออยู่ด้านบน ไม่บังหน้าจอ -->
-<div id="stack">
+<div id="stack"></div>
+<!-- การ์ดใหญ่กลางจอ: ตามให้ไปรับเลือด / มีเลือดส่งมา / ถึงรอบ / รับเลือดแล้ว -->
+<div id="bigstack">
   <div id="call" role="alert" aria-live="assertive">
     <div class="ccard">
       <div class="chd">
@@ -1138,9 +1155,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <button class="cok" id="callOk" onclick="callAck()">รับทราบ<small>Enter</small></button>
     </div>
   </div>
-</div>
-<!-- การ์ดใหญ่กลางจอ: มีเลือดส่งมา / ถึงรอบ / รับเลือดแล้ว (ตามให้ไปรับเลือดยังอยู่ #stack มุมจอ) -->
-<div id="bigstack">
+
   <!-- มีเลือดส่งมา (ให้เตรียมไปรับ) -->
   <div id="inc" role="alert" aria-live="assertive">
     <div class="scard sc-i">
@@ -1169,7 +1184,7 @@ const DEFAULTS = {
   days: [0,1,2,3,4,5,6],      // วันที่เปิดทำการ (0=อาทิตย์ ... 6=เสาร์)
   sound: true,
   click: true,                // เสียงคลิกตอนกดปุ่ม
-  nudge: false,               // เตือนให้กดส่งในไลน์ตอนถึงรอบ (ปิดไว้ก่อน)
+  nudge: true,                // เตือนให้กดส่งในไลน์ตอนถึงรอบ (เปิดเป็นค่าเริ่มต้น)
   nudgeOff: 0,                // เด้งหลังเวลารอบกี่นาที (ติดลบ = ก่อนรอบ)
   nudgeDur: 2,                // ป๊อปอัปค้างกี่นาที
   incoming: false,            // เด้งเตือนเมื่อมีเลือดส่งมา (เปิดเฉพาะเครื่องที่ไปรับเลือด)
@@ -1212,7 +1227,7 @@ function sanitize(c){
   o.act = o.act === true;
   o.syncT = o.syncT === true;
   o.me = String(o.me==null?"":o.me).replace(/[<>\u0000-\u001f\u007f]/g,"").trim().slice(0,30);
-  o.m1 = o.m1 === true;
+  o.m1 = o.m1 === true; o.nm = o.nm === true;
   o.incDelay = Math.min(30, Math.max(0, Math.round(+o.incDelay) || 0));
   o.nudgeOff = Math.min(15, Math.max(-5, Math.round(+o.nudgeOff) || 0));
   o.nudgeDur = Math.min(10, Math.max(1, Math.round(+o.nudgeDur) || DEFAULTS.nudgeDur));
@@ -1225,6 +1240,7 @@ function load(){
   try{
     const stored = localStorage.getItem(CFG_KEY);
     const raw = JSON.parse(stored||"{}") || {};
+    if(SO && raw.nm !== true){ raw.nudge = true; raw.nm = true; }     // โหมดสรุป: ครั้งเดียว เปิดการ์ด “ถึงรอบ” (ปิดเองได้ในตั้งค่า)
     if(raw.m1 !== true){                       // ครั้งเดียว: เอารอบ 06:50 ออกจากค่าที่เคยบันทึกไว้ (เพิ่มกลับเองได้ภายหลัง)
       if(Array.isArray(raw.times)) raw.times = raw.times.filter(t => t !== "06:50");
       raw.m1 = true;
@@ -1260,19 +1276,19 @@ const isMuted = k => { try{ return localStorage.getItem("brr-mute-"+k)==="1"; }c
 const R = 120, CIRC = 2*Math.PI*R;
 function buildDial(svg){
   const pt = (r,deg)=>[200+r*Math.sin(deg*Math.PI/180), 200-r*Math.cos(deg*Math.PI/180)];
-  let h = '<circle cx="200" cy="200" r="'+R+'" fill="none" stroke="#F1F1F2" stroke-width="30"/>';
+  let h = '<circle cx="200" cy="200" r="'+R+'" fill="none" stroke="#F1F1F2" stroke-width="6"/>';
   for(let i=0;i<60;i++){
     const major = i%5===0, a=i*6;
-    const [x1,y1]=pt(major?158:166,a), [x2,y2]=pt(176,a);
-    h += '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#1E1E1E" stroke-width="'+(major?3.5:1.8)+'" stroke-linecap="round"/>';
+    const [x1,y1]=pt(major?166:171,a), [x2,y2]=pt(176,a);
+    h += '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(major?'#3A3A40':'#B5B5BA')+'" stroke-width="'+(major?2:1.1)+'" stroke-linecap="round"/>';
     if(major){
       const [tx,ty]=pt(189,a);
-      h += '<text x="'+tx+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#1E1E1E">'+i+'</text>';
+      h += '<text x="'+tx+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="500" fill="#6A6A70">'+i+'</text>';
     }
   }
-  h += '<circle class="arc" cx="200" cy="200" r="'+R+'" fill="none" stroke-width="30" stroke-linecap="round" '+
+  h += '<circle class="arc" cx="200" cy="200" r="'+R+'" fill="none" stroke-width="6" stroke-linecap="round" '+
        'stroke-dasharray="'+CIRC+'" stroke-dashoffset="'+CIRC+'" transform="rotate(-90 200 200)"/>';
-  h += '<g class="mk"><circle r="8.5" fill="#fff" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"/></g>';
+  h += '<g class="mk"><circle r="0" fill="none"/></g>';           // ไม่มีจุดปลายแถบแล้ว (คงโครงไว้ให้โค้ดเดิมใช้)
   h += '<text class="rl" x="200" y="256" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#9A9A9F"></text>';
   h += '<text class="lbl" x="200" y="196" text-anchor="middle" dominant-baseline="central" font-size="66" font-weight="700" fill="#1E1E1E"></text>';
   svg.innerHTML = h;
@@ -1619,7 +1635,6 @@ function checkNudge(sec, operating, k){
   if(!cfg.nudge || !operating || dayClosed()){ if(nudgeAct) hideNudge(); return; }      // ปิดรอบวันนี้แล้ว = ไม่เด้ง “ไม่มีเลือด?” อีก
   const done = getList("brr-nudge-", k);
   if(nudgeAct) return;                         // การ์ดกำลังโชว์ ปิดเองตามเวลา
-  if(active) return;                           // กำลังมีเตือนก่อนถึงรอบ ให้รอ
   const t = cfg.times.find(x=>{ const r = toSec(x) + cfg.nudgeOff*60; return sec >= r && sec < r+cfg.nudgeDur*60 && !done.includes(x); });
   if(!t) return;
   if(hasSendNear(t)){ addList("brr-nudge-", k, t); toast("รอบ "+t+" มีบันทึกส่งแล้ว"); return; }
@@ -1748,7 +1763,8 @@ function stackSync(){
   const st = $("stack"), h = st.offsetHeight;
   document.documentElement.style.setProperty("--stkh", h>0 ? (h+8)+"px" : "0px");
   const bs = $("bigstack");                                   // การ์ดใหญ่กลางจอ: แสดงเมื่อมีใบใดใบหนึ่ง · ฉากมืดเฉพาะ "มีเลือดส่งมา"
-  if(bs){ bs.classList.toggle("has", $("inc").classList.contains("show") || $("nudge").classList.contains("show") || $("rcv").children.length>0); bs.classList.toggle("dim", $("inc").classList.contains("show")); }
+  if(bs){ const call = $("call").classList.contains("show"), inc = $("inc").classList.contains("show");
+    bs.classList.toggle("has", call || inc || $("nudge").classList.contains("show") || $("rcv").children.length>0); bs.classList.toggle("dim", call || inc); }
 }
 function panelSync(){
   document.documentElement.classList.toggle("panel", $("sum").classList.contains("open") || $("drawer").classList.contains("show"));
@@ -2183,7 +2199,7 @@ function callToneStop(){
   const {timer, c, nodes} = callTone; callTone = null; clearInterval(timer);
   try{ const t = c.currentTime; nodes.forEach(n => { try{ n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(Math.max(n.g.gain.value, 0.0001), t); n.g.gain.exponentialRampToValueAtTime(0.0001, t+0.05); }catch(e){} }); }catch(e){}
 }
-function hideCall(){ callToneStop(); $("call").classList.remove("show"); document.documentElement.classList.remove("callon"); callShown = 0; }
+function hideCall(){ callToneStop(); $("call").classList.remove("show"); document.documentElement.classList.remove("callon"); callShown = 0; stackSync(); }
 function renderCall(){
   const shown = $("call").classList.contains("show");
   let pend = cfg.callRecv ? callPend() : [];
@@ -2199,7 +2215,7 @@ function renderCall(){
   if($("callL").innerHTML !== html) $("callL").innerHTML = html;
   const sub = "ตามเมื่อ "+last.time+(pend.length>1 ? " · ตามมาแล้ว "+pend.length+" ครั้ง" : "");
   if($("callS").textContent !== sub) $("callS").textContent = sub;
-  if(!shown){ $("call").classList.add("show"); document.documentElement.classList.add("callon"); }
+  if(!shown){ $("call").classList.add("show"); document.documentElement.classList.add("callon"); stackSync(); }
   if(!cfg.sound) callToneStop();
   else{
     if(!shown || pend.length>callShown) callToneAt = 0;                    // ตามใหม่ = เริ่มนับเวลาใหม่
@@ -2713,6 +2729,7 @@ function soTick(){                         // ทุกวินาทีแท�
   $("soDate").textContent = n.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"short",year:"numeric"});
   if(m !== soMin){ soMin = m; renderSO(); }                  // นาทีเปลี่ยน: อัปเดตเวลารอ/สี
   $("soSnd").classList.toggle("show", cfg.sound && (!ctx || ctx.state!=="running"));
+  checkNudge(n.getHours()*3600+n.getMinutes()*60+n.getSeconds(), cfg.days.includes(n.getDay()), dayKey(n));   // การ์ด “ถึงรอบแล้ว”
   renderIncoming(); renderCall(); renderCallBtn();
 }
 if(SO){ window.addEventListener("resize", ()=>{ soScale(); renderSO(); }); soScale(); }
