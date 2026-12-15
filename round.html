@@ -1138,7 +1138,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · ในแอปมือถือการ์ดเหล่านี้ไม่ขึ้นในหน้าจอ แต่เด้งเป็นแจ้งเตือนของเครื่องแทน (มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด) ตรวจสถานะได้ที่ ตั้งค่า > “แจ้งเตือนของเครื่อง / ไม่จำกัดแบตเตอรี่” · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที (ถ้าหน้าต่างเตือนก่อนรอบยังเปิดอยู่ จะเป็นแถบบางด้านบนสุดแทน) มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเครื่องฝั่งรับเลือดจะเด้งเตือนพร้อมเสียงเหมือนสายเรียกเข้า (สองโน้ตขึ้น-ลง วนซ้ำ) ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า)</span></div></li>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
-      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากดไม่มีส่งผิด แล้วมีส่งจริง กด “ส่งเลือด” ได้เลย ระบบแทนที่ให้ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
+      <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ารอบนั้นกด “ไม่มีส่ง” ไว้แล้วมีคนกด “ส่งเลือด” ระบบจะถามว่าเป็นรอบนี้ (แทนที่ “ไม่มีส่ง”) หรือรอบถัดไป (เก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
     </ol>
     <div class="hfoot">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
@@ -1356,7 +1356,21 @@ let ctx = null;
 function audio(){
   if(!ctx){ try{ ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
   if(ctx && ctx.state==="suspended") ctx.resume().catch(()=>{});
+  keepAlive();
   return ctx;
+}
+/* เสียงเงียบวนเบื้องหลัง: กันเบราว์เซอร์หน่วงตัวจับเวลาเมื่อหน้าต่างถูกบัง/อยู่แท็บอื่น (ไม่ใช้ในแอปแอนดรอยด์ — ตัวเฝ้าของแอปทำงานเอง)
+   ความดังต่ำมาก (ลำโพงไม่ส่งเสียง) ปิดได้ด้วยการปิด “เสียงเตือน” */
+let keepOsc = null;
+function keepAlive(){
+  try{
+    if(APP || !ctx) return;
+    if(!cfg.sound){ if(keepOsc){ keepOsc.stop(); keepOsc = null; } return; }
+    if(keepOsc) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 20; g.gain.value = 0.0003;
+    o.connect(g); g.connect(ctx.destination); o.start(); keepOsc = o;
+  }catch(e){}
 }
 /* ช่องเสียงออกกลาง: ขยาย 2 เท่า + ตัวบีบเสียง กันแตก (ใช้กับเสียงแจ้งเตือนทุกแบบ) */
 let master = null;
@@ -1972,7 +1986,7 @@ $("drawer").addEventListener("click", e=>{
     case "lead-": cfg.lead = Math.max(1, cfg.lead-1); save(); renderSettings(); tick(); break;
     case "lead+": cfg.lead = Math.min(60, cfg.lead+1); save(); renderSettings(); tick(); break;
     case "fx": setFx(fxMode()==="off" ? "auto" : "off"); break;
-    case "sound": cfg.sound = !cfg.sound; save(); if(!cfg.sound) callToneStop(); renderSettings(); break;
+    case "sound": cfg.sound = !cfg.sound; save(); if(!cfg.sound) callToneStop(); keepAlive(); renderSettings(); break;
     case "click": cfg.click = !cfg.click; save(); renderSettings(); break;
     case "noff-": cfg.nudgeOff = Math.max(-5, cfg.nudgeOff-1); save(); renderSettings(); tick(); break;
     case "noff+": cfg.nudgeOff = Math.min(15, cfg.nudgeOff+1); save(); renderSettings(); tick(); break;
@@ -2479,7 +2493,16 @@ function actPaint(){
     g.textContent = "ยืนยันส่งเลือด";
     if(xr) b.innerHTML += '<div class="ahint">รอบตามตารางครบแล้ว ส่งครั้งนี้นับเป็นรอบเพิ่ม และเปิดรอบอีกครั้งอัตโนมัติ</div>';
     else if(cst==="send"){ const r0 = rSend(cr); actErr("รอบ #"+cr+" มีการส่งแล้ว (โดย "+(r0.sender||"-")+" เวลา "+(r0.send||"--:--")+")"); g.disabled = true; }
-    else if(cst==="none") b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
+    else if(cst==="none"){
+      if(cr < schedTimes().length){                  // รอบนี้ถูกกด “ไม่มีส่ง” ไว้ -> ให้เลือกว่าเลือดนี้เป็นรอบไหน (ต้องเลือกก่อนยืนยัน)
+        const x = rNone(cr), opts = [[cr, "เปลี่ยนเป็นส่งจริง", "แทนที่ “ไม่มีส่ง”"], [cr+1, "รอบถัดไป", "เก็บ “ไม่มีส่ง” รอบ #"+cr+" ไว้"]];
+        b.innerHTML += '<div class="ahint">รอบ #'+cr+' ถูกกด “ไม่มีส่ง” ไว้'+(x && x.time ? ' เมื่อ '+escH(x.time) : '')+(x && x.by ? ' โดย '+escH(x.by) : '')+' · เลือดนี้เป็นรอบไหน</div>'+
+          '<div class="aopts">'+opts.map(o => { const sel = String(o[0])===actSel;
+            return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actPick(\''+o[0]+'\')"><span class="no">#'+o[0]+'</span>'+
+              '<span><b>'+escH(rTime(o[0]))+'</b><small>'+o[1]+' · '+o[2]+'</small></span><span class="ck">'+actIc("check")+'</span></button>'; }).join("")+'</div>';
+        if(!actSel) g.disabled = true;
+      }else b.innerHTML += '<div class="ahint">รอบนี้ถูกระบุว่า “ไม่มีส่ง” ไว้ ถ้ากดส่งจะแทนที่รายการนั้น</div>';
+    }
   }else if(actKind==="none"){
     const c = curRound(), L = missRounds().concat(rStat(c)==="" ? [c] : []);       // รอบที่ยังไม่ระบุ (เก่า → ใหม่) + รอบปัจจุบันถ้ายังว่าง
     if(!L.some(n => String(n)===actSel)) actSel = String(rStat(c)==="" ? c : (L[0] || ""));
@@ -2515,6 +2538,13 @@ function actDemo(q){                         // เดโม: จำลองผ
         return {ok:true, dup:false, round:n, time:tm, extra:true}; }
       return {ok:false, err:"exists", round:n, by:ex.sender, time:ex.sendTime||ex.send};
     }
+    const nz = demoNones.find(x => x.n===String(n));
+    if(nz && n < schedTimes().length){                                       // รอบนี้ถูกกดไม่มีส่งไว้ -> ต้องเลือกรอบ
+      if(+q.rr===n+1){ if(demoSent.find(r => r.n===n+1)) return {ok:false, err:"exists", round:n+1, by:"-", time:""};
+        demoSent.push({n:n+1, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
+        return {ok:true, dup:false, round:n+1, time:tm, method:q.method==="self"?"self":"truck"}; }
+      if(+q.rr!==n) return {ok:false, err:"nonepending", round:n, next:n+1, by:nz.by, time:nz.time};
+    }
     demoNones = demoNones.filter(x => x.n!==String(n));                      // ส่งทับรอบที่ระบุว่าไม่มีส่ง = แทนที่
     demoSent.push({n, sendTime:tm, method:q.method==="self"?"ถือไปเอง":"รถ", sender:q.name, receiver:"", recvTime:""});
     return {ok:true, dup:false, round:n, time:tm};
@@ -2548,7 +2578,7 @@ function actReq(q, done){
   const to = setTimeout(()=>end(null), 12000);
   window[cb] = d => end(d && typeof d==="object" ? d : null);
   sc.onerror = () => end(null);
-  const qs = ["action","name","method","round","t","times","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
+  const qs = ["action","name","method","round","rr","t","times","cid"].filter(k => q[k]!=null && q[k]!=="").map(k => k+"="+encodeURIComponent(q[k])).join("&");
   sc.src = LINE_URL + (LINE_URL.indexOf("?")<0?"?":"&") + qs + "&callback="+cb+"&_="+Date.now();
   document.head.appendChild(sc);
 }
@@ -2590,7 +2620,7 @@ function actSubmit(){
   const send = actKind==="send", none = actKind==="none";
   if(!send && !actSel) return;
   const meth = actMethod;
-  const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid} :
+  const q = send ? {action:"send", name:meName(), method:actMethod, cid:actCid, rr:actSel||""} :
             (none ? {action:"none", name:meName(), round:actSel, cid:actCid} : {action:"recv", name:meName(), round:actSel, cid:actCid});
   actBusy = true; $("aGo").disabled = true; $("aGo").textContent = "กำลังบันทึก…"; $("aErr").hidden = true;
   actReq(q, d => {
@@ -2610,6 +2640,7 @@ function actSubmit(){
     }else{
       $("aGo").disabled = false; $("aGo").textContent = send ? "ยืนยันส่งเลือด" : (none ? "ยืนยัน ไม่มีส่งรอบ #"+actSel : "ยืนยันรับเลือด #"+actSel);
       if(d && d.err==="exists"){ actErr("รอบ #"+d.round+" มีการส่งแล้ว (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+")"); actSig = null; fetchLine(); }
+      else if(d && d.err==="nonepending"){ actErr("รอบ #"+d.round+" ถูกกด “ไม่มีส่ง” ไว้ (โดย "+(d.by||"-")+(d.time ? " เวลา "+d.time : "")+") ปิดแล้วเปิดใหม่เพื่อเลือกรอบ"); actSig = null; fetchLine(); }
       else if(d && d.err==="future") actErr("ยังไม่ถึงรอบนี้");
       else if(d && d.err==="notfound"){ actErr("ไม่พบรอบนี้ อาจมีคนรับไปแล้ว ปิดแล้วเปิดใหม่เพื่อดูรายการล่าสุด"); fetchLine(); }
       else actErr("บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง (ระบบกันบันทึกซ้ำให้)");
