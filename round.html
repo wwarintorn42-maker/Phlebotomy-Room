@@ -1177,8 +1177,9 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
       <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากด “ส่งเลือด” ก่อนเริ่มรอบถัดไปไม่เกิน 10 นาที หรือรอบนั้นกด “ไม่มีส่ง” ไว้แล้ว ระบบจะถามว่าเลือดนี้เป็นรอบนี้หรือรอบถัดไป (เลือกรอบถัดไปจะเก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
-          <li><div class="n">11</div><div><strong>เวลาเฝ้า (แอป)</strong><span>ตัวเฝ้าทำงานเฉพาะเวลาทำงาน ค่าเริ่มต้น จันทร์–ศุกร์ 08:30–16:30 ปรับได้ที่ตั้งค่า → เวลาเฝ้า นอกเวลานี้แอปไม่เฝ้าและไม่แจ้งเตือน (เลือดที่ส่งก่อนเริ่มเฝ้าจะไม่แจ้งย้อนหลัง ดูได้ในหน้าสรุป) ปิดสวิตช์ถ้าต้องการให้เฝ้าตลอดเวลา</span></div></li>
-      <li><div class="n">12</div><div><strong>ใช้แนวตั้งเท่านั้น (มือถือ)</strong><span>ถ้าหมุนมือถือเป็นแนวนอน จะขึ้นข้อความให้หมุนกลับเป็นแนวตั้ง แจ้งเตือนยังทำงานตามปกติ</span></div></li>
+          <li class="apponly"><div class="n">11</div><div><strong>เวลาเฝ้า (แอป)</strong><span>ตัวเฝ้าทำงานเฉพาะเวลาทำงาน ค่าเริ่มต้น จันทร์–ศุกร์ 08:30–16:30 ปรับได้ที่ตั้งค่า → เวลาเฝ้า นอกเวลานี้แอปไม่เฝ้าและไม่แจ้งเตือน (เลือดที่ส่งก่อนเริ่มเฝ้าจะไม่แจ้งย้อนหลัง ดูได้ในหน้าสรุป) ปิดสวิตช์ถ้าต้องการให้เฝ้าตลอดเวลา</span></div></li>
+      <li class="webonly"><div class="n">12</div><div><strong>ใช้แนวตั้งเท่านั้น (มือถือ)</strong><span>ถ้าหมุนมือถือเป็นแนวนอน จะขึ้นข้อความให้หมุนกลับเป็นแนวตั้ง แจ้งเตือนยังทำงานตามปกติ</span></div></li>
+      <li class="webonly"><div class="n">13</div><div><strong>เสียงพูด (คอม)</strong><span>บนคอม แทนเสียงปี๊บด้วยเสียงพูดภาษาไทย: ก่อนถึงรอบ · มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด ครั้งแรกหลังเปิดหน้าให้คลิกที่หน้าจอ 1 ครั้ง ถ้าเครื่องไม่มีเสียงไทยจะใช้เสียงปี๊บเดิม ปิดได้ที่ตั้งค่า → เสียงเตือน</span></div></li>
     </ol>
     <div class="hfoot" id="hfootWeb">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <div class="hfoot appo">ในแอปบนมือถือ: การแจ้งเตือนทั้งหมดเด้งเป็นแจ้งเตือนของเครื่อง ไม่มีการ์ดในหน้าจอ และไม่มีปุ่มเปิด/ปิดเสียง แอปปิดการเคลื่อนไหวหน้าจอและปล่อยให้จอดับได้เองเพื่อประหยัดแบตเตอรี่ เสียงและการสั่นใช้ตามที่ตั้งไว้ในเครื่อง (ตั้งค่าเครื่อง → แอป → รอบเลือด → การแจ้งเตือน หรือปรับโหมดเงียบ/สั่นของเครื่อง)</div>
@@ -1323,8 +1324,8 @@ let srvSched = null, srvSchedBy = "", srvCustom = false, srvNones = [], schedDir
 const schedTimes = () => (srvSched && srvSched.length) ? srvSched : cfg.times;   // ตารางที่ใช้นับรอบ: ตารางกลางถ้ามี ไม่งั้นของเครื่องนี้   // ตารางเวลากลาง + รอบ "ไม่มีส่ง" จากเซิร์ฟเวอร์
 let cfg = load();
 if(APP){ cfg.nudge = false; cfg.syncT = true; cfg.sound = true; }
-if(APP){                                                  // วิธีใช้ในแอป: ตัดข้อ 1–6 (หน้าปัด/เตือนก่อนรอบ/ปุ่มลำโพง/การ์ดในจอ ที่แอปนี้ไม่มี) แล้วเรียงเลขใหม่
-  document.querySelectorAll("#help .steps > li").forEach((li,i)=>{ if(i<6 || i===9) li.remove(); });
+{                                                         // วิธีใช้: แอปตัดข้อ 1–6 (หน้าปัด/เตือนก่อนรอบ/ปุ่มลำโพง/การ์ดในจอ ที่แอปนี้ไม่มี) · เว็บตัดข้อที่เฉพาะแอป · แล้วเรียงเลขใหม่
+  document.querySelectorAll("#help .steps > li").forEach((li,i)=>{ if(APP ? (i<6 || i===9 || li.classList.contains("webonly")) : li.classList.contains("apponly")) li.remove(); });
   document.querySelectorAll("#help .steps .n").forEach((n,i)=>{ n.textContent = i+1; });
 }          // แอป: ไม่มีการ์ด “ถึงรอบ” · ใช้เวลารอบกลาง
 function syncNative(){ try{ if(!APP) return;       // บอกตัวเฝ้าเบื้องหลังของแอปว่าต้องแจ้งเตือนอะไร
@@ -1405,6 +1406,31 @@ function restoreFocus(id){
   if(el && el!==document.body && document.contains(el)){ try{ el.focus({preventScroll:true}); }catch(e){} }
 }
 
+/* ===== เสียงพูดภาษาไทย (เฉพาะคอม: ใช้เสียงของเบราว์เซอร์ ถ้าไม่มีเสียงไทยจะถอยกลับไปใช้เสียงเตือนเดิม) ===== */
+const SPEAK = !APP && "speechSynthesis" in window && !!window.matchMedia && matchMedia("(pointer:fine)").matches;
+let thVoice = null, sayKind = "";
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices().filter(v => /^th/i.test(v.lang));
+    thVoice = vs.find(v => /natural|online/i.test(v.name)) || vs[0] || null;
+  }catch(e){ thVoice = null; }
+}
+if(SPEAK){ pickVoice(); try{ speechSynthesis.addEventListener("voiceschanged", pickVoice); }catch(e){} }
+const speechOK = () => SPEAK && cfg.sound && !!thVoice;
+/* พูดข้อความ · คืน true ถ้าสั่งพูดแล้ว · ถ้าเบราว์เซอร์ยังไม่ให้พูด (ยังไม่เคยแตะหน้าจอ) เรียก fallback แทน */
+function say(text, kind, fallback){
+  if(!speechOK()) return false;
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "th-TH"; u.voice = thVoice; u.rate = .95; u.volume = 1;
+    u.onerror = e => { if(e && e.error && !/canceled|interrupted/.test(e.error) && fallback) fallback(); };
+    sayKind = kind || ""; speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function sayStop(kind){ try{ if(SPEAK && (!kind || sayKind===kind)){ speechSynthesis.cancel(); sayKind = ""; } }catch(e){} }
+const roundsTxt = rs => { const a = [...new Set(rs.map(r => String(r.n==null?"":r.n).replace(/\D/g,"")).filter(Boolean))].sort((x,y)=>x-y); return a.length ? "รอบ "+a.join(" และ ") : "รอบนี้"; };
+
 /* ===== เสียง (Web Audio) ===== */
 let ctx = null;
 function audio(){
@@ -1454,6 +1480,7 @@ function beep(){
 // ปลดล็อกเสียงเมื่อมีการโต้ตอบครั้งแรก (คลิก/แตะ/กดแป้น)
 ["click","pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev, ()=>{
   audio();
+  if(callTone && callTone.speech && Date.now()-lastCallSay > 4000) callSay();
   if(cfg.sound && $("call") && $("call").classList.contains("show") && !callTone) setTimeout(()=>{ if(cfg.sound && $("call").classList.contains("show")) callToneStart(); }, 120);   // ปลดล็อกเสียงแล้ว ตามค้างอยู่ = เริ่มดัง
   setTimeout(()=>$("soundWarn").classList.toggle("show", !!ctx && ctx.state!=="running" && $("alert").classList.contains("show")), 150);
 }, {passive:true}));
@@ -1533,9 +1560,22 @@ function alertSet(left){                                       // ตัวเ�
   a.classList.toggle("aq-warn", !done && left <= 180 && left > 60);   // 1–3 นาทีสุดท้าย = ส้ม
   a.classList.toggle("aq-hot", done || left <= 60);                   // ไม่ถึง 1 นาที / ถึงเวลาแล้ว = แดง
 }
-function beepLoop(){ if(cfg.sound) beep(); }
+let lastAlertSay = 0;
+function alertSpeech(){
+  const left = active && active.time ? toSec(active.time) - (new Date().getHours()*3600+new Date().getMinutes()*60+new Date().getSeconds()) : cfg.lead*60;
+  const m = Math.ceil(left/60);
+  return (m > 0 ? "อีก "+m+" นาทีถึงรอบส่งเลือด" : "ถึงเวลาส่งเลือดแล้ว")+" เก็บเลือดเรียบร้อยหรือยัง";
+}
+function beepLoop(){
+  if(!cfg.sound) return;
+  if(speechOK()){                                          // คอม: พูดแทนเสียงปี๊บ (ซ้ำทุก 2 นาที จนกดรับทราบ)
+    if(Date.now()-lastAlertSay >= 120000){ lastAlertSay = Date.now(); if(say(alertSpeech(), "alert", beep)) return; }
+    else return;
+  }
+  beep();
+}
 function hideAlert(){
-  $("alert").classList.remove("show"); document.documentElement.classList.remove("alerton");
+  $("alert").classList.remove("show"); document.documentElement.classList.remove("alerton"); lastAlertSay = 0; sayStop("alert");
   syncInert(); restoreFocus("alert");
   $("soundWarn").classList.remove("show");
   clearInterval(beepTimer); clearInterval(titleTimer);
@@ -1652,7 +1692,7 @@ function renderIncoming(){
     $("inc").classList.add("show"); stackSync();
   }
   if(!shown || rows.length>incShown){
-    if(cfg.sound) incBeep();
+    if(cfg.sound && !say("เลือด"+roundsTxt(rows)+" ส่งมาแล้ว เตรียมไปรับได้เลย", "inc", incBeep)) incBeep();
   }
   incShown = rows.length;
 }
@@ -1723,7 +1763,7 @@ function checkReceived(rows){
       seen.push(key); if(!baseline) fresh.push(r);
     });
     localStorage.setItem("brr-rseen-"+k, JSON.stringify(seen));
-    if(cfg.recvAlert && fresh.length){ fresh.forEach(showRecv); if(cfg.sound) rcvBeep(); }
+    if(cfg.recvAlert && fresh.length){ fresh.forEach(showRecv); if(cfg.sound && !say("เลือด"+roundsTxt(fresh)+" มีคนไปรับแล้ว สบายใจได้", "rcv", rcvBeep)) rcvBeep(); }
   }catch(e){}
 }
 function checkNudge(sec, operating, k){
@@ -2307,7 +2347,13 @@ function callNote(c, t, f, list){                       // โน้ตเดี
   o1.start(t); o2.start(t); o1.stop(t+0.32); o2.stop(t+0.32);
   list.push({g, o1, o2});
 }
+let lastCallSay = 0;
+function callSay(){ lastCallSay = Date.now(); say("รถออกมาสักพักแล้ว ลงไปรับเลือดได้เลย", "call", null); }
 function callToneStart(){ if(APP) return;
+  if(speechOK()){                                           // คอม: พูดแทนเสียงเรียก (ซ้ำทุก 45 วินาที)
+    if(callTone) return;
+    callSay(); callTone = {timer: setInterval(callSay, 45000), c:null, nodes:[], speech:true}; callToneAt = Date.now(); return;
+  }
   const c = audio(); if(!c || c.state!=="running" || callTone) return;
   const nodes = [];
   const play = () => { if(c.state!=="running") return; const t = c.currentTime+0.02; callNote(c, t, 880, nodes); callNote(c, t+0.3, 660, nodes); if(nodes.length>12) nodes.splice(0, nodes.length-12); };
@@ -2316,7 +2362,8 @@ function callToneStart(){ if(APP) return;
 }
 function callToneStop(){
   if(!callTone) return;
-  const {timer, c, nodes} = callTone; callTone = null; clearInterval(timer);
+  const {timer, c, nodes, speech} = callTone; callTone = null; clearInterval(timer);
+  if(speech){ sayStop("call"); return; }
   try{ const t = c.currentTime; nodes.forEach(n => { try{ n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(Math.max(n.g.gain.value, 0.0001), t); n.g.gain.exponentialRampToValueAtTime(0.0001, t+0.05); }catch(e){} }); }catch(e){}
 }
 function hideCall(){ callToneStop(); $("call").classList.remove("show"); document.documentElement.classList.remove("callon"); callShown = 0; stackSync(); }
