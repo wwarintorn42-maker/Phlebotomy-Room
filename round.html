@@ -2534,7 +2534,7 @@ function dayClosed(){
 }
 /* รอบเพิ่ม (นอกตาราง): เลยเวลารอบสุดท้ายแล้ว และรอบสุดท้ายส่งไปแล้ว → กดส่งได้ เป็นเลขรอบต่อจากสูงสุด · คืนเลขรอบที่จะได้ (0 = ไม่ใช่กรณีนี้) */
 /* ใกล้ถึงรอบถัดไป: กดก่อนเริ่มรอบ cr+1 ไม่เกิน NEAR_MIN นาที (ต้องตรงกับ NEAR_MIN ใน Dashboard.gs) */
-const NEAR_MIN = 10;
+const NEAR_MIN = 15;
 function nearNextC(cr){
   const T = schedTimes(); if(!(cr >= 1 && cr < T.length)) return false;
   const st = toMin(T[cr]); if(st==null) return false;
