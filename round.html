@@ -2667,8 +2667,8 @@ function actPaint(){
     }
   }else if(actKind==="call"){
     const L = actCallNames();
-    t.textContent = "ตามใคร"; s.textContent = "แตะเลือกคนที่จะให้ไปรับเลือด แล้วกดตาม · เด้งเตือนเฉพาะเครื่องของคนที่เลือก";
-    if(!L.length){ b.innerHTML = '<div class="aempty">ยังไม่มีรายชื่อให้เลือก ให้เครื่องอื่นตั้งชื่อก่อน (ช่อง “คุณคือ…”)</div>'; g.hidden = true; return; }
+    t.textContent = "ตามใคร"; s.textContent = "เลือกคนที่จะตาม";
+    if(!L.length){ b.innerHTML = '<div class="aempty">ยังไม่มีรายชื่อ · ให้เครื่องอื่นตั้งชื่อก่อน</div>'; g.hidden = true; return; }
     b.innerHTML = '<div class="aopts">'+L.map((n,i) => { const sel = actCallSel.includes(n);
       return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actTog('+i+')"><span class="no">'+actIc("user")+'</span>'+
         '<span><b>'+escH(n)+'</b></span><span class="ck">'+actIc("check")+'</span></button>'; }).join("")+'</div>';
