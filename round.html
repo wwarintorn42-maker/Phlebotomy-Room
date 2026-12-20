@@ -1628,7 +1628,7 @@ let lastAlertSay = 0;
 function alertSpeech(){
   const left = active && active.time ? toSec(active.time) - (new Date().getHours()*3600+new Date().getMinutes()*60+new Date().getSeconds()) : cfg.lead*60;
   const m = Math.ceil(left/60);
-  return (m > 0 ? "อีก "+m+" นาทีถึงรอบส่งเลือด" : "ถึงเวลาส่งเลือดแล้ว")+" เก็บเลือดเรียบร้อยหรือยัง";
+  return (m > 0 ? "อีก "+m+" นาทีถึงรอบส่งเลือด" : "ถึงเวลาส่งเลือดแล้ว")+" เก็บเลือดเสร็จหรือยัง";
 }
 function beepLoop(){
   if(!cfg.sound) return;
@@ -1756,7 +1756,7 @@ function renderIncoming(){
     $("inc").classList.add("show"); stackSync();
   }
   if(!shown || rows.length>incShown){
-    if(cfg.sound && !say("เลือด"+roundsTxt(rows)+" ส่งมาแล้ว เตรียมไปรับได้เลย", "inc", incBeep)) incBeep();
+    if(cfg.sound && !say("เลือด"+roundsTxt(rows)+" ส่งมาแล้ว", "inc", incBeep)) incBeep();
   }
   incShown = rows.length;
 }
@@ -1827,7 +1827,7 @@ function checkReceived(rows){
       seen.push(key); if(!baseline) fresh.push(r);
     });
     localStorage.setItem("brr-rseen-"+k, JSON.stringify(seen));
-    if(cfg.recvAlert && fresh.length){ fresh.forEach(showRecv); if(cfg.sound && !say("เลือด"+roundsTxt(fresh)+" มีคนไปรับแล้ว สบายใจได้", "rcv", rcvBeep)) rcvBeep(); }
+    if(cfg.recvAlert && fresh.length){ fresh.forEach(showRecv); if(cfg.sound && !say("เลือด"+roundsTxt(fresh)+" มีคนไปรับแล้ว", "rcv", rcvBeep)) rcvBeep(); }
   }catch(e){}
 }
 function checkNudge(sec, operating, k){
@@ -2444,7 +2444,7 @@ function callNote(c, t, f, list){                       // โน้ตเดี
   list.push({g, o1, o2});
 }
 let lastCallSay = 0;
-function callSay(){ lastCallSay = Date.now(); say("รถออกมาสักพักแล้ว ลงไปรับเลือดได้เลย", "call", null); }
+function callSay(){ lastCallSay = Date.now(); say("ลงไปรับเลือดได้เลย", "call", null); }
 function callToneStart(){ if(APP) return;
   if(speechOK()){                                           // คอม: พูดแทนเสียงเรียก (ซ้ำทุก 45 วินาที)
     if(callTone) return;
