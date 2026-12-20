@@ -2836,7 +2836,7 @@ $("act").addEventListener("click", e => { if(e.target===$("act") && !actBusy) cl
 setInterval(renderAct, 1000);                // ให้ปุ่มกลับมากดได้เมื่อครบเวลากันกดซ้ำ
 
 /* ===== โหมดหน้าสรุปอย่างเดียว (#summary): ไม่มีหน้าปัด/เตือนรอบรถ แต่ยังเด้ง "มีเลือดส่งมา" และ "รับเลือดแล้ว" ===== */
-let soAll = false, soMin = -1, soKnown = null, soKnownD = null;
+let soAll = false, soMin = -1, soKnown = null, soKnownD = null; let soDim = "";
 const soIc = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+SI[n]+'</svg>';
 function soScale(){                       // ย่อ/ขยายทั้งหน้าตามขนาดจอ (ออกแบบไว้ที่ 1366×768)
   const w = innerWidth, h = innerHeight, narrow = (w < 700 && h >= w*0.8) || (w < 900 && h >= w*1.25);       // จอแคบแนวตั้ง = เลย์เอาต์มือถือ · มือถือพลิกแนวนอน (กว้างแต่เตี้ย) = เลย์เอาต์จอกว้าง ไม่ให้ขยายตามความกว้างจนล้น
@@ -2978,7 +2978,18 @@ function soTick(){                         // ทุกวินาทีแท�
   checkNudge(n.getHours()*3600+n.getMinutes()*60+n.getSeconds(), cfg.days.includes(n.getDay()), dayKey(n));   // การ์ด “ถึงรอบแล้ว”
   renderIncoming(); renderCall(); renderCallBtn();
 }
-if(SO){ window.addEventListener("resize", ()=>{ soScale(); renderSO(); }); soScale(); }
+if(SO){
+  /* iPad/iPhone: หลังหมุนจอ ขนาดหน้าต่างอัปเดตช้ากว่าสัญญาณหมุน (ค้างเป็นค่าแนวตั้ง) -> คำนวณซ้ำหลายจังหวะ + ฟังหลายสัญญาณ */
+  const soRelayout = () => { soScale(); renderSO(); };
+  const soLater = () => { soRelayout(); [120, 350, 800, 1600].forEach(ms => setTimeout(soRelayout, ms)); };
+  window.addEventListener("resize", soLater);
+  window.addEventListener("orientationchange", soLater);
+  try{ if(window.visualViewport) window.visualViewport.addEventListener("resize", soLater); }catch(e){}
+  try{ const mq = matchMedia("(orientation:landscape)"); (mq.addEventListener ? mq.addEventListener("change", soLater) : mq.addListener(soLater)); }catch(e){}
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) soLater(); });
+  setInterval(() => { const k = innerWidth+"x"+innerHeight; if(k !== soDim){ soDim = k; soRelayout(); } }, 1000);   // กันพลาด: ขนาดเปลี่ยนเมื่อไรก็จัดใหม่
+  soScale();
+}
 
 /* การ์ดสไลด์ออกจากขวา (ทุกขนาดจอ) */
 let sumFocusBack = null;
@@ -3041,7 +3052,18 @@ $("tabSum").addEventListener("click", ()=>setView("sum"));
 $("tabAle").addEventListener("click", ()=>setView("ale"));
 phoneMQ.addEventListener("change", applyPhone);
 applyPhone();
-try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(()=>{}); }catch(e){}   // ล็อกแนวตั้งถ้าเครื่องรองรับ (iOS ไม่รองรับ → ใช้แผ่น #rot)
+try{ if(Math.min(screen.width, screen.height) < 600 && screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(()=>{}); }catch(e){}   // เฉพาะมือถือ (แท็บเล็ตหมุนได้)
+/* iPad/iPhone: หลังหมุนจอ ขนาดหน้าต่างอัปเดตช้า (ค้างเป็นค่าเดิม) -> จัดเลย์เอาต์ใหม่หลายจังหวะ + ตรวจขนาดทุกวินาที */
+{
+  let dim = innerWidth+"x"+innerHeight;
+  const relayout = () => { applyWide(); placeSum(); applyPhone(); };
+  const later = () => { relayout(); [120, 350, 800, 1600].forEach(ms => setTimeout(relayout, ms)); };
+  window.addEventListener("resize", later);
+  window.addEventListener("orientationchange", later);
+  try{ if(window.visualViewport) window.visualViewport.addEventListener("resize", later); }catch(e){}
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) later(); });
+  setInterval(() => { const k = innerWidth+"x"+innerHeight; if(k !== dim){ dim = k; relayout(); } }, 1000);
+}   // ล็อกแนวตั้งถ้าเครื่องรองรับ (iOS ไม่รองรับ → ใช้แผ่น #rot)
 
 setInterval(fetchLine, LINE_EVERY);
 setInterval(renderLine, 20000);                        // อัปเดตเวลารอรับให้เดินต่อ
