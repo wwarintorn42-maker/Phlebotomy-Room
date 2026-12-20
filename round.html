@@ -1480,10 +1480,15 @@ const speechOK = () => SPEAK && cfg.sound && !!thVoice;
 function say(text, kind, fallback){
   if(!speechOK()) return false;
   try{
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "th-TH"; u.voice = thVoice; u.rate = .95; u.volume = 1;
-    u.onerror = e => { if(e && e.error && !/canceled|interrupted/.test(e.error) && fallback) fallback(); };
-    sayKind = kind || ""; speechSynthesis.speak(u);
+    const parts = String(text).split(/(?<=[ก-๙]) (?=[ก-๙])/).filter(Boolean);   // แยกเป็นท่อนๆ ตามช่องว่างระหว่างคำไทย: เว้นจังหวะเหมือนคนพูด ฟังง่ายขึ้น
+    let failed = false;
+    sayKind = kind || "";
+    parts.forEach(t => {
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "th-TH"; u.voice = thVoice; u.rate = .8; u.pitch = 1; u.volume = 1;   // ช้าลงเล็กน้อย ให้จับใจความทัน
+      u.onerror = e => { if(!failed && e && e.error && !/canceled|interrupted/.test(e.error) && fallback){ failed = true; fallback(); } };
+      speechSynthesis.speak(u);
+    });
     return true;
   }catch(e){ return false; }
 }
