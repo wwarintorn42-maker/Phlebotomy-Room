@@ -174,6 +174,29 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   .kok:disabled{background:#E4E4E8;color:#A5A5AA;box-shadow:0 3px 0 #D5D5DA;cursor:default;transform:none}
 
   /* วิธีใช้งาน */
+
+  /* สไลด์แนะนำ (แอป เปิดครั้งแรก) */
+  #tour{display:none;position:fixed;inset:0;z-index:90;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:16px}
+  #tour.show{display:flex}
+  .tbox{background:#fff;border-radius:24px;width:min(460px,100%);max-height:96vh;overflow:auto;padding:18px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:pop .25s ease-out}
+  .tskip{display:block;margin:0 0 0 auto;border:0;background:none;color:var(--muted);font:600 14px/1 inherit;padding:8px 4px;cursor:pointer}
+  .tsl{display:none;text-align:center} .tsl.on{display:block}
+  .tsl h4{margin:10px 0 6px;font-size:23px;line-height:1.4}
+  .tsl p{margin:0 0 12px;color:#6B6B70;font-size:16px;line-height:1.7}
+  .tmock{background:#F6F6F7;border-radius:18px;padding:14px;margin:4px 0 8px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+  .tmock .row{display:flex;gap:10px}
+  .tmock .tb{flex:1;height:48px;border-radius:12px;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .tmock .tb.k{background:#1E1E1E} .tmock .tb.g{background:#2E7D4F}
+  .tmock .ln{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:15px;text-align:left}
+  .tmock .ln small{display:block;color:var(--muted);font-size:12.5px}
+  .tmock .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--red)}
+  .tmock .chip{display:inline-block;border-radius:999px;background:#fff;border:1px solid var(--stroke);padding:6px 12px;font-size:14px;font-weight:600}
+  .tmock .chip.on{background:var(--red);border-color:var(--red);color:#fff}
+  .tgo{display:block;width:100%;height:46px;border:0;border-radius:12px;background:var(--btn);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;margin:0 0 8px}
+  .tdots{display:flex;justify-content:center;gap:8px;margin:12px 0 14px}
+  .tdots i{width:9px;height:9px;border-radius:50%;background:var(--past)} .tdots i.on{background:var(--red);width:22px;border-radius:5px}
+  .tnav{display:flex;gap:10px} .tnav .gbtn{flex:0 0 96px}
+  .tnav .hok{flex:1}
   #help{display:none;position:fixed;inset:0;z-index:80;background:rgba(20,20,22,.45);align-items:center;justify-content:center;padding:20px}
   #help.show{display:flex}
   .hbox{background:#fff;border-radius:24px;max-width:540px;width:100%;max-height:94vh;overflow:auto;padding:20px 26px 26px;
@@ -1106,6 +1129,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
     <h4>ส่ง/รับเลือดในแอป</h4>
     <div class="line"><span>มีปุ่มส่ง/รับ<small>กดแทนไลน์ได้ ลงชีตเดียวกัน</small></span><button class="sw" id="swAct" data-act="act" role="switch" aria-label="แสดงปุ่มส่งเลือดและรับเลือด"></button></div>
     <div class="line"><span>ชื่อผู้กด<small id="meV"></small></span><button class="mini" type="button" data-act="myname">แก้ชื่อ</button></div>
+    <div class="line appo"><span>สไลด์แนะนำการใช้งาน<small>ดูวิธีใช้แบบสั้นๆ ได้อีกครั้ง</small></span><button class="mini" type="button" onclick="closeDrawer();openTour()">ดู</button></div>
   </section>
 
   <section class="nso">
@@ -1189,7 +1213,36 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
     </ol>
     <div class="hfoot" id="hfootWeb">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <div class="hfoot appo">ในแอปบนมือถือ: การแจ้งเตือนทั้งหมดเด้งเป็นแจ้งเตือนของเครื่อง ไม่มีการ์ดในหน้าจอ และไม่มีปุ่มเปิด/ปิดเสียง แอปปิดการเคลื่อนไหวหน้าจอและปล่อยให้จอดับได้เองเพื่อประหยัดแบตเตอรี่ เสียงและการสั่นใช้ตามที่ตั้งไว้ในเครื่อง (ตั้งค่าเครื่อง → แอป → รอบเลือด → การแจ้งเตือน หรือปรับโหมดเงียบ/สั่นของเครื่อง)</div>
+    <button class="gbtn appo" style="width:100%;height:44px;margin:0 0 10px;justify-content:center" type="button" onclick="closeHelp();openTour()">ดูสไลด์แนะนำอีกครั้ง</button>
     <button class="hok" onclick="closeHelp()">เข้าใจแล้ว</button>
+  </div>
+</div>
+
+<!-- สไลด์แนะนำ (แอป เปิดครั้งแรก) -->
+<div id="tour" role="dialog" aria-label="แนะนำการใช้งาน">
+  <div class="tbox">
+    <button class="tskip" type="button" onclick="tourClose()">ข้าม</button>
+    <div class="tsl on"><h4>ส่ง / รับเลือด</h4>
+      <div class="tmock"><div class="row"><div class="tb k">↗ ส่งเลือด</div><div class="tb g">↙ รับเลือด</div></div></div>
+      <p>ส่งเลือดแล้วกด ↗ · รับเลือดแล้วกด ↙<br>ทุกคนในห้องเห็นตรงกันและมีแจ้งเตือน</p></div>
+    <div class="tsl"><h4>ให้แจ้งเตือนขึ้นตอนปิดจอ</h4>
+      <div class="tmock">
+        <div class="ln"><span>แจ้งเตือนของเครื่อง<small id="tNV"></small></span></div>
+        <button class="tgo" id="tNB" type="button" onclick="appOpen('notif')">ตั้งค่าแจ้งเตือน</button>
+        <div class="ln"><span>ไม่จำกัดแบตเตอรี่<small id="tBV"></small></span></div>
+        <button class="tgo" id="tBB" type="button" onclick="appOpen('battery')">ตั้งค่าแบตเตอรี่</button>
+      </div>
+      <p>ต้องเปิดทั้งสองอย่าง ไม่งั้นปิดจอแล้วจะไม่เตือน</p></div>
+    <div class="tsl"><h4>ตั้งชื่อเครื่อง</h4>
+      <div class="tmock"><div class="ln"><span>ชื่อผู้กด<small id="tMe"></small></span><span class="chip">แก้ชื่อ</span></div>
+        <button class="tgo" type="button" onclick="tourName()">ตั้งชื่อตอนนี้</button></div>
+      <p>ตั้งชื่อตัวเอง เพื่อให้คนอื่นกด “ตาม” เฉพาะคุณได้</p></div>
+    <div class="tsl"><h4>เวลาเฝ้า</h4>
+      <div class="tmock"><div class="big">08:30 – 16:30</div>
+        <div><span class="chip on">จ</span> <span class="chip on">อ</span> <span class="chip on">พ</span> <span class="chip on">พฤ</span> <span class="chip on">ศ</span> <span class="chip">ส</span> <span class="chip">อา</span></div></div>
+      <p>แอปเฝ้าเฉพาะเวลาทำงาน เพื่อประหยัดแบต<br>ปรับได้ที่ ตั้งค่า → เวลาเฝ้า</p></div>
+    <div class="tdots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="tnav"><button class="gbtn" id="tPrev" type="button" onclick="tourGo(-1)">ย้อนกลับ</button><button class="hok" id="tNext" type="button" onclick="tourGo(1)">ถัดไป</button></div>
   </div>
 </div>
 
@@ -1397,7 +1450,7 @@ function buildDial(svg){
 const mainDial = buildDial($("dial"));
 
 /* ===== โฟกัส: เมื่อมีหน้าต่างเปิด ฉากหลังกดไม่ได้ + คืนโฟกัสเมื่อปิด ===== */
-const OVERLAYS = ["alert","help","act","kp","drawer"];          // เรียงจากบนสุดลงล่าง
+const OVERLAYS = ["tour","alert","help","act","kp","drawer"];          // เรียงจากบนสุดลงล่าง
 const lastFocus = {};
 function topOverlay(){ return OVERLAYS.find(id=>$(id).classList.contains("show")) || null; }
 function syncInert(){
@@ -1893,6 +1946,31 @@ function tick(){
     alertSet(left);
   }
 }
+
+/* ===== สไลด์แนะนำ (แอป: เปิดครั้งแรกครั้งเดียว · เปิดซ้ำได้จากหน้าวิธีใช้) ===== */
+let tourI = 0;
+function tourPaint(){
+  const sl = document.querySelectorAll("#tour .tsl"), n = sl.length;
+  sl.forEach((e,i)=>e.classList.toggle("on", i===tourI));
+  document.querySelectorAll("#tour .tdots i").forEach((e,i)=>e.classList.toggle("on", i===tourI));
+  $("tPrev").style.visibility = tourI ? "visible" : "hidden";
+  $("tNext").textContent = tourI===n-1 ? "เริ่มใช้งาน" : "ถัดไป";
+  let st = {}; try{ st = JSON.parse(window.AndroidApp.status()||"{}") || {}; }catch(e){}
+  const set = (v,b,ok)=>{ $(v).textContent = ok ? "เปิดอยู่ ✓" : "ยังไม่ได้ตั้ง"; $(v).style.color = ok ? "#2E7D4F" : "#B53434"; $(b).style.display = ok ? "none" : ""; };
+  set("tNV","tNB",!!st.notif); set("tBV","tBB",!!st.battery);
+  $("tMe").textContent = cfg.me ? cfg.me : "ยังไม่ได้ตั้งชื่อ";
+}
+function openTour(){ tourI = 0; rememberFocus("tour"); $("tour").classList.add("show"); syncInert(); tourPaint();
+  setTimeout(()=>{ try{ $("tNext").focus({preventScroll:true}); }catch(e){} }, 30); }
+function tourGo(d){ const n = document.querySelectorAll("#tour .tsl").length;
+  if(tourI+d >= n){ tourClose(); return; } tourI = Math.max(0, tourI+d); tourPaint(); }
+function tourClose(){ try{ localStorage.setItem("brr-tour","1"); }catch(e){}
+  $("tour").classList.remove("show"); syncInert(); restoreFocus("tour"); }
+function tourName(){ tourClose(); openAct("name"); }
+const tourRefresh = ()=>{ if($("tour").classList.contains("show")) tourPaint(); if($("drawer").classList.contains("show")) appStatus(); };
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) tourRefresh(); });
+window.addEventListener("focus", tourRefresh); window.addEventListener("pageshow", tourRefresh);
+setInterval(()=>{ if(!document.hidden) tourRefresh(); }, 1500);   // WebView บางเครื่องไม่ส่ง visibilitychange ตอนกลับจากหน้าตั้งค่าเครื่อง   // กลับจากหน้าตั้งค่าเครื่อง: อัปเดตสถานะ ✓
 
 /* ===== วิธีใช้งาน (เปิดเมื่อกดปุ่ม ? เท่านั้น) ===== */
 function openHelp(){
@@ -3072,6 +3150,7 @@ renderLine(); fetchLine();
 
 window.addEventListener("hashchange", ()=>location.reload());
 renderSettings(); keepAwake(); tick(); startTicker(); if(!APP) requestAnimationFrame(frame);
+if(APP){ let seen = false; try{ seen = !!localStorage.getItem("brr-tour"); }catch(e){} if(!seen) setTimeout(openTour, 1200); }   // แอป: แสดงสไลด์แนะนำครั้งแรกครั้งเดียว
 </script>
 </body>
 </html>
