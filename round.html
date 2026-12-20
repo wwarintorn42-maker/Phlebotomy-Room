@@ -796,6 +796,12 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   .aopt .ck{margin-left:auto;width:22px;height:22px;opacity:0}
   .aopt .ck svg{width:22px;height:22px;fill:none;stroke:#2F7A50;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
   .aopt.sel{border-color:#2F7A50;background:#F1F8F4}.aopt.sel .ck{opacity:1}
+  .aopts.two{grid-template-columns:1fr 1fr;width:100%}
+  .aopts.two .aopt{gap:8px;padding:10px 10px;min-width:0}
+  .aopts.two .aopt .no{width:24px}.aopts.two .aopt .no svg{width:22px;height:22px}
+  .aopts.two .aopt b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .aopts.two .aopt>span:nth-child(2){min-width:0;flex:1}
+  .aopts.two .aopt .ck,.aopts.two .aopt .ck svg{width:18px;height:18px}
   .aempty{margin-top:16px;padding:22px 0;text-align:center;color:var(--muted);font-size:15px}
   .ain{width:100%;height:50px;margin-top:14px;border:1.5px solid #D8D8DD;border-radius:12px;padding:0 14px;font:inherit;font-size:18px;color:var(--ink);background:#fff;outline:none}
   .ain:focus{border-color:#1D1D20}
@@ -2669,7 +2675,7 @@ function actPaint(){
     const L = actCallNames();
     t.textContent = "ตามใคร"; s.textContent = "เลือกคนที่จะตาม";
     if(!L.length){ b.innerHTML = '<div class="aempty">ยังไม่มีรายชื่อ · ให้เครื่องอื่นตั้งชื่อก่อน</div>'; g.hidden = true; return; }
-    b.innerHTML = '<div class="aopts">'+L.map((n,i) => { const sel = actCallSel.includes(n);
+    b.innerHTML = '<div class="aopts two">'+L.map((n,i) => { const sel = actCallSel.includes(n);
       return '<button type="button" class="aopt'+(sel?' sel':'')+'" aria-pressed="'+sel+'" onclick="actTog('+i+')"><span class="no">'+actIc("user")+'</span>'+
         '<span><b>'+escH(n)+'</b></span><span class="ck">'+actIc("check")+'</span></button>'; }).join("")+'</div>';
     g.textContent = actCallSel.length ? "ตาม "+actCallSel.length+" คน" : "เลือกอย่างน้อย 1 คน";
