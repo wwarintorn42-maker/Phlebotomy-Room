@@ -178,8 +178,11 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
   /* สไลด์แนะนำ (แอป เปิดครั้งแรก) */
   #tour{display:none;position:fixed;inset:0;z-index:90;background:rgba(20,20,22,.55);align-items:center;justify-content:center;padding:16px}
   #tour.show{display:flex}
-  .tbox{background:#fff;border-radius:24px;width:min(460px,100%);max-height:96vh;overflow:auto;padding:18px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:pop .25s ease-out}
+  .tbox{background:#fff;border-radius:24px;width:min(460px,100%);max-height:96vh;display:flex;flex-direction:column;overflow:hidden;padding:18px 22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:pop .25s ease-out}
   .tskip{display:block;margin:0 0 0 auto;border:0;background:none;color:var(--muted);font:600 14px/1 inherit;padding:8px 4px;cursor:pointer}
+  .tsls{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}   /* จอเตี้ย/แนวนอน: เลื่อนเฉพาะเนื้อหาสไลด์ ปุ่มด้านล่างอยู่กับที่ */
+  .tskip,.tdots,.tnav{flex:none}
+  @media (max-height:600px){ .tbox{padding:10px 18px 12px} .tsl h4{margin:2px 0 4px;font-size:20px} .tsl p{font-size:14.5px;margin:0 0 6px;line-height:1.5} .tmock{padding:8px;gap:6px;margin:2px 0 4px} .tgo{height:38px;margin:0 0 4px} .tdots{margin:6px 0 8px} }
   .tsl{display:none;text-align:center} .tsl.on{display:block}
   .tsl h4{margin:10px 0 6px;font-size:23px;line-height:1.4}
   .tsl p{margin:0 0 12px;color:#6B6B70;font-size:16px;line-height:1.7}
@@ -1115,7 +1118,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
     <div class="subw" id="lineSub">
       <div class="line"><span>มีเลือดส่งมา</span><button class="sw" id="swInc" data-act="inc" role="switch" aria-label="เตือนเมื่อมีเลือดส่งมา"></button></div>
       <div class="line" id="rowIncD"><span>เด้งหลังกดส่ง<small>เผื่อเวลารถเดินทาง</small></span><span class="step"><button data-act="incd-" aria-label="ลด"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="incdV" style="min-width:76px;text-align:center">0</b><button data-act="incd+" aria-label="เพิ่ม"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></span></div>
-      <div class="line"><span>รับเลือดแล้ว</span><button class="sw" id="swRecv" data-act="recv" role="switch" aria-label="เตือนเมื่อรับเลือดแล้ว"></button></div>
+      <div class="line"><span>รับเลือดแล้ว / ไม่มีส่ง</span><button class="sw" id="swRecv" data-act="recv" role="switch" aria-label="เตือนเมื่อรับเลือดแล้ว"></button></div>
     </div>
   </section>
 
@@ -1202,14 +1205,14 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <li><div class="n">3</div><div><strong>ป้ายมุมซ้ายบน</strong><span>บอกว่ากำลังนับถอยหลังไปรถรอบไหน เช่น รถรอบ 09:15 หมายถึงรถรอบ 09:15 น.</span></div></li>
       <li><div class="n">4</div><div><strong>ก่อนถึงรอบ 10 นาที</strong><span>จะมีหน้าต่างเตือนเด้งขึ้นพร้อมเสียง ตัวเลขใหญ่คือเวลาที่เหลือก่อนรถออก (นาที : วินาที) แถบด้านล่างค่อยๆ เต็มจนถึงเวลารถออก ช่วง 3 นาทีสุดท้ายเป็นสีส้ม และ 1 นาทีสุดท้ายเป็นสีแดง เตรียมเลือดให้พร้อมแล้วกด "รับทราบ" (หรือกด Enter) เพื่อปิด</span></div></li>
       <li><div class="n">5</div><div><strong>ปุ่มมุมล่างขวา</strong><span>ลำโพง = เปิด/ปิดเสียง · ? = วิธีใช้งาน · ปุ่มปรับ = ตั้งค่า แก้เวลารอบ (เลื่อนล้อชั่วโมง/นาทีเลือกเวลา) เลือกวันทำการ หรือปิดเตือนวันนี้ (วันหยุดนักขัตฤกษ์)</span></div></li>
-      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · ในแอปมือถือการ์ดเหล่านี้ไม่ขึ้นในหน้าจอ แต่เด้งเป็นแจ้งเตือนของเครื่องแทน (มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด) ตรวจสถานะได้ที่ ตั้งค่า > “แจ้งเตือนของเครื่อง / ไม่จำกัดแบตเตอรี่” · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที (ถ้าหน้าต่างเตือนก่อนรอบยังเปิดอยู่ จะเป็นแถบบางด้านบนสุดแทน) มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
+      <li><div class="n">6</div><div><strong>การ์ดแจ้งเตือน</strong><span>แยกตามสีขอบ · การ์ดใหญ่กลางจอทุกใบ: แดง “ตามให้ไปรับเลือด” มีฉากมืดและเสียงเหมือนสายเรียกเข้าซ้ำจนกดรับทราบ · ส้ม “มีเลือดส่งมา” มีฉากมืด ค้างจนมีคนกดรับทราบ · ในแอปมือถือการ์ดเหล่านี้ไม่ขึ้นในหน้าจอ แต่เด้งเป็นแจ้งเตือนของเครื่องแทน (มีเลือดส่งมา · รับเลือดแล้ว · ไม่มีเลือดส่ง · ตามให้ไปรับเลือด) ตรวจสถานะได้ที่ ตั้งค่า > “แจ้งเตือนของเครื่อง / ไม่จำกัดแบตเตอรี่” · เทา “ถึงรอบแล้ว” มีเสียงแล้วหายเองใน 12 วินาที (ถ้าหน้าต่างเตือนก่อนรอบยังเปิดอยู่ จะเป็นแถบบางด้านบนสุดแทน) มีปุ่ม “ไม่มีเลือด” (เปิด/ปิดได้ที่ตั้งค่า “เตือนให้กดส่งในไลน์”) · เขียว “รับเลือดแล้ว” และ “ไม่มีเลือดส่ง” (มีคนกดไม่มีส่งของรอบนั้น) หายเองใน 10 วินาที · ฟ้า “ถือไปเอง” (คนส่งถือไปเอง ไม่ต้องไปรับ) มีเสียงเบาแล้วหายเองใน 10 วินาที · แตะการ์ดหรือกด Enter เพื่อปิดเอง</span></div></li>
       <li><div class="n">7</div><div><strong>ปุ่ม “ตามให้ไปรับเลือด”</strong><span>อยู่ในการ์ด “เลือดที่ส่งวันนี้” เมื่อมีรอบค้างรับ กดแล้วเลือกชื่อคนที่จะตาม (ติ๊กได้หลายคน · ชื่อมาจากช่อง “คุณคือ…” ของแต่ละเครื่อง ตั้งชื่อแล้วขึ้นในรายชื่อเอง) เฉพาะเครื่องของคนที่เลือกจะเด้งเตือนพร้อมเสียงเหมือนสายเรียกเข้า (สองโน้ตขึ้น-ลง วนซ้ำ) ดังจนกว่าจะกดรับทราบที่การ์ด (หยุดเองที่ 5 นาที) กดซ้ำได้ทุก 60 วินาที · เสียงแจ้งเตือนทุกแบบถูกปรับให้ดังขึ้นแล้ว · เปิดใช้ในตั้งค่า: เครื่องคนส่งเปิด “มีปุ่มตาม” เครื่องคนรับเปิด “เด้งเมื่อมีคนตาม” (การ์ดอื่นๆ ก็เปิดแยกได้ในตั้งค่า) · ชื่อที่กดตามบ่อยจะขึ้นมาอยู่บนๆ เอง (นับแยกแต่ละเครื่อง)</span></div></li>
       <li><div class="n">8</div><div><strong>ปุ่ม “ส่งเลือด / รับเลือด”</strong><span>เปิดสวิตช์ “มีปุ่มส่ง/รับ” ในตั้งค่า (เปิดแยกตามเครื่อง) จะมีปุ่มติดขอบล่างจอ ครั้งแรกตั้งชื่อ แล้วเครื่องจำไว้ · กด “ส่งเลือด” เลือกไปกับรถหรือถือไปเอง แล้วกดยืนยัน · กด “รับเลือด” เลือกรอบที่ค้างอยู่ แล้วกดยืนยัน · เลขรอบนับตามเวลาที่กดเทียบตารางเวลารอบ (เช่น กดช่วง 14:30–15:15 = รอบ 8) รอบหนึ่งบันทึกส่งได้ครั้งเดียว · เลยรอบสุดท้ายแล้วยังกดส่งได้ ระบบนับเป็น “รอบเพิ่ม” (#11, #12…) และเปิดรอบอีกครั้งเอง · กดผิดยกเลิกได้ 2 ทาง: กด “ยกเลิก” ในข้อความที่เด้งหลังกด (ประมาณ 15 วินาที) หรือกด “ยกเลิก…” สีแดงในบรรทัดชื่อ (ภายใน 10 นาที) · รอบที่มีคนรับแล้วยกเลิกการส่งไม่ได้ ต้องยกเลิกการรับก่อน · เกิน 10 นาทีให้ผู้ดูแลลบแถวในชีต Log</span></div></li>
       <li><div class="n">9</div><div><strong>“ไม่มีส่ง” และเวลารอบร่วมกัน</strong><span>แถบเหนือปุ่มบอกรอบปัจจุบันตามเวลา ถ้ารอบไหนไม่มีเลือดส่ง ให้กด “ไม่มีส่ง” (บันทึกลงชีต ทุกเครื่องเห็น) รอบที่ลืมกดจะขึ้นว่า “ยังไม่ระบุ” กดย้อนหลังได้ แต่กดล่วงหน้าไม่ได้ · ถ้ากด “ส่งเลือด” ก่อนเริ่มรอบถัดไปไม่เกิน 10 นาที หรือรอบนั้นกด “ไม่มีส่ง” ไว้แล้ว ระบบจะถามว่าเลือดนี้เป็นรอบนี้หรือรอบถัดไป (เลือกรอบถัดไปจะเก็บ “ไม่มีส่ง” ไว้) ให้เลือกก่อนยืนยัน ทั้งในแอปและในไลน์ · เปิด “ใช้เวลารอบร่วมกันทุกเครื่อง” ในตั้งค่า แก้เวลารอบที่เครื่องไหน เครื่องอื่นที่เปิดข้อนี้จะตามภายใน 30 วินาที (ไม่มีรหัสผ่าน ใครแก้ก็ได้ และเลขรอบที่บันทึกไปแล้วไม่เปลี่ยนตาม) · หน้าสรุปบนคอม: แถวรอบที่ลืมมีป้าย “ระบุไม่มีส่ง” กดระบุย้อนหลังได้ทันที และแท่งในการ์ดบนบอกความคืบหน้าของวัน (ปิดรอบแล้วเป็นเส้นตรงเต็ม)</span></div></li>
       <li><div class="n">10</div><div><strong>เอฟเฟกต์และเครื่องช้า</strong><span>การ์ดมีแถบบางๆ บอกเวลารอ (เต็มเมื่อครบ 60 นาที) และรอบที่รับแล้วจะค่อยๆ ปรากฏ · ถ้าเครื่องช้า ระบบปิดการเคลื่อนไหวให้เองอัตโนมัติ (สีและข้อมูลเหมือนเดิม) หรือปิดเองได้ที่ ตั้งค่า → เอฟเฟกต์</span></div></li>
           <li class="apponly"><div class="n">11</div><div><strong>เวลาเฝ้า (แอป)</strong><span>ตัวเฝ้าทำงานเฉพาะเวลาทำงาน ค่าเริ่มต้น จันทร์–ศุกร์ 08:30–16:30 ปรับได้ที่ตั้งค่า → เวลาเฝ้า นอกเวลานี้แอปไม่เฝ้าและไม่แจ้งเตือน (เลือดที่ส่งก่อนเริ่มเฝ้าจะไม่แจ้งย้อนหลัง ดูได้ในหน้าสรุป) ปิดสวิตช์ถ้าต้องการให้เฝ้าตลอดเวลา</span></div></li>
       <li class="webonly"><div class="n">12</div><div><strong>ใช้แนวตั้งเท่านั้น (มือถือ)</strong><span>ถ้าหมุนมือถือเป็นแนวนอน จะขึ้นข้อความให้หมุนกลับเป็นแนวตั้ง แจ้งเตือนยังทำงานตามปกติ</span></div></li>
-      <li class="webonly"><div class="n">13</div><div><strong>เสียงพูด (คอม)</strong><span>บนคอม แทนเสียงปี๊บด้วยเสียงพูดภาษาไทย: ก่อนถึงรอบ · มีเลือดส่งมา · รับเลือดแล้ว · ตามให้ไปรับเลือด ครั้งแรกหลังเปิดหน้าให้คลิกที่หน้าจอ 1 ครั้ง ถ้าเครื่องไม่มีเสียงไทยจะใช้เสียงปี๊บเดิม ปิดได้ที่ตั้งค่า → เสียงเตือน</span></div></li>
+      <li class="webonly"><div class="n">13</div><div><strong>เสียงพูด (คอม)</strong><span>บนคอม แทนเสียงปี๊บด้วยเสียงพูดภาษาไทย: ก่อนถึงรอบ · มีเลือดส่งมา · รับเลือดแล้ว · ไม่มีเลือดส่ง · ตามให้ไปรับเลือด ครั้งแรกหลังเปิดหน้าให้คลิกที่หน้าจอ 1 ครั้ง ถ้าเครื่องไม่มีเสียงไทยจะใช้เสียงปี๊บเดิม ปิดได้ที่ตั้งค่า → เสียงเตือน</span></div></li>
     </ol>
     <div class="hfoot" id="hfootWeb">บนมือถือ สลับหน้าที่แถบล่าง “แจ้งเตือน / สรุป” (เปิดมาเป็นหน้าสรุป) แถบเล็กที่ขอบล่างสุดบอกเวลาอัปเดตข้อมูลล่าสุด · เพิ่มไว้หน้าจอโฮมได้: iPhone กดปุ่มแชร์ แล้วเลือก “เพิ่มลงในหน้าจอโฮม” (Android: เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก”) จะได้ไอคอนชื่อ “รอบเลือด” บนจอคอม กดปุ่มที่ขอบขวาเพื่อเปิดการ์ด “เลือดที่ส่งวันนี้” (สีส้ม = มีเลือดค้างรับ, สีเขียว = ไม่มีค้าง) · ต้องเปิดหน้านี้ค้างไว้ และอย่าให้เครื่องเข้าโหมดหลับ</div>
     <div class="hfoot appo">ในแอปบนมือถือ: การแจ้งเตือนทั้งหมดเด้งเป็นแจ้งเตือนของเครื่อง ไม่มีการ์ดในหน้าจอ และไม่มีปุ่มเปิด/ปิดเสียง แอปปิดการเคลื่อนไหวหน้าจอและปล่อยให้จอดับได้เองเพื่อประหยัดแบตเตอรี่ เสียงและการสั่นใช้ตามที่ตั้งไว้ในเครื่อง (ตั้งค่าเครื่อง → แอป → รอบเลือด → การแจ้งเตือน หรือปรับโหมดเงียบ/สั่นของเครื่อง)</div>
@@ -1222,6 +1225,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
 <div id="tour" role="dialog" aria-label="แนะนำการใช้งาน">
   <div class="tbox">
     <button class="tskip" type="button" onclick="tourClose()">ข้าม</button>
+    <div class="tsls">
     <div class="tsl on"><h4>ส่ง / รับเลือด</h4>
       <div class="tmock"><div class="row"><div class="tb k">↗ ส่งเลือด</div><div class="tb g">↙ รับเลือด</div></div></div>
       <p>ส่งเลือดแล้วกด ↗ · รับเลือดแล้วกด ↙<br>ทุกคนในห้องเห็นตรงกันและมีแจ้งเตือน</p></div>
@@ -1241,6 +1245,7 @@ if(l)d.classList.add("lite");}catch(e){}})();</script>
       <div class="tmock"><div class="big">08:30 – 16:30</div>
         <div><span class="chip on">จ</span> <span class="chip on">อ</span> <span class="chip on">พ</span> <span class="chip on">พฤ</span> <span class="chip on">ศ</span> <span class="chip">ส</span> <span class="chip">อา</span></div></div>
       <p>แอปเฝ้าเฉพาะเวลาทำงาน เพื่อประหยัดแบต<br>ปรับได้ที่ ตั้งค่า → เวลาเฝ้า</p></div>
+    </div>
     <div class="tdots"><i class="on"></i><i></i><i></i><i></i></div>
     <div class="tnav"><button class="gbtn" id="tPrev" type="button" onclick="tourGo(-1)">ย้อนกลับ</button><button class="hok" id="tNext" type="button" onclick="tourGo(1)">ถัดไป</button></div>
   </div>
@@ -1628,7 +1633,7 @@ let lastAlertSay = 0;
 function alertSpeech(){
   const left = active && active.time ? toSec(active.time) - (new Date().getHours()*3600+new Date().getMinutes()*60+new Date().getSeconds()) : cfg.lead*60;
   const m = Math.ceil(left/60);
-  return (m > 0 ? "อีก "+m+" นาทีถึงรอบส่งเลือด" : "ถึงเวลาส่งเลือดแล้ว")+" เก็บเลือดเสร็จหรือยัง";
+  return (m > 0 ? "อีก "+m+" นาทีถึงรอบส่งเลือด" : "ถึงเวลาส่งเลือดแล้ว");
 }
 function beepLoop(){
   if(!cfg.sound) return;
@@ -1828,6 +1833,27 @@ function checkReceived(rows){
     });
     localStorage.setItem("brr-rseen-"+k, JSON.stringify(seen));
     if(cfg.recvAlert && fresh.length){ fresh.forEach(showRecv); if(cfg.sound && !say("เลือด"+roundsTxt(fresh)+" มีคนไปรับแล้ว", "rcv", rcvBeep)) rcvBeep(); }
+  }catch(e){}
+}
+/* ===== มีคนกด "ไม่มีส่ง" ของรอบ → แจ้งเตือนทุกเครื่อง (เปิด/ปิดพร้อม "รับเลือดแล้ว") ===== */
+function showNone(z){
+  const box = $("rcv"), el = document.createElement("div"); el.className = "scard rc rs";
+  el.innerHTML = '<div class="stt"><b>รอบ #'+escH(z.n||"-")+' ไม่มีเลือดส่ง</b></div><span class="rt">'+escH(z.time||"")+'</span>'
+    + '<div class="r2" style="grid-column:1/-1">'+(z.by?escH(z.by)+' แจ้งว่ารอบนี้ไม่มีเลือดส่ง':'รอบนี้ไม่มีเลือดส่ง')+'</div>';
+  const close = () => { if(!el.parentNode) return; el.classList.add("out"); setTimeout(()=>{ el.remove(); stackSync(); }, 260); };
+  el.onclick = close; setTimeout(close, 10000);
+  box.appendChild(el);
+  while(box.children.length>3) box.firstChild.remove();
+  stackSync();
+}
+function checkNones(){
+  try{
+    const k = dayKey(new Date());
+    const baseline = localStorage.getItem("brr-nseen-"+k) === null;
+    const seen = getList("brr-nseen-", k), fresh = [];
+    (srvNones||[]).forEach(z => { const key = z.n+"|"+z.time; if(seen.includes(key)) return; seen.push(key); if(!baseline) fresh.push(z); });
+    localStorage.setItem("brr-nseen-"+k, JSON.stringify(seen));
+    if(cfg.recvAlert && fresh.length){ fresh.forEach(showNone); if(cfg.sound && !say(roundsTxt(fresh)+" ไม่มีเลือดส่ง", "none", rcvBeep)) rcvBeep(); }
   }catch(e){}
 }
 function checkNudge(sec, operating, k){
@@ -2567,7 +2593,7 @@ function lineOk(rows, calls, ex){
   helloName();
   lineRows = rows; lineErr = false;
   adoptSched(ex);
-  checkIncoming(rows); checkReceived(rows);
+  checkIncoming(rows); checkReceived(rows); checkNones();
   if(Array.isArray(calls)) checkCalls(normCalls(calls));
   renderCallBtn(); renderAct();
   const d=new Date(); lineAt = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
